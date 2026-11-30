@@ -1,0 +1,15 @@
+/* Direct project links and sharing, using the portfolio's existing theme. */
+.project-actions{flex-wrap:wrap}
+.project-share-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;color:inherit;font:inherit;cursor:pointer}
+.project-share-button:hover,.project-permalink:hover{color:var(--accent)}
+.project-share-button:focus-visible,.project-permalink:focus-visible{outline:2px solid var(--accent);outline-offset:5px;border-radius:3px}
+.project-share-button:disabled{cursor:wait;opacity:.65}
+.project-share-button svg,.project-permalink svg{flex:none}
+.project-sharing-tools{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin-top:22px}
+.project-sharing-tools .button{margin:0;min-height:44px;padding:11px 15px;gap:9px;font-size:12px;white-space:nowrap}
+.project-permalink{display:inline-flex;align-items:center;gap:7px;min-height:44px;font:10px var(--mono);color:var(--muted)}
+.project-share-feedback{width:100%;margin:0;font:11px/1.7 var(--mono);color:var(--accent);overflow-wrap:anywhere}
+.project-share-feedback[hidden]{display:none}
+.project-share-feedback input{display:block;width:100%;box-sizing:border-box;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font:11px/1.6 var(--mono)}
+.project-share-toast{position:fixed;z-index:100;right:24px;bottom:24px;width:min(360px,calc(100vw - 48px));padding:16px 19px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);box-shadow:0 8px 30px #0002}
+@media(max-width:640px){.project-sharing-tools{gap:10px 16px;margin-top:18px}.project-share-toast{right:20px;bottom:20px;width:calc(100vw - 40px)}}

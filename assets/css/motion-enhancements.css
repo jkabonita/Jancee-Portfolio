@@ -1,0 +1,189 @@
+/* Shared, low-distraction motion polish for portfolio interactions. */
+@media (hover: hover) and (pointer: fine) {
+  .motion-surface {
+    position: relative;
+    isolation: isolate;
+    transition: filter 360ms cubic-bezier(.2,.7,.2,1), border-color 280ms ease;
+  }
+
+  .motion-glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0;
+    background: radial-gradient(
+      250px circle at var(--motion-x, 50%) var(--motion-y, 50%),
+      color-mix(in srgb, var(--accent) 15%, transparent),
+      transparent 72%
+    );
+    transition: opacity 300ms ease;
+  }
+
+  .motion-surface.is-pointer-active .motion-glow {
+    opacity: 1;
+  }
+
+  .motion-surface:hover {
+    filter: drop-shadow(0 10px 18px color-mix(in srgb, var(--ink) 8%, transparent));
+  }
+
+  .button,
+  .button-text,
+  .filter-button,
+  .project-photos-trigger,
+  .hire-link,
+  .icon-button,
+  .theme-toggle,
+  .menu-toggle {
+    transition: transform 220ms cubic-bezier(.2,.7,.2,1), box-shadow 220ms ease,
+      background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+  }
+
+  .button:hover,
+  .filter-button:hover,
+  .project-photos-trigger:hover,
+  .hire-link:hover,
+  .icon-button:hover,
+  .theme-toggle:hover,
+  .menu-toggle:hover {
+    transform: translateY(-2px);
+  }
+
+  .button:active,
+  .filter-button:active,
+  .project-photos-trigger:active,
+  .hire-link:active,
+  .icon-button:active,
+  .theme-toggle:active,
+  .menu-toggle:active {
+    transform: translateY(0) scale(.975);
+  }
+
+  .project-visual img {
+    transition: transform 600ms cubic-bezier(.2,.7,.2,1);
+  }
+
+  .project-preview-link:hover .project-visual img,
+  .project-preview-link:focus-visible .project-visual img {
+    transform: scale(1.035);
+  }
+
+  .certificate-card:hover .certificate-preview img,
+  .certificate-card:focus-within .certificate-preview img {
+    transform: translateY(-3px) scale(1.018);
+  }
+
+  .project-tags span,
+  .skill-list > span,
+  .contact-links > a svg,
+  .experience-proof-arrow,
+  .leadership-role:before {
+    transition: transform 240ms cubic-bezier(.2,.7,.2,1), color 240ms ease,
+      background-color 240ms ease, box-shadow 240ms ease;
+  }
+
+  .project-tags span:hover,
+  .skill-list > span:hover {
+    transform: translateY(-2px);
+    color: var(--accent);
+  }
+
+  .contact-links > a:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  .experience-proof:hover .experience-proof-arrow {
+    transform: translateX(4px);
+  }
+
+  .leadership-group:hover .leadership-role:before {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+}
+
+/* Reveal sibling content in a gentle cascade rather than all at once. */
+.reveal.is-visible {
+  animation-delay: var(--motion-stagger-delay, 0ms);
+}
+
+.availability i {
+  animation: motion-status-breathe 3.4s ease-in-out infinite;
+}
+
+@keyframes motion-status-breathe {
+  0%, 100% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 10%, transparent); }
+  50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--green) 5%, transparent); }
+}
+
+:root[data-motion="off"] .motion-glow,
+:root[data-motion="off"] .motion-surface,
+:root[data-motion="off"] .availability i {
+  animation: none !important;
+  transition: none !important;
+  filter: none !important;
+}
+
+:root[data-motion="off"] .motion-glow {
+  opacity: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-glow,
+  .motion-surface,
+  .availability i,
+  .button,
+  .button-text,
+  .filter-button,
+  .project-photos-trigger,
+  .hire-link,
+  .icon-button,
+  .theme-toggle,
+  .menu-toggle,
+  .project-visual img,
+  .certificate-preview img,
+  .project-tags span,
+  .skill-list > span,
+  .contact-links > a svg,
+  .experience-proof-arrow,
+  .leadership-role:before {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .motion-glow {
+    opacity: 0 !important;
+  }
+
+  .reveal.is-visible {
+    animation-delay: 0ms !important;
+  }
+}
+/* The footer control should also stop the new hover interactions immediately. */
+:root[data-motion="off"] .button:hover,
+:root[data-motion="off"] .filter-button:hover,
+:root[data-motion="off"] .project-photos-trigger:hover,
+:root[data-motion="off"] .hire-link:hover,
+:root[data-motion="off"] .icon-button:hover,
+:root[data-motion="off"] .theme-toggle:hover,
+:root[data-motion="off"] .menu-toggle:hover,
+:root[data-motion="off"] .button:active,
+:root[data-motion="off"] .filter-button:active,
+:root[data-motion="off"] .project-photos-trigger:active,
+:root[data-motion="off"] .hire-link:active,
+:root[data-motion="off"] .icon-button:active,
+:root[data-motion="off"] .theme-toggle:active,
+:root[data-motion="off"] .menu-toggle:active,
+:root[data-motion="off"] .project-preview-link:hover .project-visual img,
+:root[data-motion="off"] .project-preview-link:focus-visible .project-visual img,
+:root[data-motion="off"] .certificate-card:hover .certificate-preview img,
+:root[data-motion="off"] .certificate-card:focus-within .certificate-preview img,
+:root[data-motion="off"] .project-tags span:hover,
+:root[data-motion="off"] .skill-list > span:hover,
+:root[data-motion="off"] .contact-links > a:hover svg,
+:root[data-motion="off"] .experience-proof:hover .experience-proof-arrow {
+  transform: none !important;
+}

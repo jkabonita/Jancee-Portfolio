@@ -1,0 +1,21 @@
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+.vercel/
+
+# Local tooling, caches, and working files
+.vscode/
+node_modules/
+dist/
+tmp/
+output/
+deliverables/
+Main Photos/
+.DS_Store
+Thumbs.db
+*.log
+
+# Local asset-source bookkeeping
+**/source-manifest.json
+assets/tech-stack/sources.json

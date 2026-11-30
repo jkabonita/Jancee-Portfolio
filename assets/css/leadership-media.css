@@ -1,0 +1,120 @@
+/* Organization photos beside their existing leadership histories. */
+.leadership-org--media{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 17px;align-self:start;align-content:start}
+.organization-media{grid-column:1/-1;display:grid;gap:18px;min-width:0;width:100%;max-width:480px}
+.organization-photo{margin:0;min-width:0;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--paper)}
+.organization-photo-link{display:block;position:relative;outline-offset:-3px}
+.organization-photo-link img{display:block;width:100%;height:auto}
+.organization-photo-link:hover .organization-photo-expand,.organization-photo-link:focus-visible .organization-photo-expand{background:var(--accent);color:var(--paper)}
+.organization-photo-expand{position:absolute;right:10px;top:10px;display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--accent);font-size:19px;transition:background .2s,color .2s}
+.organization-photo figcaption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:12px 14px;border-top:1px solid var(--line)}
+.organization-photo figcaption strong{font:500 11px/1.7 var(--sans);color:var(--ink)}
+.organization-photo figcaption span{font:8px/1.8 var(--mono);color:var(--muted)}
+.leadership-evidence-collection .experience-proof{margin-top:9px}
+.leadership-gallery-previews--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.leadership-gallery-preview:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#leadership-jpcs .leadership-gallery-preview img{object-position:center}
+#leadership-jpcs .leadership-gallery-previews[aria-label^="Chapter recognition"] .leadership-gallery-preview:first-child img{object-fit:contain}
+@media(max-width:1000px){.leadership-org--media{column-gap:12px}.organization-photo figcaption{padding:10px 12px}}
+@media(max-width:760px){.leadership-org--media{column-gap:15px;row-gap:20px}.organization-media{max-width:480px}#leadership-ssc .organization-media{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:none}.organization-photo figcaption{display:block}.organization-photo figcaption span{display:block;margin-top:3px}.organization-photo-expand{right:7px;top:7px;width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){.organization-photo-expand{transition:none}}
+
+.bycit-years{margin:0 0 12px;gap:5px 14px}
+#leadership-jpcs .leadership-gallery-preview[data-leadership-gallery="jpcs-organizing"] img{object-fit:contain}
+
+/* Preserve the full conference branding and certificate in evidence previews. */
+#leadership-bicolit .leadership-gallery-preview img{aspect-ratio:16/9;object-fit:contain}
+#head-tabulator .leadership-gallery-preview[data-gallery-index="5"] img{object-fit:contain}
+
+/* Keep complete workstations and production screens visible in technical previews. */
+#technical-director .leadership-gallery-preview img{object-fit:contain}
+
+/* Reuse the homepage portraits beside the JPCS chapter history. */
+#leadership-jpcs .organization-portraits{display:grid;gap:18px;min-width:0}
+#leadership-jpcs .organization-portraits .organization-photo-link{background:var(--soft)}
+#project-image-full[src^="assets/portraits/"]{background:var(--soft)}
+@media(max-width:760px){#leadership-jpcs .organization-portraits{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+
+/* Match the training photos to their full 4:3 composition. */
+#leadership-bicolit .leadership-gallery-preview[data-leadership-gallery="bicolit-leadership-training"] img{aspect-ratio:4/3}
+
+/* Keep the full ORSEM print and team photos visible in CAMS previews. */
+#leadership-cams .leadership-gallery-preview img{aspect-ratio:4/3;object-fit:contain}
+
+/* Experience archive: concise navigation, role-aligned evidence, and separate public service. */
+.experience-section-nav{display:flex;flex-wrap:wrap;gap:9px 24px;padding-top:22px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.experience-section-nav a{font:10px/1.8 var(--mono);color:var(--muted);text-decoration:none;text-underline-offset:5px}
+.experience-section-nav a:hover,.experience-section-nav a:focus-visible{color:var(--accent);text-decoration:underline}
+#contributions,#public-service,#education,#certificates,#stack,.timeline-row[id],#prodaxsys-tech-expo{scroll-margin-top:110px}
+.experience-detail .timeline-row{grid-template-columns:130px minmax(0,1fr) 24px;gap:22px;padding-block:36px}
+.contribution-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,34%);gap:32px;align-items:start;min-width:0}
+.contribution-copy,.contribution-media{min-width:0}
+.contribution-media{border-left:1px solid var(--line);padding-left:22px}
+.contribution-media h4{margin:0 0 12px;font:500 11px/1.7 var(--sans);color:var(--ink)}
+.contribution-preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.contribution-preview-grid .contribution-preview:first-child{grid-column:1/-1}
+.contribution-preview{display:block;overflow:hidden;min-width:0;border:1px solid var(--line);border-radius:4px;background:var(--soft);transition:border-color .2s}
+.contribution-preview:hover{border-color:var(--accent)}
+.contribution-preview:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.contribution-preview img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain}
+.contribution-media .experience-proof{margin-top:10px;padding:11px 12px;gap:7px}
+.contribution-media .experience-proof-icon{display:none}
+.contribution-media .experience-proof-copy strong{font-size:11px}
+.contribution-media .experience-proof-copy small{font-size:8px}
+.contribution-media .experience-proof-arrow{font-size:16px}
+.project-demonstration{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;margin-top:36px;padding:30px;border:1px solid var(--line);border-radius:5px;background:var(--soft)}
+.project-demonstration h3{margin:12px 0 14px;font:500 26px/1.3 var(--display);letter-spacing:-.035em}
+.project-demonstration p{font-size:12px;line-height:1.9;max-width:560px;color:var(--muted)}
+.project-demonstration .project-demonstration-note{font:9px/1.9 var(--mono);margin:18px 0}
+.project-demonstration-media{min-width:0}
+.expo-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.expo-photo-grid img{aspect-ratio:3/4;object-fit:contain}
+.project-demonstration .experience-proof{background:var(--paper);margin-top:10px}
+.leadership-evidence-collection{padding-top:18px;border-top:1px solid var(--line)}
+#leadership-jpcs .organization-media{gap:14px}
+.public-service-section{border-top:1px solid var(--line)}
+.public-service-entry{display:grid;grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:50px;padding:30px 0;border-top:1px solid var(--line)}
+.public-service-org{display:flex;align-items:flex-start;gap:17px;min-width:0}
+.public-service-org h3{font:500 18px/1.5 var(--display);letter-spacing:-.025em}
+.public-service-org p{font-size:11px;line-height:1.9;color:var(--muted);margin-top:7px}
+.organization-logo--sk{width:66px;height:66px;padding:4px}
+.public-service-role{min-width:0}
+.public-service-role h3{font:500 24px/1.4 var(--display);letter-spacing:-.03em;margin-top:7px}
+.public-service-role>p:not(.leadership-role-dates){font-size:12px;line-height:1.9;color:var(--muted);margin-top:12px;max-width:650px}
+.sk-document-previews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px;max-width:600px}
+.sk-document-previews img{aspect-ratio:3/4;object-fit:contain}
+.public-service-role .experience-proof{margin:10px 0 18px}
+@media(max-width:1150px){.experience-detail .timeline-row{grid-template-columns:100px minmax(0,1fr) 20px;gap:18px}.contribution-layout{grid-template-columns:minmax(0,1fr) minmax(215px,36%);gap:22px}.contribution-media{padding-left:16px}}
+@media(max-width:950px){.contribution-layout{grid-template-columns:minmax(0,1fr)}.contribution-media{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:20px}.contribution-preview-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.contribution-preview-grid .contribution-preview:first-child{grid-column:auto}.project-demonstration{gap:26px;padding:24px}.public-service-entry{gap:30px}}
+@media(max-width:760px){.experience-detail .timeline-row{grid-template-columns:minmax(0,1fr) 25px;gap:12px}.experience-detail .timeline-date{grid-column:1;grid-row:1;font-size:9px}.experience-detail .timeline-content{grid-column:1/-1;grid-row:2}.experience-detail .timeline-index{grid-column:2;grid-row:1}.experience-section-nav{gap:9px 18px;padding-block:18px}.experience-section-nav a{font-size:9px}.project-demonstration{grid-template-columns:minmax(0,1fr);padding:21px;gap:22px}.project-demonstration h3{font-size:23px}.public-service-entry{grid-template-columns:minmax(0,1fr);gap:24px}.public-service-role h3{font-size:22px}.public-service-org{gap:14px}.contribution-media .experience-proof{max-width:none}.timeline-content h3{font-size:23px}}
+@media(max-width:400px){.contribution-preview-grid{gap:6px}.project-demonstration{padding:16px}.expo-photo-grid{gap:7px}.sk-document-previews{gap:7px}.public-service-role h3{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.contribution-preview{transition:none}}
+@media(max-width:760px){.public-service-section .section-heading{display:block}.public-service-section .section-heading>p{margin-top:16px;max-width:none}}
+
+
+/* SK service photographs and the JPCS × Sandbox partnership. */
+.sk-service-photos{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.sk-service-photos h4,.sk-documents-title{font:500 13px/1.6 var(--sans);color:var(--ink);margin:0 0 10px}
+.sk-service-photos>p{font-size:11px;line-height:1.9;color:var(--muted);margin:0 0 15px;max-width:620px}
+.sk-activity-previews{max-width:680px}
+.sk-activity-previews img{object-fit:contain;background:var(--soft)}
+.sk-documents-title{margin-top:24px}
+.sk-documents-title+.sk-document-previews{margin-top:12px}
+.jpcs-sandbox-partnership{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,200px);align-items:center;gap:26px;border-top:1px solid var(--line);margin-top:28px;padding-top:24px}
+.jpcs-sandbox-copy{min-width:0}
+.jpcs-sandbox-partnership h4{font:500 17px/1.5 var(--display);letter-spacing:-.02em;margin:8px 0}
+.jpcs-sandbox-partnership p{font-size:11px;line-height:1.9;color:var(--muted)}
+.jpcs-sandbox-partnership figure{min-width:0;margin:0}
+.jpcs-sandbox-partnership img{aspect-ratio:1;object-fit:contain}
+.jpcs-sandbox-partnership figcaption{font:8px/1.8 var(--mono);color:var(--muted);margin-top:7px}
+.jpcs-sandbox-partnership .experience-proof{margin-top:15px}
+@media(max-width:600px){.jpcs-sandbox-partnership{grid-template-columns:minmax(0,1fr);gap:18px}.jpcs-sandbox-partnership figure{max-width:240px}.sk-activity-previews{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-activity-previews>a:first-child{grid-column:1/-1}}
+
+/* Campus workshop secured through JPCS and regional partners. */
+.jpcs-campus-workshop h4{font:500 19px/1.5 var(--display);letter-spacing:-.025em;margin:9px 0 12px;overflow-wrap:anywhere}
+.jpcs-campus-workshop .leadership-role-dates{flex-wrap:wrap}
+.workshop-partnership-description{font-size:12px;line-height:1.9;color:var(--muted);margin:12px 0 16px}
+.workshop-partnership-description strong{font-weight:500;color:var(--ink)}
+.jpcs-campus-workshop .project-tags{margin-bottom:17px}
+.jpcs-campus-workshop .leadership-gallery-preview img{object-fit:contain;background:var(--soft)}
+.workshop-partnership-note{font-size:10px;line-height:1.9;color:var(--muted);margin:12px 0 0}
+@media(max-width:600px){.jpcs-campus-workshop h4{font-size:18px}.jpcs-campus-workshop .leadership-gallery-previews{grid-template-columns:repeat(2,minmax(0,1fr))}.jpcs-campus-workshop .leadership-gallery-preview:first-child{grid-column:1/-1}}

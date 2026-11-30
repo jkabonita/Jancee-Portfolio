@@ -1,0 +1,12 @@
+# Public site deployment only; keep working material and source manifests local.
+.vscode/
+Main Photos/
+tmp/
+output/
+**/source-manifest.json
+assets/tech-stack/sources.json
+*.md
+netlify.toml
+.git/
+.env*
+deliverables/

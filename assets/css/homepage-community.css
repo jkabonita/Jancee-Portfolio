@@ -1,0 +1,98 @@
+/* Homepage organization histories: reuse the experience archive presentation. */
+.leadership-preview{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:24px 28px;margin-top:27px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--soft);border-radius:3px}
+.leadership-preview p{font-size:11px;line-height:1.9}
+.leadership-preview strong{color:var(--ink);font-weight:550}
+.leadership-preview .inline-link{font-size:10px}
+.leadership-section{border-top:1px solid var(--line)}
+@media(max-width:640px){.leadership-preview{display:block;padding:22px}
+.leadership-preview .inline-link{margin-top:17px}}
+.leadership-role-description{font-size:12px;line-height:1.9;color:var(--muted);margin-top:10px;max-width:650px;text-wrap:pretty}
+.organization-source{display:inline-flex;align-items:center;gap:6px;font:8px/1.8 var(--mono);color:var(--muted);margin-top:11px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.organization-source:hover{color:var(--accent);text-decoration-color:currentColor}
+.leadership-summary{display:flex;gap:42px;flex-wrap:wrap;padding:23px 0 28px;border-bottom:1px solid var(--line)}
+.leadership-summary p{display:flex;align-items:baseline;gap:10px}
+.leadership-summary strong{font:500 27px/1.2 var(--display);letter-spacing:-.045em;color:var(--ink)}
+.leadership-summary span{font:9px/1.6 var(--mono);color:var(--muted)}
+.leadership-group{display:grid;grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:50px;padding:36px 0;border-bottom:1px solid var(--line);scroll-margin-top:110px}
+.leadership-org{display:flex;align-items:flex-start;gap:17px;min-width:0}
+.organization-logo{display:grid;place-items:center;flex-shrink:0;width:60px;height:60px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.organization-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.organization-logo--cams img{width:46px;height:46px}
+.organization-heading{min-width:0}
+.organization-eyebrow{display:block;color:var(--accent);font:8px/1.7 var(--mono);letter-spacing:.045em;margin:1px 0 7px}
+.leadership-org h3{font:500 17px/1.45 var(--display);letter-spacing:-.035em}
+.organization-expanded{font-size:10px;line-height:1.8;color:var(--muted);margin-top:7px}
+.leadership-roles{margin:0;padding:0;list-style:none}
+.leadership-role{position:relative;padding:0 0 25px 23px;border-left:1px solid var(--line)}
+.leadership-role:last-child{padding-bottom:1px;border-left-color:transparent}
+.leadership-role:before{content:'';position:absolute;top:8px;left:-4px;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--paper)}
+.leadership-role h4{margin:0;font:500 16px/1.5 var(--display);letter-spacing:-.025em;color:var(--ink);max-width:640px}
+.leadership-role-dates{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 8px;font:9px/1.8 var(--mono);color:var(--muted);margin-top:8px}
+.leadership-role-dates time{white-space:nowrap}
+.leadership-contribution{font-size:11px;line-height:1.9;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:22px}
+.leadership-contribution strong{display:block;font:8px/1.6 var(--mono);letter-spacing:.04em;color:var(--accent);margin-bottom:6px}
+.leadership-preview.leadership-preview--history{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:26px;align-items:center}
+.leadership-preview-main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.leadership-logo-row{display:flex;align-items:center;padding-left:0}
+.leadership-mini-logo{display:grid;place-items:center;overflow:hidden;width:36px;height:36px;flex-shrink:0;border:3px solid var(--soft);border-radius:50%;background:#fff;margin-left:-9px}
+.leadership-mini-logo:first-child{margin-left:0}
+.leadership-mini-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.leadership-preview-kicker{display:block;font:8px/1.8 var(--mono);letter-spacing:.04em;color:var(--accent);margin-bottom:6px}
+.leadership-preview--history p{font-size:11px;line-height:1.9}
+.leadership-preview--history p strong{font:500 15px/1.5 var(--display);letter-spacing:-.025em}
+.leadership-preview--history .inline-link{white-space:nowrap}
+@media(max-width:1000px){.leadership-group{grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:32px}
+.leadership-org{gap:12px}
+.organization-logo{width:50px;height:50px;border-radius:12px}
+.leadership-org h3{font-size:15px}
+.leadership-role h4{font-size:15px}
+.leadership-preview-main{grid-template-columns:1fr;gap:13px}
+.leadership-preview--history .inline-link{font-size:9px}}
+@media(max-width:760px){.leadership-group{grid-template-columns:1fr;gap:24px;padding:29px 0}
+.leadership-org{gap:15px}
+.organization-logo{width:54px;height:54px}
+.leadership-org h3{font-size:17px}
+.organization-eyebrow{font-size:8px;margin-bottom:5px}
+.organization-expanded{margin-top:4px}
+.leadership-role h4{font-size:16px}
+.leadership-role{padding-left:21px}
+.leadership-group-detail{padding-left:3px}
+.leadership-summary{gap:20px 30px}
+.leadership-summary strong{font-size:25px}
+.leadership-summary p{gap:8px}
+.leadership-summary span{font-size:8px}
+.leadership-preview.leadership-preview--history{grid-template-columns:1fr;gap:17px}
+.leadership-preview--history .inline-link{justify-self:start;font-size:10px;margin-top:0}
+.leadership-preview-main{gap:13px}}
+@media(max-width:400px){.leadership-summary{gap:16px 22px}
+.leadership-summary p:last-child{flex-basis:100%}
+.leadership-org h3{font-size:16px}
+.leadership-role h4{font-size:15px}
+.leadership-role-dates{font-size:8px}
+.leadership-preview--history p{font-size:10px}
+.leadership-preview--history p strong{font-size:14px}}
+.leadership-evidence-collection{margin-top:22px}
+.leadership-evidence-collection h5{margin:0 0 12px;font:500 12px/1.6 var(--sans);color:var(--ink)}
+.leadership-gallery-previews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.leadership-gallery-preview{display:block;min-width:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--paper);transition:border-color .2s}
+.leadership-gallery-preview:hover{border-color:var(--accent)}
+.leadership-gallery-preview img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.leadership-evidence-collection:has([data-leadership-gallery="ssc-design"]) .leadership-gallery-preview img{aspect-ratio:1;object-fit:contain}
+@media(max-width:600px){.leadership-gallery-previews{gap:7px}}
+
+
+#leadership-jpcs .leadership-role .experience-proof{margin-top:16px;margin-bottom:8px}
+.leadership-recognition{margin-top:25px;padding:24px;border:1px solid var(--line);border-radius:5px;background:var(--soft)}
+.leadership-recognition h4{margin:0;font:500 18px/1.5 var(--display);letter-spacing:-.025em;color:var(--ink)}
+.leadership-recognition-intro{margin:7px 0 0;font-size:11px;line-height:1.9;color:var(--muted)}
+.leadership-awards{list-style:none;margin:19px 0 0;padding:0}
+.leadership-awards li{display:flex;align-items:flex-start;gap:13px;padding:15px 0;border-top:1px solid var(--line)}
+.leadership-award-mark{flex:0 0 23px;padding-top:3px;font:9px/1.8 var(--mono);color:var(--accent)}
+.leadership-awards h5{margin:0;font:500 14px/1.6 var(--display);letter-spacing:-.015em;color:var(--ink)}
+.leadership-awards p{margin:5px 0 0;font-size:10px;line-height:1.9;color:var(--muted)}
+.leadership-award-rank{display:inline-block;margin-left:6px;padding:2px 7px;vertical-align:middle;border:1px solid var(--line);border-radius:3px;font:9px/1.6 var(--mono);color:var(--accent);white-space:nowrap}
+.leadership-recognition .experience-proof{margin-top:9px;margin-bottom:0;background:var(--paper)}
+@media(max-width:600px){.leadership-recognition{padding:19px 16px}
+.leadership-recognition h4{font-size:17px}
+.leadership-awards h5{font-size:13px}}
+
