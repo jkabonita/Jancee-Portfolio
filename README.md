@@ -7,7 +7,7 @@
 [![CSS](https://img.shields.io/badge/Custom%20CSS-1572B6?logo=css&logoColor=white)]()
 [![Responsive](https://img.shields.io/badge/responsive-mobile%20%7C%20tablet%20%7C%20desktop-blue)]()
 
-## 🚀 Live Demo
+## Live Demo
 
 - **Main Site**: [Deploy to your preferred platform](#deployment)
 - **Tech Stack**: HTML5, custom CSS, vanilla JavaScript
@@ -73,22 +73,22 @@ Built the CSPC Supreme Student Council website with public council information, 
 
 ---
 
-## ✨ Features
+## Features
 
 ### Design & UX
-- ✅ **Minimalist Developer-First Design** inspired by Linear, Vercel, and Raycast
-- ✅ **Persistent Dark/Light Theme** with localStorage (no FOUC)
-- ✅ **Smooth Scroll-Reveal Animations** with Intersection Observer
-- ✅ **Animated Project Illustrations** with client logos, case study dialogs, and DEJAVOTE, PRODAXSYS, MASROPLAN, and EcoPrint photo viewers
-- ✅ **Fully Responsive** (Mobile 390px → Desktop 2560px+)
-- ✅ **Accessible Navigation** with keyboard support and ARIA labels
+- **Minimalist Developer-First Design** inspired by Linear, Vercel, and Raycast
+- **Persistent Dark/Light Theme** with localStorage (no FOUC)
+- **Smooth Scroll-Reveal Animations** with Intersection Observer
+- **Animated Project Illustrations** with client logos, case study dialogs, and DEJAVOTE, PRODAXSYS, MASROPLAN, and EcoPrint photo viewers
+- **Fully Responsive** (Mobile 390px → Desktop 2560px+)
+- **Accessible Navigation** with keyboard support and ARIA labels
 
 ### Technical Implementation
-- ✅ **Zero Build Dependencies** - Pure HTML/CSS/JS
-- ✅ **Fast Load Times** - Shared cacheable styles, deferred scripts, on-demand case-study data, and responsive WebP assets
-- ✅ **SEO Optimized** - Semantic HTML, meta tags
-- ✅ **Progressive Enhancement** - Works without JavaScript
-- ✅ **Cross-Browser Compatible** - Modern browsers supported
+- **Zero Build Dependencies** - Pure HTML/CSS/JS
+- **Fast Load Times** - Shared cacheable styles, deferred scripts, on-demand case-study data, and responsive WebP assets
+- **SEO Optimized** - Semantic HTML, meta tags
+- **Progressive Enhancement** - Works without JavaScript
+- **Cross-Browser Compatible** - Modern browsers supported
 
 ### Content Sections
 1. **Hero & Metrics** - Fresh Graduate / Class of 2026, full-stack and AI/ML positioning, direct AI case-study links, and engineering impact
@@ -100,7 +100,7 @@ Built the CSPC Supreme Student Council website with public council information, 
 
 ---
 
-## 📦 Project Structure
+## Project Structure
 
 ```
 portfolio/
@@ -115,7 +115,7 @@ portfolio/
 
 ---
 
-## 🌐 Deployment
+## Deployment
 
 ### Deploy to Vercel
 
@@ -160,7 +160,7 @@ Set the optional `GOOGLE_SITE_VERIFICATION` environment variable in Vercel to th
    - Push code to GitHub
    - Connect repository at [vercel.com/new](https://vercel.com/new)
    - Vercel auto-detects configuration from `vercel.json`
-   - Deploy! ✅
+   - Deploy!
 
 **Configuration**: The included `vercel.json` provides:
 - Clean URLs (no `.html` extensions)
@@ -179,7 +179,7 @@ Set the optional `GOOGLE_SITE_VERIFICATION` environment variable in Vercel to th
 2. **Via Netlify Drop**:
    - Visit [app.netlify.com/drop](https://app.netlify.com/drop)
    - Drag & drop the entire folder
-   - Done! ✅
+   - Done!
 
 3. **Via Git**:
    - Push to GitHub/GitLab
@@ -193,7 +193,7 @@ Set the optional `GOOGLE_SITE_VERIFICATION` environment variable in Vercel to th
 
 ---
 
-## 🎨 Customization Guide
+## Customization Guide
 
 ### Update Personal Information
 
@@ -237,7 +237,7 @@ Project language claims and source references are documented in [TECHNOLOGY_AUDI
 
 ---
 
-## 🧪 Testing Locally
+## Testing Locally
 
 ### Option 1: Python Server
 ```bash
@@ -257,17 +257,17 @@ npx http-server -p 8000
 
 ---
 
-## ♿ Accessibility Features
+## Accessibility Features
 
-- ✅ **Keyboard Navigation** - Full keyboard support (Tab, Enter, Escape)
-- ✅ **Screen Reader Friendly** - Semantic HTML, ARIA labels
-- ✅ **Focus Indicators** - Visible focus states for interactive elements
-- ✅ **Color Contrast** - WCAG AA compliant text/background ratios
-- ✅ **Reduced Motion** - Respects `prefers-reduced-motion` user preference
+- **Keyboard Navigation** - Full keyboard support (Tab, Enter, Escape)
+- **Screen Reader Friendly** - Semantic HTML, ARIA labels
+- **Focus Indicators** - Visible focus states for interactive elements
+- **Color Contrast** - WCAG AA compliant text/background ratios
+- **Reduced Motion** - Respects `prefers-reduced-motion` user preference
 
 ---
 
-## 📱 Responsive Breakpoints
+## Responsive Breakpoints
 
 | Device | Viewport | Layout |
 |--------|----------|--------|
@@ -278,19 +278,19 @@ npx http-server -p 8000
 
 ---
 
-## 🔧 Browser Support
+## Browser Support
 
-- ✅ Chrome/Edge (latest 2 versions)
-- ✅ Firefox (latest 2 versions)
-- ✅ Safari 14+
-- ✅ Mobile Safari iOS 14+
-- ✅ Chrome Android (latest)
+- Chrome/Edge (latest 2 versions)
+- Firefox (latest 2 versions)
+- Safari 14+
+- Mobile Safari iOS 14+
+- Chrome Android (latest)
 
 **Note**: IE11 not supported (uses modern CSS/JS features)
 
 ---
 
-## 📄 License
+## License
 
 © 2026 Jancee Kenn Escuro Abonita. All rights reserved.
 
@@ -298,7 +298,7 @@ npx http-server -p 8000
 
 ---
 
-## 🤝 Connect
+## Connect
 
 - **GitHub**: [@jkabonita](https://github.com/jkabonita)
 - **LinkedIn**: [Jancee Abonita](https://linkedin.com/in/janceeabonita)
