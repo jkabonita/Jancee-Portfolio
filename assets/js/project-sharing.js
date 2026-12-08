@@ -13,8 +13,7 @@
   const buttonTimers = new WeakMap();
 
   function projectUrl(id) {
-    const url = new URL('projects.html', window.location.href);
-    url.searchParams.set('project', id);
+    const url = new URL(`/projects/${encodeURIComponent(id)}`, window.location.origin);
     return url.href;
   }
 
@@ -136,6 +135,7 @@
 
   function opened(project) {
     if (!projects.has(project.id)) return;
+    projects.set(project.id, project);
     const previousId = activeProjectId;
     activeProjectId = project.id;
     const subtitle = document.querySelector('#dialog-content .dialog-subtitle');
@@ -178,13 +178,16 @@
     }
   }
 
-  function syncFromLocation() {
+  async function syncFromLocation() {
+    // A static case study already contains the full article. Old query strings
+    // forwarded by redirects must not open a second copy in a dialog.
+    if (document.querySelector('[data-case-study]')) return;
     const url = new URL(window.location.href);
     const id = url.searchParams.get('project') || legacyProjectId(url);
     if (projects.has(id)) {
       if (activeProjectId === id && viewer.open) return;
       syncingRoute = true;
-      try { openProject(id); } finally { syncingRoute = false; }
+      try { await openProject(id); } finally { syncingRoute = false; }
     } else if (activeProjectId) {
       // History navigation should dismiss both layers if a project photo is open.
       activeProjectId = null;
