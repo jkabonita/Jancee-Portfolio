@@ -1,0 +1,99 @@
+/* Recruiter-facing identity and résumé-aligned skills. */
+.graduate-intro { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 13px; margin-bottom: 19px; }
+.graduate-badge { display: inline-flex; align-items: center; padding: 6px 10px; border: 1px solid color-mix(in srgb, var(--green) 30%, var(--line)); border-radius: 4px; background: color-mix(in srgb, var(--green) 7%, var(--paper)); color: var(--green); font: 500 11px/1.4 var(--body, 'DM Sans', sans-serif); }
+.graduate-class { color: var(--muted); font: 9px/1.6 var(--mono); letter-spacing: .015em; }
+.hero-copy .hero-eyebrow { margin-bottom: 15px; }
+.hero .hero-description { max-width: 490px; text-wrap: pretty; }
+.hero .hero-description strong { font-weight: 700; color: var(--ink); }
+.hero .hero-ai-links { gap: 9px 16px; }
+.hero-ai-links .hero-skills-link { padding-left: 15px; border-left: 1px solid var(--line); color: var(--muted); }
+.about-copy > p { text-wrap: pretty; }
+.ai-project-copy > p { font-size: 14px; line-height: 1.85; }
+.skills-grid--resume { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; overflow: hidden; background: var(--line); border-radius: 8px; }
+.skills-grid--resume .skill-group { display: flex; flex-direction: column; min-width: 0; padding: 28px; background: var(--paper); border: 0; }
+.skills-grid--resume .skill-group--ai { background: color-mix(in srgb, var(--green) 5%, var(--paper)); }
+.skills-grid--resume .skill-group h3 { margin-top: 13px; font-size: 23px; line-height: 1.25; }
+.skills-grid--resume .skill-group > p { margin-top: 11px; font-size: 12px; line-height: 1.85; }
+.skill-tags { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; margin: 19px 0 0; padding: 0; list-style: none; }
+.skill-tags li { max-width: 100%; padding: 5px 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; color: var(--ink); font: 10px/1.5 var(--mono); overflow-wrap: anywhere; }
+.skill-subheading { display: block; color: var(--muted); font: 8px/1.6 var(--mono); letter-spacing: .04em; margin-top: 20px; }
+.skill-subheading + .skill-tags { margin-top: 9px; }
+.skill-evidence { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 26px; margin-top: auto; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.skill-evidence > span { color: var(--accent); font-size: 16px; }
+.skill-evidence:hover { color: var(--accent); }
+.skills-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
+.skills-footer p { font-size: 12px; }
+:where(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+@media (min-width: 641px) {
+  .hero-copy { padding-bottom: 26px; }
+  .hero h1 { font-size: clamp(58px, 6.5vw, 92px); }
+}
+@media (max-width: 1100px) and (min-width: 641px) {
+  .skills-grid--resume { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero .hero-ai-links { gap: 9px 12px; }
+  .hero-ai-links .hero-skills-link { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 760px) {
+  .skills-section .section-heading { align-items: flex-start; flex-direction: column; gap: 20px; }
+  .skills-section .section-heading > p br { display: none; }
+}
+@media (max-width: 640px) {
+  .graduate-intro { gap: 10px; margin-bottom: 18px; }
+  .graduate-class { font-size: 8px; }
+  .hero-copy .hero-eyebrow { margin-bottom: 14px; }
+  .hero .hero-description { font-size: 14px; line-height: 1.9; }
+  .hero-ai-links .hero-skills-link { padding-left: 0; border-left: 0; }
+  .hero .hero-ai-links { gap: 10px 15px; }
+  .hero .hero-status { flex-wrap: wrap; gap: 10px; }
+  .skills-grid--resume { grid-template-columns: minmax(0, 1fr); }
+  .skills-grid--resume .skill-group { padding: 25px; }
+  .skills-grid--resume .skill-group h3 { font-size: 25px; }
+  .skills-grid--resume .skill-group > p { font-size: 13px; }
+  .skill-tags li { font-size: 10px; padding: 5px 8px; }
+  .skill-evidence { padding-top: 23px; font-size: 12px; }
+  .skills-footer { align-items: flex-start; flex-direction: column; }
+}
+
+/* The root already supplies the sticky-header anchor offset. */
+main > section[id] { scroll-margin-top: 0; }
+
+/* Personal introduction and public GitHub activity. */
+.hero .hero-personal-heading { font-size: clamp(40px, 4.3vw, 62px); line-height: 1.08; white-space: normal; letter-spacing: -.055em; max-width: 610px; }
+.hero-personal-heading em { display: inline; }
+.hero-wave { display: inline-block; font-size: .68em; vertical-align: .08em; letter-spacing: 0; }
+.hero .hero-role { max-width: 530px; font-size: 15px; line-height: 1.6; }
+.hero .hero-description { max-width: 540px; font-size: 14px; line-height: 1.85; }
+.hero .hero-description + .hero-description { margin-top: 13px; }
+.github-section { border-top: 1px solid var(--line); background: var(--soft); }
+.github-section .section-heading { margin-bottom: 32px; }
+.github-intro { max-width: 420px; margin-top: 17px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.github-stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--paper); }
+.github-stat { display: flex; flex-direction: column; min-width: 0; padding: 29px 26px; }
+.github-stat + .github-stat { border-left: 1px solid var(--line); }
+.github-stat dt { font: 500 11px/1.6 var(--sans); color: var(--muted); }
+.github-stat dd[data-github-metric] { margin: 14px 0 11px; color: var(--ink); font: 500 clamp(40px, 4.5vw, 62px)/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -.055em; }
+.github-stat:nth-child(2) dd[data-github-metric] { color: var(--accent); }
+.github-stat-detail { margin: 0; font: 9px/1.7 var(--mono); color: var(--muted); }
+.github-stats-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 23px; }
+.github-sync { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font: 9px/1.8 var(--mono); color: var(--muted); }
+.github-sync::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); margin-right: 4px; }
+[data-github-state="live"] .github-sync::before { background: var(--green); }
+.github-stats-footer .inline-link { font-size: 11px; }
+@media (max-width: 800px) {
+  .hero .hero-personal-heading { font-size: clamp(35px, 5.2vw, 44px); }
+  .hero .hero-description { font-size: 13px; }
+  .hero .hero-role { font-size: 13px; }
+  .github-stat { padding: 24px 18px; }
+  .github-stat-detail { font-size: 8px; }
+}
+@media (max-width: 640px) {
+  .hero .hero-personal-heading { max-width: 480px; font-size: clamp(37px, 10.1vw, 57px); }
+  .hero .hero-description { max-width: 540px; font-size: 14px; }
+  .hero .hero-role { font-size: 14px; }
+  .github-section .section-heading > .inline-link { display: inline-flex; margin-top: 20px; }
+  .github-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .github-stat:nth-child(3) { border-left: 0; }
+  .github-stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .github-stat dd[data-github-metric] { font-size: 45px; }
+  .github-stat-detail { font-size: 8px; }
+}
