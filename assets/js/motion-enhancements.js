@@ -5,6 +5,17 @@
   const surfaceSelector = '.project-card, .skill-group, .certificate-card, .leadership-group, .experience-proof';
   const surfaces = [...document.querySelectorAll(surfaceSelector)];
 
+  // Decorative project animations do no work while their illustrations are off screen.
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) entry.target.toggleAttribute('data-offscreen', !entry.isIntersecting);
+    }, { rootMargin: '120px 0px' });
+    document.querySelectorAll('.project-visual, .stack-ribbon').forEach(visual => {
+      visual.setAttribute('data-offscreen', '');
+      observer.observe(visual);
+    });
+  }
+
   // Delay siblings in small increments to give visible sections a purposeful rhythm.
   document.querySelectorAll('.reveal').forEach((item) => {
     const siblings = [...(item.parentElement?.children || [])].filter((node) => node.classList.contains('reveal'));
