@@ -7,6 +7,9 @@
 .profile-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
 .profile-facts dt{font:11px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px}
 .profile-facts dd{margin:0;line-height:1.6}
+.profile-name-variants summary{cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.profile-name-variants summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
+.profile-name-variants ul{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;padding-left:20px;color:var(--muted)}
 .profile-page h3{font-family:var(--display);font-size:1.1rem;line-height:1.5;margin:24px 0 10px}
 .profile-projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:24px}
 .profile-projects article{padding:0 20px 22px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}

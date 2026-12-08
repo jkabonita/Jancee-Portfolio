@@ -59,6 +59,7 @@ test('built pages expose unique metadata and valid, sized images before JavaScri
   assert.equal(person.name, 'Jancee Kenn Escuro Abonita');
   assert(person.alternateName.includes('Jancee Kenn E. Abonita'));
   assert(person.alternateName.includes('Jancee Kenn Abonita'));
+  for (const alias of ['Jancee', 'Jancee Kenn', 'Jancee Kenn Escuro']) assert(person.alternateName.includes(alias));
   assert.equal(person.url, SITE_URL);
   assert(person.image.startsWith(SITE_URL + '/assets/'));
   for (const url of person.sameAs) assert(html.includes(url), 'Social profile missing from homepage: ' + url);
@@ -96,6 +97,9 @@ test('professional identity and project evidence are consistent in visible HTML 
   assert.equal(page.url, SITE_URL + '/about');
   assert(about.includes('<h1>' + person.name + '</h1>'));
   assert(about.includes(person.description));
+  assert(about.includes('<details class="profile-name-variants">'));
+  assert(about.includes('<summary>Show shorter name forms</summary>'));
+  for (const alias of person.alternateName) assert(about.includes('>' + alias + '</li>'), 'Name variation missing from profile disclosure: ' + alias);
   assert(home.includes('href="/about"'));
   for (const url of person.sameAs) assert(about.includes('href="' + url + '"'));
   for (const project of projects) {

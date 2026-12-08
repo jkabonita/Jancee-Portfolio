@@ -20,7 +20,7 @@ export function profilePage(template, projects) {
     <section class="dialog-section" aria-labelledby="profile-facts-title"><h2 id="profile-facts-title">Profile at a glance</h2>
       <dl class="profile-facts">
         <div><dt>Name</dt><dd>Jancee Kenn Escuro Abonita</dd></div>
-        <div><dt>Also known as</dt><dd>${NAME_ALIASES.map(esc).join(' · ')}</dd></div>
+        <div><dt>Name variations</dt><dd><details class="profile-name-variants"><summary>Show shorter name forms</summary><ul>${NAME_ALIASES.map(name => `<li>${esc(name)}</li>`).join('')}</ul></details></dd></div>
         <div><dt>Based in</dt><dd>Pasay City, Metro Manila, Philippines</dd></div>
         <div><dt>Education</dt><dd>BS Information Technology · Camarines Sur Polytechnic Colleges · Class of 2026</dd></div>
         <div><dt>Academic recognition</dt><dd>Dean’s Lister</dd></div>

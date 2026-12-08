@@ -2,7 +2,7 @@
 import { caseStudyLayout } from './case-layout.mjs';
 export const SITE_URL = 'https://jancee.vercel.app';
 export const SITE_NAME = 'Jancee Kenn Escuro Abonita';
-export const NAME_ALIASES = ['Jancee Kenn E. Abonita', 'Jancee Kenn Abonita', 'jkabonita'];
+export const NAME_ALIASES = ['Jancee', 'Jancee Kenn', 'Jancee Kenn Escuro', 'Jancee Kenn Abonita', 'Jancee Kenn E. Abonita', 'jkabonita'];
 export const HOME_TITLE = `${SITE_NAME} | Software Developer`;
 export const HOME_DESCRIPTION = 'Jancee Kenn Escuro Abonita, a software developer in Metro Manila, builds Laravel and TypeScript web apps, applied AI, computer vision, and IoT systems.';
 export const PROFILE_DESCRIPTION = 'Jancee Kenn Escuro Abonita is a junior software developer in Pasay City, Metro Manila, Philippines, and a BS Information Technology graduate of Camarines Sur Polytechnic Colleges, Class of 2026. His work spans full-stack web development, applied AI and IoT.';
