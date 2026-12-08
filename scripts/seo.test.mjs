@@ -1,0 +1,195 @@
+import assert from 'node:assert/strict';
+import { readFile, access } from 'node:fs/promises';
+import { test } from 'node:test';
+import { SITE_URL, HOME_TITLE, HOME_DESCRIPTION, isProduction, metadata, robots } from './seo.mjs';
+
+const projects = JSON.parse(await readFile(new URL('../assets/data/projects.json', import.meta.url), 'utf8'));
+const read = file => readFile(new URL('../dist/' + file, import.meta.url), 'utf8');
+const text = html => html.replace(/&amp;/g, '&').replace(/&#39;/g, "'");
+const tags = (html, name) => [...html.matchAll(new RegExp('<' + name + '\\b[^>]*>', 'gi'))].map(match => {
+  const attributes = {};
+  for (const [, key, value] of match[0].matchAll(/([\w:-]+)="([^"]*)"/g)) attributes[key] = text(value);
+  return attributes;
+});
+
+test('built pages expose unique metadata and valid, sized images before JavaScript', async () => {
+  const pages = ['index.html', 'about.html', 'projects.html', 'experience.html', ...projects.map(p => 'projects/' + p.id + '.html')];
+  const titles = new Set();
+  for (const file of pages) {
+    const html = await read(file);
+    const title = text(html.match(/<title>(.*?)<\/title>/s)[1]);
+    assert(!titles.has(title), 'Duplicate title: ' + file); titles.add(title);
+    const meta = tags(html, 'meta');
+    const get = key => meta.find(tag => tag.name === key || tag.property === key)?.content;
+    const route = file === 'index.html' ? '' : '/' + file.replace(/\.html$/, '');
+    const canonical = tags(html, 'link').filter(tag => tag.rel === 'canonical');
+    assert.equal(canonical.length, 1, file);
+    assert.equal(canonical[0].href, SITE_URL + route, file);
+    assert.equal(get('og:url'), canonical[0].href, file);
+    assert.equal(get('og:title'), title, file);
+    assert.equal(get('og:description'), get('description'), file);
+    assert.equal(get('twitter:card'), 'summary_large_image', file);
+    assert.equal(get('twitter:title'), title, file);
+    assert.equal(get('robots'), 'index, follow, max-image-preview:large', file);
+    assert(get('og:image').startsWith(SITE_URL + '/assets/'), file);
+    assert(get('og:site_name'), file);
+    assert(!/<img[^>]*id="project-image-full"/i.test(html), file);
+    for (const image of tags(html, 'img')) {
+      assert(image.src?.trim() && image.alt?.trim(), file + ': invalid image');
+      assert(Number(image.width) > 0 && Number(image.height) > 0, file + ': unsized image');
+      await access(new URL('../dist/' + image.src.replace(/^\//, ''), import.meta.url));
+    }
+    if (file.startsWith('projects/')) {
+      const project = projects.find(p => file === 'projects/' + p.id + '.html');
+      assert(html.includes('<h1>' + project.title + '</h1>'), file);
+      assert(html.includes('Purpose &amp; capabilities'), file);
+      assert(html.includes('How I built it'), file);
+      for (const script of tags(html, 'script').filter(script => script.src)) {
+        assert(script.src.startsWith('/assets/'), file + ': relative script ' + script.src);
+        await access(new URL('../dist' + script.src, import.meta.url));
+      }
+    }
+  }
+  const html = await read('index.html');
+  assert.equal(text(html.match(/<title>(.*?)<\/title>/s)[1]), HOME_TITLE);
+  assert(HOME_DESCRIPTION.length >= 150 && HOME_DESCRIPTION.length <= 160);
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  assert.equal(schema['@context'], 'https://schema.org');
+  const person = schema['@graph'].find(item => item['@type'] === 'Person');
+  assert.equal(person.name, 'Jancee Kenn Escuro Abonita');
+  assert(person.alternateName.includes('Jancee Kenn E. Abonita'));
+  assert(person.alternateName.includes('Jancee Kenn Abonita'));
+  assert.equal(person.url, SITE_URL);
+  assert(person.image.startsWith(SITE_URL + '/assets/'));
+  for (const url of person.sameAs) assert(html.includes(url), 'Social profile missing from homepage: ' + url);
+  assert(schema['@graph'].some(item => item['@type'] === 'WebSite'));
+});
+
+test('sitemap contains only real canonical pages and robots references it', async () => {
+  const xml = await read('sitemap.xml');
+  const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
+  assert.equal(urls.length, projects.length + 4);
+  assert.equal(new Set(urls).size, urls.length);
+  for (const url of urls) {
+    assert(url.startsWith(SITE_URL));
+    const route = url.slice(SITE_URL.length);
+    await read(route ? route.slice(1) + '.html' : 'index.html');
+  }
+  assert.equal([...xml.matchAll(/<lastmod>(.*?)<\/lastmod>/g)].length, urls.length);
+  assert.equal([...xml.matchAll(/<priority>/g)].length, urls.length);
+  assert.equal(await read('robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE_URL + '/sitemap.xml\n');
+});
+
+test('professional identity and project evidence are consistent in visible HTML and structured data', async () => {
+  const home = await read('index.html');
+  const about = await read('about.html');
+  const schemaOf = html => JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  const graph = schemaOf(about)['@graph'];
+  const person = graph.find(entity => entity['@type'] === 'Person');
+  const page = graph.find(entity => entity['@type'] === 'ProfilePage');
+  const website = schemaOf(home)['@graph'].find(entity => entity['@type'] === 'WebSite');
+  assert.equal(website.name, person.name);
+  assert.deepEqual(website.alternateName, person.alternateName);
+  assert(website.alternateName.includes('jkabonita'));
+  assert.equal(page.mainEntity['@id'], person['@id']);
+  assert.equal(person.mainEntityOfPage['@id'], page['@id']);
+  assert.equal(page.url, SITE_URL + '/about');
+  assert(about.includes('<h1>' + person.name + '</h1>'));
+  assert(about.includes(person.description));
+  assert(home.includes('href="/about"'));
+  for (const url of person.sameAs) assert(about.includes('href="' + url + '"'));
+  for (const project of projects) {
+    const html = await read('projects/' + project.id + '.html');
+    const schema = schemaOf(html);
+    assert.equal(schema.about.name, project.title);
+    assert.equal(schema.about.sameAs, project.githubUrl);
+    assert.equal(schema.author['@id'], person['@id']);
+    assert(html.includes('href="/about" rel="author"'));
+  }
+});
+
+test('explicit preview environments cannot be indexed, even with a primary domain', () => {
+  assert.equal(isProduction({ VERCEL_ENV: 'preview', VERCEL_PROJECT_PRODUCTION_URL: 'jancee.vercel.app' }), false);
+  assert.equal(isProduction({ VERCEL_ENV: 'development' }), false);
+  assert.equal(isProduction({ VERCEL_ENV: 'production' }), true);
+  const previous = process.env.VERCEL_ENV;
+  try {
+    process.env.VERCEL_ENV = 'preview';
+    assert(robots().includes('Disallow: /'));
+    assert(metadata('<head></head>', { title: 'Preview', description: 'Preview' }).includes('noindex, nofollow'));
+  } finally { if (previous === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = previous; }
+});
+
+test('optional Google verification token renders safely in the head', () => {
+  const previous = process.env.GOOGLE_SITE_VERIFICATION;
+  try {
+    delete process.env.GOOGLE_SITE_VERIFICATION;
+    assert(!metadata('<head></head>', { title: 'Home', description: 'Home' }).includes('google-site-verification'));
+    process.env.GOOGLE_SITE_VERIFICATION = 'token-123"><script>alert(1)</script>';
+    const html = metadata('<head></head>', { title: 'Home', description: 'Home' });
+    assert(html.includes('name="google-site-verification"'));
+    assert(html.includes('token-123&quot;&gt;&lt;script&gt;'));
+    assert(!html.includes('<script>alert'));
+  } finally { if (previous === undefined) delete process.env.GOOGLE_SITE_VERIFICATION; else process.env.GOOGLE_SITE_VERIFICATION = previous; }
+});
+
+test('catalog structured data describes exactly the visible canonical projects', async () => {
+  const html = await read('projects.html');
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  assert.equal(schema['@type'], 'CollectionPage');
+  assert.equal(schema.mainEntity.numberOfItems, projects.length);
+  assert.equal(schema.mainEntity.itemListElement.length, projects.length);
+  for (const [index, project] of projects.entries()) {
+    const entry = schema.mainEntity.itemListElement[index];
+    assert.equal(entry.position, index + 1);
+    assert.equal(entry.item.name, project.title);
+    assert.equal(entry.item.url, SITE_URL + '/projects/' + project.id);
+    assert(html.includes('href="/projects/' + project.id + '"'));
+  }
+  const experience = await read('experience.html');
+  const credentials = JSON.parse(experience.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  assert.equal(credentials.url, SITE_URL + '/experience');
+  assert.equal(credentials.about.name, 'Jancee Kenn Escuro Abonita');
+});
+
+test('case studies have real section links, breadcrumbs, and unique full-size social cards', async () => {
+  const social = new Set();
+  for (const project of projects) {
+    const html = await read('projects/' + project.id + '.html');
+    assert(html.includes('aria-label="Breadcrumb"'));
+    assert(html.includes('aria-label="Case study sections"'));
+    const contents = html.match(/<details class="case-contents"[\s\S]*?<\/details>/)[0];
+    const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
+    for (const [, id] of contents.matchAll(/href="#([^"]+)"/g)) assert(ids.has(id), project.id + ': broken section link ' + id);
+    assert(html.includes('Read résumé (PDF)'));
+    const image = tags(html, 'meta').find(tag => tag.property === 'og:image').content;
+    assert(!social.has(image), 'Repeated project share image'); social.add(image);
+    const bytes = await readFile(new URL('../dist/' + image.slice(SITE_URL.length + 1), import.meta.url));
+    assert.equal(bytes.readUInt32BE(16), 1200);
+    assert.equal(bytes.readUInt32BE(20), 630);
+    assert(html.includes('href="/assets/js/case-navigation.') || tags(html, 'script').some(script => script.src?.includes('/case-navigation.')));
+  }
+});
+
+test('production pages use one fingerprinted stylesheet while preserving no-script navigation', async () => {
+  for (const file of ['index.html', 'projects.html', 'experience.html', 'about.html', 'projects/ecoprint.html']) {
+    const html = await read(file);
+    const styles = tags(html, 'link').filter(tag => tag.rel === 'stylesheet');
+    assert.equal(styles.length, 1, file);
+    assert.match(styles[0].href, /^\/assets\/css\/page\.[a-f0-9]{12}\.css$/);
+    const css = await readFile(new URL('../dist' + styles[0].href, import.meta.url), 'utf8');
+    assert(css.includes('--paper:'));
+    assert(css.includes('@font-face'));
+    assert(css.includes('.project-search-field'));
+    for (const [, asset] of css.matchAll(/url\("(\/assets\/[^"?#]+)"\)/g)) await access(new URL('../dist' + asset, import.meta.url));
+    assert(html.includes('<noscript>'));
+    assert(html.includes('#mobile-nav[hidden]'));
+  }
+});
+
+test('image sitemap references existing case-study assets and valid modification dates', async () => {
+  const xml = await read('sitemap.xml');
+  assert(xml.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
+  for (const [, image] of xml.matchAll(/<image:loc>(.*?)<\/image:loc>/g)) await access(new URL('../dist/' + image.slice(SITE_URL.length + 1), import.meta.url));
+  for (const [, date] of xml.matchAll(/<lastmod>(.*?)<\/lastmod>/g)) assert(Number.isFinite(Date.parse(date)), 'Invalid sitemap date');
+});

@@ -1,0 +1,184 @@
+// Shared, build-time metadata: crawlers receive complete HTML without JavaScript.
+import { caseStudyLayout } from './case-layout.mjs';
+export const SITE_URL = 'https://jancee.vercel.app';
+export const SITE_NAME = 'Jancee Kenn Escuro Abonita';
+export const NAME_ALIASES = ['Jancee Kenn E. Abonita', 'Jancee Kenn Abonita', 'jkabonita'];
+export const HOME_TITLE = `${SITE_NAME} | Software Developer`;
+export const HOME_DESCRIPTION = 'Jancee Kenn Escuro Abonita, a software developer in Metro Manila, builds Laravel and TypeScript web apps, applied AI, computer vision, and IoT systems.';
+export const PROFILE_DESCRIPTION = 'Jancee Kenn Escuro Abonita is a junior software developer in Pasay City, Metro Manila, Philippines, and a BS Information Technology graduate of Camarines Sur Polytechnic Colleges, Class of 2026. His work spans full-stack web development, applied AI and IoT.';
+export const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const jsonLd = value => JSON.stringify(value).replace(/</g, '\u003c');
+const imageUrl = `${SITE_URL}/assets/og/jk-social-preview.png`;
+const personId = `${SITE_URL}/#person`;
+const websiteId = `${SITE_URL}/#website`;
+
+export function isProduction(env = process.env) {
+  // An explicit preview/development environment always wins over the primary URL.
+  if (env.VERCEL_ENV) return env.VERCEL_ENV === 'production';
+  if (env.VERCEL_TARGET_ENV) return env.VERCEL_TARGET_ENV === 'production';
+  return !env.VERCEL; // A local build is a production artifact by default.
+}
+
+export function personSchema() {
+  return { '@type': 'Person', '@id': personId, name: SITE_NAME,
+      givenName: 'Jancee Kenn', additionalName: 'Escuro', familyName: 'Abonita',
+      alternateName: NAME_ALIASES, jobTitle: 'Junior Software Developer',
+      url: SITE_URL, image: `${SITE_URL}/assets/portraits/jancee-profile-2026-640.webp`,
+      description: PROFILE_DESCRIPTION,
+      mainEntityOfPage: { '@id': `${SITE_URL}/about#profile` },
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Camarines Sur Polytechnic Colleges' },
+      address: { '@type': 'PostalAddress', addressLocality: 'Pasay City', addressRegion: 'Metro Manila', addressCountry: 'PH' },
+      email: 'abonita.jancee@gmail.com',
+      sameAs: ['https://github.com/jkabonita', 'https://www.linkedin.com/in/janceeabonita', 'https://www.facebook.com/theonlyjancee', 'https://www.instagram.com/theonlyjancee/', 'https://www.tiktok.com/@theonlyjancee'],
+      knowsAbout: ['Full-Stack Web Development', 'PHP', 'JavaScript', 'TypeScript', 'Python', 'C#', 'C++', 'SQL', 'HTML', 'CSS', 'Laravel', 'CodeIgniter', 'Vue 3', 'Livewire', 'Inertia.js', 'Tailwind CSS', 'Bootstrap', 'PyTorch', 'YOLOv8', 'OpenCV', 'Raspberry Pi', 'MySQL', 'SQLite', 'PostgreSQL', 'Git', 'Docker', 'Vercel'] };
+}
+
+export function websiteSchema() {
+  return { '@type': 'WebSite', '@id': websiteId, name: SITE_NAME,
+    alternateName: NAME_ALIASES, url: SITE_URL,
+    description: HOME_DESCRIPTION, inLanguage: 'en', publisher: { '@id': personId }, about: { '@id': personId } };
+}
+
+export function homepageSchema() {
+  return { '@context': 'https://schema.org', '@graph': [personSchema(), websiteSchema(),
+    { '@type': 'WebPage', '@id': `${SITE_URL}/#webpage`, url: SITE_URL, name: HOME_TITLE,
+      isPartOf: { '@id': websiteId }, mainEntity: { '@id': personId }, about: { '@id': personId }, inLanguage: 'en' }
+  ] };
+}
+
+export function profileSchema() {
+  return { '@context': 'https://schema.org', '@graph': [personSchema(), websiteSchema(),
+    { '@type': 'ProfilePage', '@id': `${SITE_URL}/about#profile`, url: `${SITE_URL}/about`,
+      name: `About ${SITE_NAME} — Software Developer`, description: PROFILE_DESCRIPTION,
+      mainEntity: { '@id': personId }, isPartOf: { '@id': websiteId }, inLanguage: 'en',
+      author: { '@id': personId } }
+  ] };
+}
+
+export function breadcrumbSchema(items) {
+  return { '@type': 'BreadcrumbList', itemListElement: items.map(([name, route], index) => ({
+    '@type': 'ListItem', position: index + 1, name, item: SITE_URL + route
+  })) };
+}
+
+export function collectionSchema(projects) {
+  return { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': SITE_URL + '/projects#webpage',
+    url: SITE_URL + '/projects', name: 'Software, AI and IoT projects', inLanguage: 'en',
+    isPartOf: { '@id': websiteId }, about: { '@id': personId }, author: personSchema(),
+    breadcrumb: breadcrumbSchema([['Home', ''], ['Projects', '/projects']]),
+    mainEntity: { '@type': 'ItemList', numberOfItems: projects.length,
+      itemListElement: projects.map((project, index) => ({ '@type': 'ListItem', position: index + 1,
+        item: { '@type': 'CreativeWork', '@id': SITE_URL + '/projects/' + project.id + '#project',
+          name: project.title, description: project.summary, url: SITE_URL + '/projects/' + project.id,
+          creator: { '@id': personId } } })) } };
+}
+
+export function experienceSchema() {
+  return { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': SITE_URL + '/experience#webpage',
+    url: SITE_URL + '/experience', name: 'Experience and credentials — ' + SITE_NAME,
+    inLanguage: 'en', isPartOf: { '@id': websiteId }, about: personSchema(),
+    breadcrumb: breadcrumbSchema([['Home', ''], ['Experience', '/experience']]) };
+}
+
+export function metadata(html, { route = '', title, description, schema, socialImage } = {}) {
+  const canonical = `${SITE_URL}${route}`;
+  const production = isProduction();
+  const social = socialImage || { src: imageUrl, width: 1200, height: 630, alt: 'Jancee Kenn Escuro Abonita — software development, applied AI and IoT' };
+  // Replace existing metadata once so descriptions and social previews cannot drift.
+  html = html.replace(/<title>[\s\S]*?<\/title>\s*/gi, '')
+    .replace(/<meta\b[^>]*(?:name=["'](?:description|robots|twitter:[^"']+|google-site-verification)["']|property=["']og:[^"']+["'])[^>]*>\s*/gi, '')
+    .replace(/<link\b[^>]*rel=["']canonical["'][^>]*>\s*/gi, '');
+  if (schema) html = html.replace(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>\s*/gi, '');
+  const tags = [
+    `<title>${escapeHtml(title)}</title>`,
+    `<meta name="description" content="${escapeHtml(description)}">`,
+    `<link rel="canonical" href="${canonical}">`,
+    `<meta name="robots" content="${production ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'}">`,
+    `<meta property="og:title" content="${escapeHtml(title)}">`,
+    `<meta property="og:description" content="${escapeHtml(description)}">`,
+    `<meta property="og:url" content="${canonical}">`,
+    `<meta property="og:site_name" content="${SITE_NAME}">`,
+    '<meta property="og:type" content="website">',
+    '<meta property="og:locale" content="en_PH">',
+    `<meta property="og:image" content="${escapeHtml(social.src)}">`,
+    '<meta property="og:image:type" content="image/png">',
+    `<meta property="og:image:width" content="${social.width}">`,
+    `<meta property="og:image:height" content="${social.height}">`,
+    `<meta property="og:image:alt" content="${escapeHtml(social.alt)}">`,
+    '<meta name="twitter:card" content="summary_large_image">',
+    `<meta name="twitter:title" content="${escapeHtml(title)}">`,
+    `<meta name="twitter:description" content="${escapeHtml(description)}">`,
+    `<meta name="twitter:image" content="${escapeHtml(social.src)}">`,
+    `<meta name="twitter:image:alt" content="${escapeHtml(social.alt)}">`
+  ];
+  if (process.env.GOOGLE_SITE_VERIFICATION?.trim()) tags.push(`<meta name="google-site-verification" content="${escapeHtml(process.env.GOOGLE_SITE_VERIFICATION.trim())}">`);
+  if (schema) tags.push(`<script type="application/ld+json">${jsonLd(schema)}</script>`);
+  return html.replace('</head>', `  ${tags.join('\n  ')}\n</head>`);
+}
+
+const list = items => `<ul>${(items || []).map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
+const section = (title, body) => `<section class="dialog-section"><h2>${escapeHtml(title)}</h2>${body}</section>`;
+const local = value => `/${String(value).replace(/^\/+/, '')}`;
+const link = (url, label) => {
+  if (!url || new URL(url).protocol !== 'https:') return '';
+  return `<a class="button button-text" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)} ↗</a>`;
+};
+
+export function projectPage(template, project, projects) {
+  const p = project;
+  const description = p.summary.length > 160 ? `${p.summary.slice(0, 157).replace(/\s+\S*$/, '')}…` : p.summary;
+  const technologies = `<dl class="project-stack" aria-label="Project technology">${(p.technologyGroups || []).map(group => `<div><dt>${escapeHtml(group.label)}</dt><dd>${group.items.map(escapeHtml).join(' · ')}</dd></div>`).join('')}</dl>`;
+  const gallery = !p.gallery?.length ? '' : section(p.galleryTitle || 'Project photos',
+    `<p>${escapeHtml(p.galleryNote)}</p><div class="project-gallery-grid">${p.gallery.map((photo, index) =>
+      `<figure class="project-gallery-item${index === 0 ? ' project-gallery-item--featured' : ''}"><a class="project-gallery-button" href="${local(photo.src)}" data-case-photo="${index}" aria-label="Open ${escapeHtml(photo.title)}"><span class="project-gallery-frame"><img src="${local(photo.thumbnail || photo.src)}" alt="${escapeHtml(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async"></span></a><figcaption><strong>${escapeHtml(photo.title)}</strong><span>${escapeHtml([photo.credit, photo.date].filter(Boolean).join(' · '))}</span></figcaption></figure>`).join('')}</div>`);
+  const status = p.deployment ? `<aside class="project-status" data-state="${escapeHtml(p.deployment.state)}"><strong>${escapeHtml(p.deployment.label)}</strong><p>${escapeHtml(p.deployment.summary)}</p><small>${escapeHtml(p.deployment.source)} · ${escapeHtml(p.deployment.updatedOn)}</small></aside>` : '';
+  const article = `<main id="main" class="container case-study-page" data-case-study="${p.id}"><article>
+    <a class="inline-link" href="/projects">← All projects</a>
+    <header><p class="dialog-eyebrow">${escapeHtml(p.category)} / ${escapeHtml(p.year)}</p><h1>${escapeHtml(p.title)}</h1><p class="dialog-subtitle">${escapeHtml(p.subtitle)}</p><p class="case-study-summary">${escapeHtml(p.summary)}</p>${p.organization ? `<p><strong>Client:</strong> ${escapeHtml(p.organization)}</p>` : ''}<p>Case study by <a href="/about" rel="author">${SITE_NAME}</a></p></header>
+    ${status}${p.attribution ? `<p>${escapeHtml(p.attribution)}</p>` : ''}${technologies}
+    ${section('Purpose & capabilities', `<p>${escapeHtml(p.problem)}</p>${list(p.features)}`)}
+    ${section('How I built it', `<p>${escapeHtml(p.architecture)}</p><div class="topology" aria-label="System architecture">${(p.topology || []).map(item => `<span>${escapeHtml(item)}</span>`).join('<i aria-hidden="true">→</i>')}</div>`)}
+    ${(p.detailSections || []).map(detail => section(detail.title, `${detail.text ? `<p>${escapeHtml(detail.text)}</p>` : ''}<${detail.ordered ? 'ol' : 'ul'} class="dialog-detail-list">${detail.items.map(item => `<li><strong>${escapeHtml(item.label)}</strong> ${escapeHtml(item.text)}</li>`).join('')}</${detail.ordered ? 'ol' : 'ul'}>`)).join('')}
+    ${section('Scope & outcomes', list(p.outcomes))}${gallery}
+    ${p.sourceNote ? `<p class="dialog-source-note">${escapeHtml(p.sourceNote)}</p>` : ''}
+    ${p.sourceLinks?.length ? section('Reviewed sources', `<p>Repository reviewed · ${escapeHtml(p.reviewedOn)}</p><div class="project-evidence-links">${p.sourceLinks.map(source => link(source.url, source.label)).join('')}</div>`) : ''}
+    <div class="dialog-links">${link(p.liveUrl, 'Visit project')}${link(p.githubUrl, 'View source')}</div>
+    ${section('More projects', `<ul>${projects.filter(other => other.id !== p.id).map(other => `<li><a href="/projects/${other.id}">${escapeHtml(other.title)}</a></li>`).join('')}</ul>`)}
+  </article></main>`;
+  let html = template.replace(/<main\b[^>]*>[\s\S]*?<\/main>/, caseStudyLayout(article, p, projects, escapeHtml));
+  html = html.replace('<link rel="stylesheet" href="assets/css/experience-quality.css">', '<link rel="stylesheet" href="/assets/css/case-study.css">\n<link rel="stylesheet" href="/assets/css/experience-quality.css">');
+  html = html.replace('</body>', '<script src="/assets/js/case-navigation.js" defer></script>\n</body>');
+  // A case study is a child of Projects; avoid announcing the catalog as the current page.
+  html = html.replace(/(<nav (?:class="desktop-nav"|id="mobile-nav")[\s\S]*?<\/nav>)/g, nav => nav.replace(/\saria-current="page"/g, ''));
+  // The template and its styles were written for root pages. Keep nested URLs absolute.
+  html = html.replace(/(["'(])assets\//g, '$1/assets/');
+  return metadata(html, { route: `/projects/${p.id}`, title: `${p.title} | ${SITE_NAME}`, description,
+    socialImage: { src: `${SITE_URL}/assets/og/projects/${p.id}.png`, width: 1200, height: 630, alt: `${p.title} — ${p.subtitle}. A project by ${SITE_NAME}.` }, schema: {
+    '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${SITE_URL}/projects/${p.id}#webpage`,
+    url: `${SITE_URL}/projects/${p.id}`, name: `${p.title} — Case Study`, description, inLanguage: 'en',
+    isPartOf: { '@id': websiteId }, author: { '@id': personId, '@type': 'Person', name: SITE_NAME, url: SITE_URL },
+    about: { '@type': 'CreativeWork', '@id': `${SITE_URL}/projects/${p.id}#project`, name: p.title,
+      description: p.summary, url: `${SITE_URL}/projects/${p.id}`, sameAs: p.githubUrl,
+      ...(p.gallery?.[0] ? { image: `${SITE_URL}/${p.gallery[0].src}` } : {}) },
+    relatedLink: `${SITE_URL}/about`,
+    breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE_URL}/projects` },
+      { '@type': 'ListItem', position: 3, name: p.title, item: `${SITE_URL}/projects/${p.id}` }
+    ] }
+  } });
+}
+
+export function robots() {
+  return `User-agent: *\n${isProduction() ? 'Allow: /' : 'Disallow: /'}\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
+}
+
+export function sitemap(projects, lastmod) {
+  const routes = [['', '1.0'], ['/about', '0.9'], ['/projects', '0.9'], ['/experience', '0.8'], ...projects.map(p => [`/projects/${p.id}`, '0.8'])];
+  const projectImages = new Map(projects.filter(p => p.gallery?.length).map(p => [`/projects/${p.id}`, p.gallery[0].src]));
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${routes.map(([route, priority]) => {
+    const modified = typeof lastmod === 'string' ? lastmod : lastmod[route];
+    const image = projectImages.get(route);
+    return `  <url><loc>${SITE_URL}${route}</loc><lastmod>${escapeHtml(modified)}</lastmod><priority>${priority}</priority>${image ? `<image:image><image:loc>${escapeHtml(SITE_URL + '/' + image)}</image:loc></image:image>` : ''}</url>`;
+  }).join('\n')}\n</urlset>\n`;
+}
