@@ -2,7 +2,7 @@
 
 Reviewed: November 29, 2026
 
-This audit records the public GitHub source used to update Jancee Kenn E. Abonita’s portfolio. It covers the nine displayed repositories, application code, dependency manifests, routes, and project documentation. Links below point to the exact reviewed commits.
+This audit records the public GitHub source used to update Jancee Kenn Escuro Abonita’s portfolio. It covers the nine displayed repositories, application code, dependency manifests, routes, and project documentation. Links below point to the exact reviewed commits.
 
 ## What the portfolio can accurately emphasize
 

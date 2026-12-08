@@ -337,4 +337,4 @@ transform: translateY(-8px) scale(1.02);
 
 **Last Updated**: 2026-11-26
 **Version**: 1.0.0
-**Maintained by**: Jancee Kenn Abonita
+**Maintained by**: Jancee Kenn Escuro Abonita

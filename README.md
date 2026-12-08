@@ -1,6 +1,6 @@
-# Jancee Kenn Abonita - Portfolio Website
+# Jancee Kenn Escuro Abonita - Portfolio Website
 
-> **A junior software engineer’s portfolio featuring web applications, computer vision, campus systems, and community software.**
+> **A 2026 BSIT fresh graduate’s portfolio featuring applied AI, machine learning, computer vision, campus platforms, and community software.**
 
 [![Deployment Status](https://img.shields.io/badge/status-production%20ready-brightgreen)]()
 [![HTML](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)]()
@@ -12,6 +12,64 @@
 - **Main Site**: [Deploy to your preferred platform](#deployment)
 - **Tech Stack**: HTML5, custom CSS, vanilla JavaScript
 - **Features**: Dark/Light theme, Scroll animations, Responsive design, Accessible
+
+---
+
+## Résumé
+
+[Download my updated résumé (PDF)](Jancee-Kenn-E-Abonita-Resume.pdf)
+
+Junior Software Developer and 2026 BSIT graduate from Camarines Sur Polytechnic Colleges, with experience in production web platforms, applied machine learning, and IoT.
+
+## Portfolio application screenshots
+
+### EcoPrint
+
+[![EcoPrint application screenshot: Campus printing dashboard with recycling activity, print logs, and credit tracking.](assets/projects/ecoprint/admin-dashboard.webp)](https://jancee.vercel.app/projects.html?project=ecoprint)
+
+Built real-time YOLOv8/OpenCV bottle sorting on Raspberry Pi, linking student IDs through RFID/NFC to free campus print credits.
+
+[Case study](https://jancee.vercel.app/projects.html?project=ecoprint) · [Source code](https://github.com/jkabonita/EcoPrint-RVM-WebApp)
+
+### DEJAVOTE
+
+[![DEJAVOTE application screenshot: Campus election portal with election status and institutional Google sign-in.](assets/projects/dejavote/dejavote-system-home.webp)](https://jancee.vercel.app/projects.html?project=dejavote)
+
+Built secure campus elections for 15,000+ students with institutional Firebase Authentication, voter eligibility checks, OTP verification, and duplicate-vote prevention.
+
+[Case study](https://jancee.vercel.app/projects.html?project=dejavote) · [Source code](https://github.com/jkabonita/DIGIVote)
+
+### PRODAXSYS
+
+[![PRODAXSYS application screenshot: Administration dashboard for sales, inventory, and vehicle-pass operations.](assets/projects/prodaxsys/admin-dashboard.webp)](https://jancee.vercel.app/projects.html?project=prodaxsys)
+
+Integrated PayMongo GCash payments with POS, inventory, and QR/OCR vehicle-pass workflows, reducing payment reconciliation time by 40%.
+
+[Case study](https://jancee.vercel.app/projects.html?project=prodaxsys) · [Source code](https://github.com/jkabonita/CSPC---Production-and-Auxiliary-Services)
+
+### MASROPLAN
+
+[![MASROPLAN application screenshot: Clinical duty and rotation calendar with course, section, and instructor filters.](assets/projects/masroplan/coordinator-calendar.webp)](https://jancee.vercel.app/projects.html?project=masroplan)
+
+Built a scheduling platform for clinical rotations, instructor assignments, attendance, and duty updates at the CSPC College of Health Sciences.
+
+[Case study](https://jancee.vercel.app/projects.html?project=masroplan) · [Source code](https://github.com/jkabonita/CSPC-CHS-Scheduling-System)
+
+### GRAMATECHA
+
+[![GRAMATECHA application screenshot: Filipino learning platform homepage with lessons, videos, and quizzes.](assets/projects/gramatecha/learning-platform-home.webp)](https://jancee.vercel.app/projects.html?project=gramatecha)
+
+Built a learning platform for CBSUA Pili Campus with reading materials, video lessons, and quizzes.
+
+[Case study](https://jancee.vercel.app/projects.html?project=gramatecha) · [Source code](https://github.com/jkabonita/Gramatecha)
+
+### SSC Website
+
+[![SSC Website application screenshot: Student council homepage with officer, document, and event navigation.](assets/projects/ssc-website/council-homepage.webp)](https://jancee.vercel.app/projects.html?project=ssc-website)
+
+Built the CSPC Supreme Student Council website with public council information, document management, PDF reporting, and attendance-portal access.
+
+[Case study](https://jancee.vercel.app/projects.html?project=ssc-website) · [Source code](https://github.com/jkabonita/SSC-Website-Vanilla)
 
 ---
 
@@ -27,17 +85,18 @@
 
 ### Technical Implementation
 - ✅ **Zero Build Dependencies** - Pure HTML/CSS/JS
-- ✅ **Fast Load Times** - Optimized assets, CDN fonts
+- ✅ **Fast Load Times** - Shared cacheable styles, deferred scripts, on-demand case-study data, and responsive WebP assets
 - ✅ **SEO Optimized** - Semantic HTML, meta tags
 - ✅ **Progressive Enhancement** - Works without JavaScript
 - ✅ **Cross-Browser Compatible** - Modern browsers supported
 
 ### Content Sections
-1. **Hero & Metrics** - Status badge, bio, 4-column key metrics
-2. **Projects Showcase** - Filterable project cards with case study modals
-3. **Experience Timeline** - Professional history & credentials
-4. **Tech Stack Matrix** - Organized by category
-5. **Contact Section** - Email, GitHub, LinkedIn links
+1. **Hero & Metrics** - Fresh Graduate / Class of 2026, full-stack and AI/ML positioning, direct AI case-study links, and engineering impact
+2. **AI & Machine Learning** - EcoPrint object detection, Buyo leaf classification, and model-to-hardware capabilities
+3. **Projects Showcase** - Filterable project cards with case study modals; `projects.html?category=ai-ml#catalog` opens the AI/ML collection
+4. **Experience Timeline** - Professional history & credentials
+5. **Tech Stack Matrix** - Web, cloud, applied machine learning, and hardware integration
+6. **Contact Section** - Email, GitHub, LinkedIn links
 
 ---
 
@@ -59,6 +118,33 @@ portfolio/
 ## 🌐 Deployment
 
 ### Deploy to Vercel
+
+Vercel runs `node scripts/build.mjs` and publishes `dist/`. The build fingerprints CSS, JavaScript, and project JSON by content, then rewrites their references, including the on-demand case-study loader. These assets use one-year immutable browser caching; a changed file gets a new URL automatically. HTML stays revalidated so deployments appear promptly. Images retain their existing one-day browser cache and background revalidation.
+
+To preview the production build locally:
+
+```bash
+node scripts/build.mjs
+node scripts/preview.mjs 4188
+```
+
+The preview supports clean routes, Brotli/gzip compression and production-style cache headers. It binds to `127.0.0.1` and serves static pages; the assistant API requires the Vercel runtime.
+
+The build combines each page’s CSS in cascade order into one compact, content-fingerprinted stylesheet, preserves no-JavaScript navigation and inlines the theme initializer to avoid a blocking script request. Original source styles remain editable in place.
+
+The project catalog includes search by project, technology or purpose, combined category filters, live result counts and empty-state recovery. Search/filter URLs restore on reload and browser Back. All nine projects remain available without JavaScript. Case studies include visible breadcrumbs, linked contents, reading estimates, related work and contact/résumé actions.
+
+Each case study has a distinct 1200 × 630 social preview in `assets/og/projects/`. To regenerate previews after changing project titles, screenshots or technology lists, run `python scripts/generate-social-cards.py` locally (requires Pillow), then rebuild. Production builds use the checked-in images and need no Python dependencies. Catalog and experience pages include their own structured data; the sitemap includes existing case-study images.
+
+### Search metadata and crawlable case studies
+
+`scripts/seo.mjs` owns the canonical origin (`https://jancee.vercel.app`), page metadata, homepage Person/WebSite JSON-LD and static case-study rendering. The build produces nine `/projects/[slug]` pages from `assets/data/projects.json`, with the full article, photo captions and source references available without JavaScript. Existing `?project=` links redirect to these pages on Vercel; photo viewers remain an enhancement.
+
+Every production build generates `dist/robots.txt` and `dist/sitemap.xml`, including the homepage, project catalog, experience and all public case studies. Explicit preview/development builds emit `Disallow: /` and `noindex, nofollow` HTML metadata. `node scripts/build.mjs` creates a production artifact locally; Vercel uses `VERCEL_ENV` to select the indexing policy. Run `node --test scripts/seo.test.mjs` after building to verify the SEO output.
+
+The build also renders the public professional profile at `/about` from `scripts/profile.mjs`, using the existing portfolio's documented facts and evidence links. Its ProfilePage and Person entities share the same person identifier as the homepage and case-study authors. WebSite metadata uses the owner's name and known aliases. Update the visible profile whenever these facts change; structured data must continue to describe the visible content. The sitemap includes all 13 public pages. These changes improve source clarity and crawlability; they do not establish placement in Google AI Mode.
+
+Set the optional `GOOGLE_SITE_VERIFICATION` environment variable in Vercel to the exact verification token from Google Search Console, then redeploy. The build emits an escaped verification meta tag when the variable is present. Submit `https://jancee.vercel.app/sitemap.xml` in Search Console after verification.
 
 1. **Install Vercel CLI** (optional):
    ```bash
@@ -124,16 +210,11 @@ portfolio/
 <a href="mailto:your.email@example.com">...</a>
 ```
 
-**3. Project Data** (embedded in all four HTML files; keep the records and static cards synchronized):
-```javascript
-window.PORTFOLIO_PROJECTS = [
-  {
-    id: 'your-project',
-    title: 'Project Name',
-    // ... your project details
-  }
-];
-```
+**3. Project Data**: Edit `assets/data/projects.json`, the shared case-study source loaded on demand. Keep the lightweight `id` / `title` / `subtitle` indexes in the three `assets/js/*-interactions.js` files and the static project cards synchronized when adding or renaming projects.
+
+The landing page only downloads full case-study data when a visitor hovers, focuses, or opens a project. Direct case-study links load it immediately. The EcoPrint and Buyo banners and cards use native stretched links, with separate GitHub links.
+
+Shared project presentation rules live in `assets/css/portfolio-common.css`; page-specific styles remain in the HTML. Shared readability, navigation and discovery refinements live in `assets/css/experience-quality.css`. The production build fingerprints changed styles and scripts automatically, so manual version bumps are unnecessary.
 
 ### Theme Colors
 
@@ -211,7 +292,7 @@ npx http-server -p 8000
 
 ## 📄 License
 
-© 2026 Jancee Kenn Abonita. All rights reserved.
+© 2026 Jancee Kenn Escuro Abonita. All rights reserved.
 
 **Usage**: This portfolio is for personal/professional use. Feel free to use the code structure as a template for your own portfolio, but please replace all personal information, projects, and content with your own.
 
@@ -230,3 +311,14 @@ npx http-server -p 8000
 ## EcoPrint case study assets
 
 EcoPrint includes hardware, software, end-to-end workflow, and documented testing sections. Its View photos gallery contains 11 optimized images extracted from `ArdeaAlba_ACM.pdf` and `ArdeaAlba_UserGuide.pdf`, including the machine prototype and desktop/mobile interfaces. Original annotations are retained; personal names and emails in account screens are masked. `assets/projects/ecoprint/source-manifest.json` records each source page and redacted region. Test figures are attributed to the research paper, and team attribution and reviewed repository references are retained.
+
+
+## Byte portfolio assistant
+
+Byte combines the interactive robot cat with Groq chat and three ordered server-side credential slots: primary, secondary, then tertiary. Its panel includes topic suggestions, links to related portfolio records, stop/retry controls, and pet interactions. Conversations stay in sessionStorage in the current tab across page navigation; Clear chat resets the transcript and model history. Messages and limited history are sent through the server to Groq.
+
+Each build generates Byte's public reference from the shared profile identity, homepage introduction and skills, experience, leadership, education, certificates, and all nine project records. The generator is scripts/byte-knowledge.mjs; it writes lib/byte-knowledge.mjs. Edit the public source pages or project JSON and rebuild to sync Byte. The API uses lib/byte-context.mjs to select identity plus up to three relevant sections within a 9,000-character facts budget, retaining preceding turns for follow-up questions. Ordinary project answers omit gallery evidence and presentation configuration. Related-page links are selected from the indexed records and rendered as safe links, separate from model text. This is retrieval over portfolio records, not model training or live web browsing.
+
+The serverless endpoint is api/chat.mjs; its public portfolio reference is lib/byte-knowledge.mjs. Set GROQ_API_KEY, GROQ_SECONDARY_API_KEY and GROQ_TERTIARY_API_KEY as sensitive production environment variables in Vercel. Their optional model overrides are GROQ_MODEL (default openai/gpt-oss-20b), GROQ_SECONDARY_MODEL (default openai/gpt-oss-120b), and GROQ_TERTIARY_MODEL (default openai/gpt-oss-20b). Both default models were confirmed available through Groq on December 9, 2026. Each fallback key was validated with a real completion request. Never put credentials in HTML, browser JavaScript, or Git. Local secrets belong in ignored .env.local; .env.example contains names only. SambaNova has been removed from the runtime and active environment configuration.
+
+The endpoint validates message sizes, bounds history/output, restricts browser origins, and disables response caching. Credential slots have 8-, 6- and 6-second timeouts, for a worst-case 20-second upstream budget below the browser and function deadlines. Each configured key/model pair is tried at most once; unavailable slots are skipped. Rate limits, authentication failures, server failures, timeouts and malformed/empty responses can advance to the next slot. Successful replies and policy refusals stop failover. Provider diagnostics record only credential slot, model, failure class and HTTP status; they omit keys, visitor text and raw upstream bodies. A final outage does not mask an earlier rate limit. Its in-memory request throttling is per running instance, not a global account budget. Keys within one Groq organization can share quota limits. Refresh the reference knowledge when portfolio facts change.
