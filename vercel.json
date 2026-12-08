@@ -17,8 +17,165 @@
         {
           "key": "X-XSS-Protection",
           "value": "1; mode=block"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(css|js|data)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store, max-age=0"
+        }
+      ]
+    }
+  ],
+  "buildCommand": "node scripts/build.mjs",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/chat.mjs": {
+      "maxDuration": 30
+    }
+  },
+  "redirects": [
+    {
+      "source": "/projects",
+      "has": [
+        {
+          "type": "query",
+          "key": "project",
+          "value": "dejavote"
+        }
+      ],
+      "destination": "/projects/dejavote",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "has": [
+        {
+          "type": "query",
+          "key": "project",
+          "value": "prodaxsys"
+        }
+      ],
+      "destination": "/projects/prodaxsys",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "has": [
+        {
+          "type": "query",
+          "key": "project",
+          "value": "ecoprint"
+        }
+      ],
+      "destination": "/projects/ecoprint",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "has": [
+        {
+          "type": "query",
+          "key": "project",
+          "value": "gramatecha"
+        }
+      ],
+      "destination": "/projects/gramatecha",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "has": [
+        {
+          "type": "query",
+          "key": "project",
+          "value": "masroplan"
+        }
+      ],
+      "destination": "/projects/masroplan",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "has": [
+        {
+          "type": "query",
+          "key": "project",
+          "value": "buyo-leaf"
+        }
+      ],
+      "destination": "/projects/buyo-leaf",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "has": [
+        {
+          "type": "query",
+          "key": "project",
+          "value": "sk-management"
+        }
+      ],
+      "destination": "/projects/sk-management",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "has": [
+        {
+          "type": "query",
+          "key": "project",
+          "value": "ssc-website"
+        }
+      ],
+      "destination": "/projects/ssc-website",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "has": [
+        {
+          "type": "query",
+          "key": "project",
+          "value": "mtk-toolkit"
+        }
+      ],
+      "destination": "/projects/mtk-toolkit",
+      "permanent": true
     }
   ]
 }
