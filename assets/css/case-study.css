@@ -1,0 +1,13 @@
+.case-study-page{max-width:960px;padding-top:140px;padding-bottom:90px}
+.case-study-page article>header{margin:32px 0}
+.case-study-page h1{font-family:var(--display);font-size:clamp(2.25rem,6vw,4.5rem);line-height:1.08;letter-spacing:-.045em;overflow-wrap:anywhere}
+.case-study-page h2{font-family:var(--display);font-size:clamp(1.15rem,3vw,1.5rem);line-height:1.35;margin-bottom:16px}
+.case-study-page p,.case-study-page li{line-height:1.8}
+.case-study-page .case-study-summary{font-size:1.15rem;max-width:75ch;margin:24px 0}
+.case-study-page .dialog-subtitle{font-size:1.2rem}
+.case-study-page .dialog-section{padding:28px 0;border-top:1px solid var(--line)}
+.case-study-page .dialog-section li{margin-bottom:10px}
+.case-study-page .project-gallery-grid{margin-top:24px}
+.case-study-page .project-gallery-button{display:block}
+.case-study-page .dialog-links{display:flex;flex-wrap:wrap;gap:20px;margin:32px 0}
+@media(max-width:640px){.case-study-page{padding-top:110px;padding-bottom:50px}}
