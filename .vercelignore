@@ -10,3 +10,6 @@ netlify.toml
 .git/
 .env*
 deliverables/
+
+resume_review*/
+dist/
