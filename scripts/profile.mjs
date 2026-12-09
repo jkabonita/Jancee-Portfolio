@@ -42,7 +42,7 @@ export function profilePage(template, projects) {
       <p><a href="/projects/gramatecha">Read the GRAMATECHA case study and repository references ↗</a></p>
     </section>
     <section class="dialog-section" aria-labelledby="profile-work-title"><h2 id="profile-work-title">Selected software, AI and IoT projects</h2>
-      <div class="profile-projects">${selected.map(id => { const p = projects.find(project => project.id === id); return `<article><h3><a href="/projects/${p.id}">${esc(p.title)}</a></h3><p>${esc(p.summary)}</p><p class="profile-project-stack">${p.stack.map(esc).join(" · ")}</p><a class="inline-link" href="/projects/${p.id}">Case study, screenshots &amp; source ↗</a></article>`; }).join("")}</div>
+      <div class="profile-projects">${selected.map(id => { const p = projects.find(project => project.id === id); return `<article><h3><a href="/projects/${p.id}">${esc(p.title)}</a></h3>${p.organization ? `<p><strong>Client:</strong> ${esc(p.organization)}</p>` : String()}<p>${esc(p.summary)}</p><p class="profile-project-stack">${p.stack.map(esc).join(" · ")}</p><a class="inline-link" href="/projects/${p.id}">Case study, screenshots &amp; source ↗</a></article>`; }).join("")}</div>
       <p>DEJAVOTE’s documented reach of 15,000 students is project-owner-reported. Case studies distinguish repository-reviewed implementation details from reported operational outcomes and include deployment status.</p>
       <p><a href="/projects">Explore all nine projects ↗</a></p>
     </section>

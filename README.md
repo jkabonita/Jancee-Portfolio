@@ -29,6 +29,8 @@ Junior Software Developer and 2026 BSIT graduate from Camarines Sur Polytechnic 
 
 ### EcoPrint
 
+**Client:** Camarines Sur Polytechnic Colleges
+
 [![EcoPrint application screenshot: Campus printing dashboard with recycling activity, print logs, and credit tracking.](assets/projects/ecoprint/admin-dashboard.webp)](https://jancee.vercel.app/projects/ecoprint)
 
 Built real-time YOLOv8/OpenCV bottle sorting on Raspberry Pi, linking student IDs through RFID/NFC to free campus print credits.
@@ -37,6 +39,8 @@ Built real-time YOLOv8/OpenCV bottle sorting on Raspberry Pi, linking student ID
 
 ### DEJAVOTE
 
+**Client:** CSPC - Student Affairs and Services
+
 [![DEJAVOTE application screenshot: Campus election portal with election status and institutional Google sign-in.](assets/projects/dejavote/dejavote-system-home.webp)](https://jancee.vercel.app/projects/dejavote)
 
 Built secure campus elections for 15,000+ students with institutional Firebase Authentication, voter eligibility checks, OTP verification, and duplicate-vote prevention.
@@ -44,6 +48,8 @@ Built secure campus elections for 15,000+ students with institutional Firebase A
 [Case study](https://jancee.vercel.app/projects/dejavote) · [Source code](https://github.com/jkabonita/DIGIVote)
 
 ### PRODAXSYS
+
+**Client:** CSPC - Production and Auxiliary Services
 
 [![PRODAXSYS application screenshot: Administration dashboard for sales, inventory, and vehicle-pass operations.](assets/projects/prodaxsys/admin-dashboard.webp)](https://jancee.vercel.app/projects/prodaxsys)
 
