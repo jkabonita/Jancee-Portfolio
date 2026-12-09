@@ -132,13 +132,14 @@ test('PRODAXSYS exposes the catalog citation and all source views without JavaSc
   assert(html.includes('id="academic-reference"'));
   assert(html.includes('href="#academic-reference"'));
   for (const source of reference.links) assert(html.includes('href="' + source.url + '"'));
-  for (const name of reference.authors) assert(schema.citation.author.some(author => author.name === name));
+  assert.deepEqual(schema.citation.author.map(author => author.name), reference.authors);
+  assert.equal(schema.citation.author[0].name, 'Jancee Kenn E. Abonita');
   assert.equal(schema.citation['@type'], 'Thesis');
   assert.equal(schema.citation.datePublished, '2025');
   assert.equal(schema.citation.name, reference.title);
   assert.equal(schema.citation.url, reference.links[0].url);
   const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
-  for (const detail of [reference.callNumber, reference.extent, reference.source, reference.summary]) assert(text(visible).includes(detail));
+  for (const detail of [reference.authorship, reference.callNumber, reference.extent, reference.source, reference.summary]) assert(text(visible).includes(detail));
   assert(visible.includes('2025'));
   assert(html.includes(project.seoTitle.replace(/&/g, '&amp;')));
   assert(html.includes(project.seoDescription));

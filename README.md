@@ -53,9 +53,11 @@ Developed a CodeIgniter 4 and MySQL campus commerce platform for Camarines Sur P
 
 **Academic source — CSPC Learning Resources and Development Unit:** Abonita, J. K. E., Hugo, K. T. I., & Padua, J. P. M. (2025). *Web-based management system for CSPC's production and auxiliary services with inventory and sales tracking* [Unpublished undergraduate thesis, BS Information Technology, Camarines Sur Polytechnic Colleges]. 237 leaves. Main Library, Undergraduate Thesis Section; call number **UTH BSIT A154w 2025**; catalog record **33022**.
 
+**Thesis author:** Jancee Kenn E. Abonita, listed first and under the catalog's **By** entry. **Additional authors:** Kathleen Tess I. Hugo and Julian Paul M. Padua.
+
 The library abstract describes centralized campus ordering, inventory and sales records, vehicle-pass applications, payment processing, and reporting developed using Agile Scrum.
 
-[CSPC Library catalog record](https://library.cspc.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=33022) · [MARC metadata](https://library.cspc.edu.ph/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=33022) · [ISBD citation](https://library.cspc.edu.ph/cgi-bin/koha/opac-ISBDdetail.pl?biblionumber=33022) · [PRODAXSYS case study and academic reference](https://jancee.vercel.app/projects/prodaxsys#academic-reference)
+[Thesis Record (CSPC Library)](https://library.cspc.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=33022) · [MARC metadata](https://library.cspc.edu.ph/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=33022) · [ISBD citation](https://library.cspc.edu.ph/cgi-bin/koha/opac-ISBDdetail.pl?biblionumber=33022) · [PRODAXSYS case study and academic reference](https://jancee.vercel.app/projects/prodaxsys#academic-reference)
 
 ### MASROPLAN
 

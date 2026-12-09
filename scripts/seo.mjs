@@ -129,7 +129,7 @@ export function projectPage(template, project, projects) {
   const description = p.seoDescription || (p.summary.length > 160 ? `${p.summary.slice(0, 157).replace(/\s+\S*$/, '')}…` : p.summary);
   const reference = p.academicReference;
   const academicReference = !reference ? '' : section('Academic reference',
-    `<p>${escapeHtml(reference.citation)}</p><p>${escapeHtml(reference.summary)}</p><p>${escapeHtml(reference.holding)} · Call number: ${escapeHtml(reference.callNumber)} · ${escapeHtml(reference.extent)}</p><p>Source: ${escapeHtml(reference.source)} · Record ${escapeHtml(reference.recordId)} · Reviewed ${escapeHtml(reference.reviewedOn)}</p><div class="project-evidence-links">${reference.links.map(source => link(source.url, source.label)).join('')}</div>`);
+    `<p>${escapeHtml(reference.authorship)}</p><p>${escapeHtml(reference.citation)}</p><p>${escapeHtml(reference.summary)}</p><p>${escapeHtml(reference.holding)} · Call number: ${escapeHtml(reference.callNumber)} · ${escapeHtml(reference.extent)}</p><p>Source: ${escapeHtml(reference.source)} · Record ${escapeHtml(reference.recordId)} · Reviewed ${escapeHtml(reference.reviewedOn)}</p><div class="project-evidence-links">${reference.links.map(source => link(source.url, source.label)).join('')}</div>`);
   const technologies = `<dl class="project-stack" aria-label="Project technology">${(p.technologyGroups || []).map(group => `<div><dt>${escapeHtml(group.label)}</dt><dd>${group.items.map(escapeHtml).join(' · ')}</dd></div>`).join('')}</dl>`;
   const gallery = !p.gallery?.length ? '' : section(p.galleryTitle || 'Project photos',
     `<p>${escapeHtml(p.galleryNote)}</p><div class="project-gallery-grid">${p.gallery.map((photo, index) =>
