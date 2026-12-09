@@ -126,7 +126,10 @@ const link = (url, label) => {
 
 export function projectPage(template, project, projects) {
   const p = project;
-  const description = p.summary.length > 160 ? `${p.summary.slice(0, 157).replace(/\s+\S*$/, '')}…` : p.summary;
+  const description = p.seoDescription || (p.summary.length > 160 ? `${p.summary.slice(0, 157).replace(/\s+\S*$/, '')}…` : p.summary);
+  const reference = p.academicReference;
+  const academicReference = !reference ? '' : section('Academic reference',
+    `<p>${escapeHtml(reference.citation)}</p><p>${escapeHtml(reference.summary)}</p><p>${escapeHtml(reference.holding)} · Call number: ${escapeHtml(reference.callNumber)} · ${escapeHtml(reference.extent)}</p><p>Source: ${escapeHtml(reference.source)} · Record ${escapeHtml(reference.recordId)} · Reviewed ${escapeHtml(reference.reviewedOn)}</p><div class="project-evidence-links">${reference.links.map(source => link(source.url, source.label)).join('')}</div>`);
   const technologies = `<dl class="project-stack" aria-label="Project technology">${(p.technologyGroups || []).map(group => `<div><dt>${escapeHtml(group.label)}</dt><dd>${group.items.map(escapeHtml).join(' · ')}</dd></div>`).join('')}</dl>`;
   const gallery = !p.gallery?.length ? '' : section(p.galleryTitle || 'Project photos',
     `<p>${escapeHtml(p.galleryNote)}</p><div class="project-gallery-grid">${p.gallery.map((photo, index) =>
@@ -139,7 +142,7 @@ export function projectPage(template, project, projects) {
     ${section('Purpose & capabilities', `<p>${escapeHtml(p.problem)}</p>${list(p.features)}`)}
     ${section('How I built it', `<p>${escapeHtml(p.architecture)}</p><div class="topology" aria-label="System architecture">${(p.topology || []).map(item => `<span>${escapeHtml(item)}</span>`).join('<i aria-hidden="true">→</i>')}</div>`)}
     ${(p.detailSections || []).map(detail => section(detail.title, `${detail.text ? `<p>${escapeHtml(detail.text)}</p>` : ''}<${detail.ordered ? 'ol' : 'ul'} class="dialog-detail-list">${detail.items.map(item => `<li><strong>${escapeHtml(item.label)}</strong> ${escapeHtml(item.text)}</li>`).join('')}</${detail.ordered ? 'ol' : 'ul'}>`)).join('')}
-    ${section('Scope & outcomes', list(p.outcomes))}${gallery}
+    ${section('Scope & outcomes', list(p.outcomes))}${academicReference}${gallery}
     ${p.sourceNote ? `<p class="dialog-source-note">${escapeHtml(p.sourceNote)}</p>` : ''}
     ${p.sourceLinks?.length ? section('Reviewed sources', `<p>Repository reviewed · ${escapeHtml(p.reviewedOn)}</p><div class="project-evidence-links">${p.sourceLinks.map(source => link(source.url, source.label)).join('')}</div>`) : ''}
     <div class="dialog-links">${link(p.liveUrl, 'Visit project')}${link(p.githubUrl, 'View source')}</div>
@@ -152,10 +155,16 @@ export function projectPage(template, project, projects) {
   html = html.replace(/(<nav (?:class="desktop-nav"|id="mobile-nav")[\s\S]*?<\/nav>)/g, nav => nav.replace(/\saria-current="page"/g, ''));
   // The template and its styles were written for root pages. Keep nested URLs absolute.
   html = html.replace(/(["'(])assets\//g, '$1/assets/');
-  return metadata(html, { route: `/projects/${p.id}`, title: `${p.title} | ${SITE_NAME}`, description,
+  return metadata(html, { route: `/projects/${p.id}`, title: p.seoTitle || `${p.title} | ${SITE_NAME}`, description,
     socialImage: { src: `${SITE_URL}/assets/og/projects/${p.id}.png`, width: 1200, height: 630, alt: `${p.title} — ${p.subtitle}. A project by ${SITE_NAME}.` }, schema: {
     '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${SITE_URL}/projects/${p.id}#webpage`,
     url: `${SITE_URL}/projects/${p.id}`, name: `${p.title} — Case Study`, description, inLanguage: 'en',
+    ...(reference ? { citation: { '@type': 'Thesis', '@id': reference.links[0].url,
+      name: reference.title, url: reference.links[0].url,
+      author: reference.authors.map((name, index) => ({ '@type': 'Person', name, ...(index === 0 ? { '@id': personId } : {}) })),
+      datePublished: reference.year, inSupportOf: 'Bachelor of Science in Information Technology',
+      identifier: `CSPC Library record ${reference.recordId}; ${reference.callNumber}`,
+      sourceOrganization: { '@type': 'CollegeOrUniversity', name: 'Camarines Sur Polytechnic Colleges' } } } : {}),
     isPartOf: { '@id': websiteId }, author: { '@id': personId, '@type': 'Person', name: SITE_NAME, url: SITE_URL },
     about: { '@type': 'CreativeWork', '@id': `${SITE_URL}/projects/${p.id}#project`, name: p.title,
       description: p.summary, url: `${SITE_URL}/projects/${p.id}`, sameAs: p.githubUrl,

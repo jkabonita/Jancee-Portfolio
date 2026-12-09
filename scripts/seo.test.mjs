@@ -124,6 +124,26 @@ test('explicit preview environments cannot be indexed, even with a primary domai
   } finally { if (previous === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = previous; }
 });
 
+test('PRODAXSYS exposes the catalog citation and all source views without JavaScript', async () => {
+  const project = projects.find(project => project.id === 'prodaxsys');
+  const reference = project.academicReference;
+  const html = await read('projects/prodaxsys.html');
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  assert(html.includes('id="academic-reference"'));
+  assert(html.includes('href="#academic-reference"'));
+  for (const source of reference.links) assert(html.includes('href="' + source.url + '"'));
+  for (const name of reference.authors) assert(schema.citation.author.some(author => author.name === name));
+  assert.equal(schema.citation['@type'], 'Thesis');
+  assert.equal(schema.citation.datePublished, '2025');
+  assert.equal(schema.citation.name, reference.title);
+  assert.equal(schema.citation.url, reference.links[0].url);
+  const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+  for (const detail of [reference.callNumber, reference.extent, reference.source, reference.summary]) assert(text(visible).includes(detail));
+  assert(visible.includes('2025'));
+  assert(html.includes(project.seoTitle.replace(/&/g, '&amp;')));
+  assert(html.includes(project.seoDescription));
+});
+
 test('optional Google verification token renders safely in the head', () => {
   const previous = process.env.GOOGLE_SITE_VERIFICATION;
   try {

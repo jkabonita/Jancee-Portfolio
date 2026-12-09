@@ -1,6 +1,10 @@
-# Jancee Kenn Escuro Abonita - Portfolio Website
+# Jancee Kenn Escuro Abonita | Software Developer Portfolio
 
 > **A 2026 BSIT fresh graduate’s portfolio featuring applied AI, machine learning, computer vision, campus platforms, and community software.**
+
+Jancee Kenn Escuro Abonita (jkabonita) is a junior software developer in Pasay City, Metro Manila, Philippines. This portfolio presents full-stack web development, PHP, Laravel, CodeIgniter, JavaScript, TypeScript, Python, applied AI, computer vision, and IoT projects built for campus and community services.
+
+[Portfolio](https://jancee.vercel.app) · [About Jancee](https://jancee.vercel.app/about) · [Software projects](https://jancee.vercel.app/projects) · [GitHub profile](https://github.com/jkabonita)
 
 [![Deployment Status](https://img.shields.io/badge/status-production%20ready-brightgreen)]()
 [![HTML](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)]()
@@ -9,7 +13,7 @@
 
 ## Live Demo
 
-- **Main Site**: [Deploy to your preferred platform](#deployment)
+- **Main Site**: [Jancee Kenn Escuro Abonita — Software Developer](https://jancee.vercel.app)
 - **Tech Stack**: HTML5, custom CSS, vanilla JavaScript
 - **Features**: Dark/Light theme, Scroll animations, Responsive design, Accessible
 
@@ -25,51 +29,57 @@ Junior Software Developer and 2026 BSIT graduate from Camarines Sur Polytechnic 
 
 ### EcoPrint
 
-[![EcoPrint application screenshot: Campus printing dashboard with recycling activity, print logs, and credit tracking.](assets/projects/ecoprint/admin-dashboard.webp)](https://jancee.vercel.app/projects.html?project=ecoprint)
+[![EcoPrint application screenshot: Campus printing dashboard with recycling activity, print logs, and credit tracking.](assets/projects/ecoprint/admin-dashboard.webp)](https://jancee.vercel.app/projects/ecoprint)
 
 Built real-time YOLOv8/OpenCV bottle sorting on Raspberry Pi, linking student IDs through RFID/NFC to free campus print credits.
 
-[Case study](https://jancee.vercel.app/projects.html?project=ecoprint) · [Source code](https://github.com/jkabonita/EcoPrint-RVM-WebApp)
+[Case study](https://jancee.vercel.app/projects/ecoprint) · [Source code](https://github.com/jkabonita/EcoPrint-RVM-WebApp)
 
 ### DEJAVOTE
 
-[![DEJAVOTE application screenshot: Campus election portal with election status and institutional Google sign-in.](assets/projects/dejavote/dejavote-system-home.webp)](https://jancee.vercel.app/projects.html?project=dejavote)
+[![DEJAVOTE application screenshot: Campus election portal with election status and institutional Google sign-in.](assets/projects/dejavote/dejavote-system-home.webp)](https://jancee.vercel.app/projects/dejavote)
 
 Built secure campus elections for 15,000+ students with institutional Firebase Authentication, voter eligibility checks, OTP verification, and duplicate-vote prevention.
 
-[Case study](https://jancee.vercel.app/projects.html?project=dejavote) · [Source code](https://github.com/jkabonita/DIGIVote)
+[Case study](https://jancee.vercel.app/projects/dejavote) · [Source code](https://github.com/jkabonita/DIGIVote)
 
 ### PRODAXSYS
 
-[![PRODAXSYS application screenshot: Administration dashboard for sales, inventory, and vehicle-pass operations.](assets/projects/prodaxsys/admin-dashboard.webp)](https://jancee.vercel.app/projects.html?project=prodaxsys)
+[![PRODAXSYS application screenshot: Administration dashboard for sales, inventory, and vehicle-pass operations.](assets/projects/prodaxsys/admin-dashboard.webp)](https://jancee.vercel.app/projects/prodaxsys)
 
-Integrated PayMongo GCash payments with POS, inventory, and QR/OCR vehicle-pass workflows, reducing payment reconciliation time by 40%.
+Developed a CodeIgniter 4 and MySQL campus commerce platform for Camarines Sur Polytechnic Colleges (CSPC), connecting inventory and sales tracking, cashier records, QR vehicle passes, and OCR-assisted document review.
 
-[Case study](https://jancee.vercel.app/projects.html?project=prodaxsys) · [Source code](https://github.com/jkabonita/CSPC---Production-and-Auxiliary-Services)
+[Case study](https://jancee.vercel.app/projects/prodaxsys) · [Source code](https://github.com/jkabonita/CSPC---Production-and-Auxiliary-Services)
+
+**Academic source — CSPC Learning Resources and Development Unit:** Abonita, J. K. E., Hugo, K. T. I., & Padua, J. P. M. (2025). *Web-based management system for CSPC's production and auxiliary services with inventory and sales tracking* [Unpublished undergraduate thesis, BS Information Technology, Camarines Sur Polytechnic Colleges]. 237 leaves. Main Library, Undergraduate Thesis Section; call number **UTH BSIT A154w 2025**; catalog record **33022**.
+
+The library abstract describes centralized campus ordering, inventory and sales records, vehicle-pass applications, payment processing, and reporting developed using Agile Scrum.
+
+[CSPC Library catalog record](https://library.cspc.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=33022) · [MARC metadata](https://library.cspc.edu.ph/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=33022) · [ISBD citation](https://library.cspc.edu.ph/cgi-bin/koha/opac-ISBDdetail.pl?biblionumber=33022) · [PRODAXSYS case study and academic reference](https://jancee.vercel.app/projects/prodaxsys#academic-reference)
 
 ### MASROPLAN
 
-[![MASROPLAN application screenshot: Clinical duty and rotation calendar with course, section, and instructor filters.](assets/projects/masroplan/coordinator-calendar.webp)](https://jancee.vercel.app/projects.html?project=masroplan)
+[![MASROPLAN application screenshot: Clinical duty and rotation calendar with course, section, and instructor filters.](assets/projects/masroplan/coordinator-calendar.webp)](https://jancee.vercel.app/projects/masroplan)
 
 Built a scheduling platform for clinical rotations, instructor assignments, attendance, and duty updates at the CSPC College of Health Sciences.
 
-[Case study](https://jancee.vercel.app/projects.html?project=masroplan) · [Source code](https://github.com/jkabonita/CSPC-CHS-Scheduling-System)
+[Case study](https://jancee.vercel.app/projects/masroplan) · [Source code](https://github.com/jkabonita/CSPC-CHS-Scheduling-System)
 
 ### GRAMATECHA
 
-[![GRAMATECHA application screenshot: Filipino learning platform homepage with lessons, videos, and quizzes.](assets/projects/gramatecha/learning-platform-home.webp)](https://jancee.vercel.app/projects.html?project=gramatecha)
+[![GRAMATECHA application screenshot: Filipino learning platform homepage with lessons, videos, and quizzes.](assets/projects/gramatecha/learning-platform-home.webp)](https://jancee.vercel.app/projects/gramatecha)
 
 Built a learning platform for CBSUA Pili Campus with reading materials, video lessons, and quizzes.
 
-[Case study](https://jancee.vercel.app/projects.html?project=gramatecha) · [Source code](https://github.com/jkabonita/Gramatecha)
+[Case study](https://jancee.vercel.app/projects/gramatecha) · [Source code](https://github.com/jkabonita/Gramatecha)
 
 ### SSC Website
 
-[![SSC Website application screenshot: Student council homepage with officer, document, and event navigation.](assets/projects/ssc-website/council-homepage.webp)](https://jancee.vercel.app/projects.html?project=ssc-website)
+[![SSC Website application screenshot: Student council homepage with officer, document, and event navigation.](assets/projects/ssc-website/council-homepage.webp)](https://jancee.vercel.app/projects/ssc-website)
 
 Built the CSPC Supreme Student Council website with public council information, document management, PDF reporting, and attendance-portal access.
 
-[Case study](https://jancee.vercel.app/projects.html?project=ssc-website) · [Source code](https://github.com/jkabonita/SSC-Website-Vanilla)
+[Case study](https://jancee.vercel.app/projects/ssc-website) · [Source code](https://github.com/jkabonita/SSC-Website-Vanilla)
 
 ---
 

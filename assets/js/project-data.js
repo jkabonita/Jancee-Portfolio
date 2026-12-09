@@ -22,5 +22,12 @@
     }).catch(error => { pending = null; throw error; });
     return pending;
   }
-  window.PortfolioProjectData = { load };
+  const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function referencesMarkup(project) {
+    const reference = project.academicReference;
+    if (!reference) return '';
+    const links = reference.links.filter(source => { try { return new URL(source.url).protocol === 'https:'; } catch { return false; } });
+    return `<section class="dialog-section"><h3>Academic reference</h3><p>${escapeHtml(reference.citation)}</p><p>${escapeHtml(reference.summary)}</p><p>${escapeHtml(reference.holding)} · Call number: ${escapeHtml(reference.callNumber)} · ${escapeHtml(reference.extent)}</p><p>Source: ${escapeHtml(reference.source)} · Record ${escapeHtml(reference.recordId)} · Reviewed ${escapeHtml(reference.reviewedOn)}</p><div class="project-evidence-links">${links.map(source => `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label)} ↗</a>`).join('')}</div></section>`;
+  }
+  window.PortfolioProjectData = { load, referencesMarkup };
 })();
