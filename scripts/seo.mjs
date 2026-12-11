@@ -144,7 +144,6 @@ export function projectPage(template, project, projects) {
     ${(p.detailSections || []).map(detail => section(detail.title, `${detail.text ? `<p>${escapeHtml(detail.text)}</p>` : ''}<${detail.ordered ? 'ol' : 'ul'} class="dialog-detail-list">${detail.items.map(item => `<li><strong>${escapeHtml(item.label)}</strong> ${escapeHtml(item.text)}</li>`).join('')}</${detail.ordered ? 'ol' : 'ul'}>`)).join('')}
     ${section('Scope & outcomes', list(p.outcomes))}${academicReference}${gallery}
     ${p.sourceNote ? `<p class="dialog-source-note">${escapeHtml(p.sourceNote)}</p>` : ''}
-    ${p.sourceLinks?.length ? section('Reviewed sources', `<p>Repository reviewed · ${escapeHtml(p.reviewedOn)}</p><div class="project-evidence-links">${p.sourceLinks.map(source => link(source.url, source.label)).join('')}</div>`) : ''}
     <div class="dialog-links">${link(p.liveUrl, 'Visit project')}${link(p.githubUrl, 'View source')}</div>
     ${section('More projects', `<ul>${projects.filter(other => other.id !== p.id).map(other => `<li><a href="/projects/${other.id}">${escapeHtml(other.title)}</a></li>`).join('')}</ul>`)}
   </article></main>`;

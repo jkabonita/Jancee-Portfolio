@@ -1,3 +1,12 @@
+/* Extend the case-study link across each card, keeping secondary controls above it. */
+.project-card { position: relative; isolation: isolate; }
+.project-card .project-card-link::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: 8px; }
+.project-card a:not(.project-card-link),
+.project-card button:not(.project-photos-trigger) { position: relative; z-index: 2; }
+.project-card .project-photos-trigger { z-index: 2; }
+.project-card .project-card-link:focus-visible { outline: none; }
+.project-card .project-card-link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 4px; }
+
 /* Recruiter-facing identity and résumé-aligned skills. */
 .graduate-intro { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 13px; margin-bottom: 19px; }
 .graduate-badge { display: inline-flex; align-items: center; padding: 6px 10px; border: 1px solid color-mix(in srgb, var(--green) 30%, var(--line)); border-radius: 4px; background: color-mix(in srgb, var(--green) 7%, var(--paper)); color: var(--green); font: 500 11px/1.4 var(--body, 'DM Sans', sans-serif); }
