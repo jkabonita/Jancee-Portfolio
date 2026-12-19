@@ -106,7 +106,7 @@
       let shared = false;
       if (typeof navigator.share === 'function') {
         try {
-          await navigator.share({ title: `${project.title} — Portfolio case study`, text: project.subtitle, url });
+          await navigator.share({ title: `${project.title} | Portfolio case study`, text: project.subtitle, url });
           shared = true;
         } catch (error) {
           if (error.name === 'AbortError') {
@@ -201,6 +201,8 @@
     viewer = config.dialog;
     openProject = config.openProject;
     projects = new Map((window.PORTFOLIO_PROJECTS || []).map(project => [project.id, project]));
+    const current = projects.get(document.querySelector('[data-case-study]')?.dataset.caseStudy);
+    if (current) document.querySelector('.case-heading')?.append(makeShareButton(current));
     document.querySelectorAll('.project-actions').forEach(actions => {
       const id = actions.querySelector('[data-project]')?.dataset.project;
       const project = projects.get(id);

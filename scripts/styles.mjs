@@ -68,7 +68,9 @@ export async function bundleStyles(html, output) {
   const file = 'assets/css/page.' + hash + '.css';
   await mkdir(path.join(output, 'assets/css'), { recursive: true });
   await writeFile(path.join(output, file), css);
-  result = result.replace('<!-- page-styles -->', '<link rel="stylesheet" href="/' + file + '">');
+  // Chrome needs the opt-in before the first paint, even on a cold stylesheet request.
+  const transitions = '<style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}</style>';
+  result = result.replace('<!-- page-styles -->', transitions + '<link rel="stylesheet" href="/' + file + '">');
   result = result.replace(/<!-- preserved-noscript-(\d+) -->/g, (_, index) => noscript[Number(index)]);
   // Resolve the theme before paint without another render-blocking network request.
   const theme = result.match(/<script\b[^>]*src="(\/?assets\/js\/theme\.[a-f0-9]+\.js)"[^>]*><\/script>/);

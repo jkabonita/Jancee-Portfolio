@@ -12,7 +12,7 @@
   const stop = dock.querySelector('.byte-chat__stop');
   const retry = dock.querySelector('.byte-chat__retry');
   const storageKey = 'portfolio-byte-chat-v2';
-  const greeting = 'Hi, I’m Byte. I know Jancee’s projects, skills, experience, education, leadership, and certificates. What would you like to explore?';
+  const greeting = log.querySelector('[data-role=assistant]').textContent;
   let history = [];
   let transcript = [];
   let busy = false;
@@ -29,7 +29,7 @@
     item.className = 'byte-chat__message';
     item.dataset.role = role;
     // Provider and visitor text is always rendered as text, never HTML.
-    item.textContent = text;
+    item.textContent = role === 'assistant' ? text.split(String.fromCodePoint(8212)).map(part => part.trim()).join(', ') : text;
     const links = safeSources(sources);
     if (role === 'assistant' && links.length) {
       const nav = document.createElement('nav');

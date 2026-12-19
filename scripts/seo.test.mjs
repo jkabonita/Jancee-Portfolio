@@ -97,16 +97,15 @@ test('professional identity and project evidence are consistent in visible HTML 
   assert.equal(page.url, SITE_URL + '/about');
   assert(about.includes('<h1>' + person.name + '</h1>'));
   assert(about.includes(person.description));
-  assert(about.includes('<details class="profile-name-variants">'));
-  assert(about.includes('<summary>Show shorter name forms</summary>'));
-  for (const alias of person.alternateName) assert(about.includes('>' + alias + '</li>'), 'Name variation missing from profile disclosure: ' + alias);
   assert(home.includes('href="/about"'));
   for (const url of person.sameAs) assert(about.includes('href="' + url + '"'));
   for (const project of projects) {
     const html = await read('projects/' + project.id + '.html');
     const schema = schemaOf(html);
     assert.equal(schema.about.name, project.title);
-    assert.equal(schema.about.sameAs, project.githubUrl);
+    assert.equal(schema.about.sameAs, project.liveUrl || undefined);
+    if (project.githubUrl) assert(html.includes('href=\"' + project.githubUrl + '\"'), project.id);
+    else assert(!html.includes('github.com/'), project.id);
     assert.equal(schema.author['@id'], person['@id']);
     assert(html.includes('href="/about" rel="author"'));
   }
@@ -177,6 +176,24 @@ test('catalog structured data describes exactly the visible canonical projects',
   assert.equal(credentials.about.name, 'Jancee Kenn Escuro Abonita');
 });
 
+test('project case studies expose their source repositories and public pages omit résumé downloads', async () => {
+  const pages = ['index', 'projects', 'experience', 'about', '404', ...projects.map(p => 'projects/' + p.id)];
+  for (const name of pages) {
+    const html = await read(name + '.html');
+    assert.doesNotMatch(html, /resume\.pdf|résumé/i, name);
+    const project = projects.find(item => 'projects/' + item.id === name);
+    if (project?.githubUrl) {
+      assert(html.includes('href="' + project.githubUrl + '"'), name);
+      assert(html.includes('Source code and README'), name);
+    } else assert.doesNotMatch(html, /github\.com\/jkabonita/i, name);
+    assert.equal(html.includes('Open a case study for screenshots, the full stack, outcomes, and its source repository.'), name === 'projects', name);
+  }
+  const [assistant] = (await read('index.html')).match(/assets\/js\/ask-byte\.[a-f0-9]+\.js/) || [];
+  assert(assistant);
+  assert.doesNotMatch(await read(assistant), /resume\.pdf|résumé/i);
+  await assert.rejects(access(new URL('../dist/Jancee-Kenn-E-Abonita-Resume.pdf', import.meta.url)), { code: 'ENOENT' });
+});
+
 test('case studies have real section links, breadcrumbs, and unique full-size social cards', async () => {
   const social = new Set();
   for (const project of projects) {
@@ -186,7 +203,7 @@ test('case studies have real section links, breadcrumbs, and unique full-size so
     const contents = html.match(/<details class="case-contents"[\s\S]*?<\/details>/)[0];
     const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
     for (const [, id] of contents.matchAll(/href="#([^"]+)"/g)) assert(ids.has(id), project.id + ': broken section link ' + id);
-    assert(html.includes('Read résumé (PDF)'));
+    assert(html.includes('href="/projects">Explore all projects ↗</a>'));
     const image = tags(html, 'meta').find(tag => tag.property === 'og:image').content;
     assert(!social.has(image), 'Repeated project share image'); social.add(image);
     const bytes = await readFile(new URL('../dist/' + image.slice(SITE_URL.length + 1), import.meta.url));
@@ -217,4 +234,18 @@ test('image sitemap references existing case-study assets and valid modification
   assert(xml.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
   for (const [, image] of xml.matchAll(/<image:loc>(.*?)<\/image:loc>/g)) await access(new URL('../dist/' + image.slice(SITE_URL.length + 1), import.meta.url));
   for (const [, date] of xml.matchAll(/<lastmod>(.*?)<\/lastmod>/g)) assert(Number.isFinite(Date.parse(date)), 'Invalid sitemap date');
+});
+
+
+test('PesoLens is featured with a live link and all five original captures', async () => {
+  const project = projects.find(item => item.id === 'pesolens');
+  const page = await read('projects/pesolens.html');
+  assert((await read('index.html')).includes('href="/projects/pesolens"'));
+  assert(page.includes('href="' + project.liveUrl + '"'));
+  assert.equal(project.gallery.length, 5);
+  for (const shot of project.gallery) {
+    assert(page.includes('href="/' + shot.src + '"'));
+    await access(new URL('../dist/' + shot.src, import.meta.url));
+    await access(new URL('../dist/' + shot.thumbnail, import.meta.url));
+  }
 });

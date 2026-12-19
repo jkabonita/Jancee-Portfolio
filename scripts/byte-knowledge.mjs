@@ -3,7 +3,7 @@ import { SITE_NAME, SITE_URL, personSchema } from './seo.mjs';
 
 const text = html => html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
   .replace(/<[^>]+>/g, ' ').replace(/&#(x[0-9a-f]+|\d+);/gi, (_, value) => String.fromCodePoint(value[0].toLowerCase() === 'x' ? parseInt(value.slice(1), 16) : Number(value)))
-  .replace(/&(amp|lt|gt|quot|apos|nbsp|ndash|mdash|rsquo|lsquo|rdquo|ldquo);/g, (_, entity) => ({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“' }[entity]))
+  .replace(/&(amp|lt|gt|quot|apos|nbsp|ndash|mdash|rsquo|lsquo|rdquo|ldquo);/g, (_, entity) => ({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: ',', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“' }[entity]))
   .replace(/\s+/g, ' ').trim();
 
 // Parse balanced elements in our controlled templates, without adding build dependencies.
@@ -25,7 +25,7 @@ const heading = html => text(html.match(/<h[1-4]\b[^>]*>([\s\S]*?)<\/h[1-4]>/)?.
 
 export async function generateByteKnowledge(root) {
   const read = file => readFile(new URL(file, root), 'utf8');
-  const [home, experience, rawProjects] = await Promise.all(['index.html', 'experience.html', 'assets/data/projects.json'].map(read));
+  const [home, experience, rawProjects, catalog] = await Promise.all(['index.html', 'experience.html', 'assets/data/projects.json', 'projects.html'].map(read));
   const projects = JSON.parse(rawProjects);
   const person = personSchema();
   const sections = [];
@@ -36,8 +36,10 @@ export async function generateByteKnowledge(root) {
   // Keep identity separate from the detailed roles/projects retrieved below.
   // Sending the entire About page on every turn wastes the provider token budget.
   const introduction = [...home.matchAll(/<p class="hero-description">([\s\S]*?)<\/p>/g)].map(match => text(match[1])).join(' ');
-  add('identity', 'About ' + SITE_NAME, '/about', person.description + ' ' + introduction + ' Also known as: ' + person.alternateName.join(', ') + '. Public contact: ' + person.email + '. ' + person.sameAs.join(' ') + '. Portfolio: ' + SITE_URL + '. Resume: /Jancee-Kenn-E-Abonita-Resume.pdf.', 'identity');
-  for (const section of elements(home, 'section', opening => idOf(opening) === 'stack')) add('skills', 'Technical skills and programming languages', '/#stack', text(section.html) + ' Programming and query languages: PHP, JavaScript, TypeScript, Python, C#, C++ and SQL. Listed skills do not establish expert proficiency or unsupported project use.', 'skills');
+  add('identity', 'About ' + SITE_NAME, '/about', person.description + ' ' + introduction + ' Also known as: ' + person.alternateName.join(', ') + '. Public contact: ' + person.email + '. ' + person.sameAs.join(' ') + '. Portfolio: ' + SITE_URL + '.', 'identity');
+  const [access] = elements(catalog, 'p', opening => idOf(opening) === 'project-access');
+  add('project-access', 'GitHub and project case studies', '/projects', text(access.html), 'access');
+  for (const section of elements(home, 'section', opening => idOf(opening) === 'stack')) add('skills', 'Technical skills and programming languages', '/#stack', text(section.html) + ' Computer vision and hardware: PyTorch, OpenCV, YOLOv8, Raspberry Pi, ultrasonic sensors and RFID. Programming and query languages: PHP, JavaScript, TypeScript, Python, C#, C++ and SQL. Listed skills do not establish expert proficiency or unsupported project use.', 'skills');
   for (const row of elements(experience, 'div', opening => /class="timeline-row\b/.test(opening))) {
     const id = idOf(row.opening);
     add(id, heading(row.html), '/experience#' + id, text(row.html), 'experience');
@@ -57,8 +59,8 @@ export async function generateByteKnowledge(root) {
     const { gallery, organizationLogos, ...facts } = project;
     add(project.id, project.title, '/projects/' + project.id, JSON.stringify({ ...facts, galleryEvidence: gallery?.map(({ title, credit, date, alt }) => ({ title, credit, date, alt })) }), 'project');
   }
-  if (sections.filter(s => s.kind === 'project').length !== 9 || sections.filter(s => s.kind === 'certificate').length < 14 || !sections.some(s => s.id === 'skills')) throw Error('Incomplete portfolio knowledge extraction');
-  add('project-overview', 'All nine software, AI and IoT projects', '/projects', projects.map(p => p.title + ': ' + p.summary + ' Stack: ' + p.stack.join(', ') + '. Documented deployment: ' + (p.deployment?.summary || 'See case study') + '. Case study: /projects/' + p.id).join('\n'), 'overview');
+  if (sections.filter(s => s.kind === 'project').length !== projects.length || sections.filter(s => s.kind === 'certificate').length < 14 || !sections.some(s => s.id === 'skills')) throw Error('Incomplete portfolio knowledge extraction');
+  add('project-overview', 'All ' + projects.length + ' software, AI and IoT projects', '/projects', projects.map(p => p.title + ': ' + p.summary + ' Stack: ' + p.stack.join(', ') + '. Documented deployment: ' + (p.deployment?.summary || 'See case study') + '. Case study: /projects/' + p.id).join('\n'), 'overview');
   const data = { name: SITE_NAME, sections };
   await writeFile(new URL('lib/byte-knowledge.mjs', root), '// Generated from public portfolio sources by scripts/build.mjs. Edit source pages and rebuild.\nexport const portfolioKnowledge = ' + JSON.stringify(data, null, 2) + ';\n');
   console.log('Synced Byte with ' + sections.length + ' portfolio knowledge sections.');

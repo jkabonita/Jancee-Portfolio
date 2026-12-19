@@ -1,0 +1,127 @@
+/* Keep the motion controls next to the color preference at every breakpoint. */
+.site-header .motion-toggle,
+.site-header .theme-toggle {
+  width: 40px;
+  min-height: 40px;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+}
+.site-header .motion-toggle { margin-right: -13px; padding: 0 }
+.site-header .motion-toggle svg { width: 21px; height: 21px; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; fill: none }
+.site-header .motion-toggle:hover, .site-header .theme-toggle:hover { background: var(--soft) }
+.motion-toggle .play, [data-motion=off] .motion-toggle .pause { display: none }
+[data-motion=off] .motion-toggle .play { display: block; stroke-width: 1.8 }
+@media (max-width: 900px) {
+  .site-header .motion-toggle { margin-right: -5px }
+  .stack-window { grid-row: 2; grid-column: 1/-1 }
+}
+@media (max-width: 480px) {
+  .site-header .motion-toggle { margin-right: -3px; width: 35px }
+  .site-header .theme-toggle { width: 35px }
+}
+@media (max-width: 410px) {
+  .site-header .brand-name { display: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header .motion-toggle { display: none }
+}
+
+@keyframes dial-turn { to { transform: rotate(1turn) } }
+@keyframes name-arrive {
+  from { opacity: .15; transform: translateY(100%) rotate(3deg) }
+  to { opacity: 1; transform: none }
+}
+@keyframes section-arrive {
+  from { opacity: 0; translate: 0 16px }
+  to { opacity: 1; translate: 0 0 }
+}
+@keyframes portrait-arrive { from { opacity: 0; transform: translateY(10px) scale(.96) } }
+@keyframes status-wave {
+  from { scale: 1; opacity: .7 }
+  70%, to { scale: 2.8; opacity: 0 }
+}
+@keyframes button-sweep { from { transform: translateX(-110%) } to { transform: translateX(110%) } }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-10px) } }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(16px) scale(.97) } }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { --settle: cubic-bezier(.17,.86,.24,1); --spring: cubic-bezier(.22,1.36,.36,1) }
+  .name-line>span { transform-origin: left center; animation: name-arrive .64s var(--settle) backwards }
+  .name-line + .name-line>span { animation-delay: 90ms }
+  .intro .availability, .intro .specialty, .intro .hero-description, .intro-actions, .quick-links,
+  .listing-intro, .case-heading, .profile-intro, body .reveal.is-visible, body .entering, body .project-card.work-card.entering {
+    animation: section-arrive .52s var(--settle) var(--wait, 0s) backwards;
+  }
+  .intro .specialty { --wait: .17s }
+  .intro .hero-description { --wait: .24s }
+  .intro-actions { --wait: .32s }
+  .quick-links { --wait: .39s }
+  .intro .availability span:first-child { position: relative }
+  .intro .availability span:first-child:after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1.5px solid #23bc7b;
+    box-sizing: border-box;
+    animation: status-wave 2.4s ease-out infinite;
+  }
+  .portrait-art { animation: portrait-arrive .68s var(--settle) backwards }
+  .portrait-dial::after { animation: dial-turn 36s linear infinite }
+  .portrait-art.paused .portrait-dial::after { animation-play-state: paused }
+  .portrait-crop img { transition: clip-path .56s var(--settle) }
+  .portrait-switch { transition: background .22s, color .22s, box-shadow .2s, translate .2s }
+  .portrait-switch svg { transition: transform .52s var(--settle) }
+  .pixel-view .portrait-switch svg { transform:rotate(90deg) }
+  .intro-actions .primary:hover svg { transform: translateY(3px) }
+  .mobile-nav:not([hidden]) { animation: menu-in .32s var(--settle) both }
+  .assistant-dialog[open] { animation: dialog-in .36s var(--settle) }
+  :root[data-motion=off] { scroll-behavior: auto !important }
+  [data-motion=off] *, [data-motion=off] *::before, [data-motion=off] *::after,
+  .entering:focus-within, .intro-actions:focus-within, .quick-links:focus-within { animation: none !important }
+  /* Play resumes the ongoing loops without restarting the entrance sequence. */
+  [data-skip-intro] :is(.name-line>span, .intro .availability, .hero-description, .intro-actions, .quick-links,
+    .listing-intro, .case-heading, .profile-intro, .portrait-art, .intro .specialty, .reveal.is-visible) { animation: none }
+
+  /* Motion on the buttons leaves their text and hit area in place. */
+  .action.primary, .site-header .hire-link { position: relative; isolation: isolate; overflow: hidden }
+  .action.primary:before, .site-header .hire-link:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(108deg,transparent 28%,#ffffff4a 50%,transparent 72%);
+    transform: translateX(-110%);
+  }
+  .action.primary:hover:before, .site-header .hire-link:hover:before { animation: button-sweep .65s var(--ease) }
+  .site-header .brand-symbol, .action svg, .quick-links svg, .hire-link span, .work-card h3 span, .project-share-button svg,
+  .position>span, .position img, .tools li img, .more span { transition: transform .4s var(--spring) }
+  .site-header .brand:hover .brand-symbol { transform: rotate(-10deg) scale(1.08) }
+  .quick-links>*:hover svg, .tools li:hover img { transform: translateY(-3px) rotate(-8deg) scale(1.1) }
+  .action.outline:hover svg { transform: translateY(3px) }
+  .project-share-button:hover svg { transform: rotate(-12deg) scale(1.12) }
+  .hire-link:hover span, .work-card:hover h3 span, .position:hover>span, .more:hover span { transform: translate(4px,-4px) }
+  .position:hover img { transform: scale(1.09) rotate(-5deg) }
+  .action:active, .site-header .hire-link:active { transform: scale(.97) }
+  .site-header .desktop-nav a:after { transition: transform .35s var(--settle); transform-origin: right }
+  .site-header .desktop-nav a:hover:after { transform-origin: left }
+
+}
+
+/* Match only the selected cover when navigating between the grid and a case study. */
+@keyframes page-leave { to { opacity: 0 } }
+@keyframes page-enter { from { opacity: 0 } }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion=off]) .site-header { view-transition-name: portfolio-header }
+  ::view-transition { background: var(--paper) }
+  ::view-transition-old(root) { animation: page-leave .14s ease-in both }
+  ::view-transition-new(root) { animation: page-enter .21s .12s ease-out both }
+  ::view-transition-group(project-cover) { animation-duration: .58s; animation-timing-function: cubic-bezier(.19,.85,.2,1) }
+  ::view-transition-image-pair(project-cover) { overflow: hidden; border-radius: 11px }
+  ::view-transition-old(project-cover), ::view-transition-new(project-cover) { height: 100%; object-fit: cover; object-position: top center }
+  ::view-transition-group(portfolio-header) { z-index: 1 }
+}
+

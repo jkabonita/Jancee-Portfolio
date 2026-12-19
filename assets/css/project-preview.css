@@ -1,0 +1,133 @@
+/* A shared stage for the gallery cover and its rendered object. */
+.work-image {
+  --shade:#6081ff; --glow:#c4e4ff; --edge:#2b46b5;
+  --roll: -5deg; --phase: -.6s;
+  position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1.73; flex: none;
+  background: linear-gradient(125deg, var(--glow), var(--shade) 78%, var(--edge) 135%);
+  container-type: inline-size;
+}
+.work-image--prodaxsys { --shade:#ff9d39; --glow:#ffe794; --edge:#ef4d08; --roll:4deg; --phase:-2.8s }
+.work-image--ecoprint { --shade:#34bca1; --glow:#b6fadb; --edge:#007675; --roll:-4deg; --phase:-1.7s }
+.work-image--gramatecha { --shade:#9ec94b; --glow:#fcfdac; --edge:#508918; --roll:5deg; --phase:-2s }
+.work-image--masroplan { --shade:#a689fc; --glow:#f7d6ff; --edge:#7032e3; --phase:-.2s }
+.work-image--buyo-leaf { --shade:#005658; --glow:#40cea2; --edge:#003139; --phase:-3s }
+.work-image--sk-management { --shade:#638dff; --glow:#aae9ff; --edge:#2744ba; --phase:-1.8s }
+.work-image--ssc-website { --shade:#f47185; --glow:#ffccb8; --edge:#cc2354; --roll:4deg; --phase:-.2s }
+.work-image--mtk-toolkit { --shade:#24295a; --glow:#8566f7; --edge:#070f35; --phase:-2.5s }
+.preview-light { position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(#fff6 .8px,transparent 1px) center / 4cqw 4cqw;
+}
+.work-image::before {
+  content:''; position:absolute; inset:0 auto 0 -34%; width:33%;
+  background:linear-gradient(90deg,transparent,#fff2 96%,#fff8 100%); opacity:0;
+}
+.preview-window { position:absolute; width:82%; top:14%; left:7%; rotate:var(--roll); transform-origin:50% 60% }
+.work-image img {
+  display:block; width:100%; height:auto; border-radius:1.4cqw;
+  border:.6cqw solid #fff; box-shadow:0 .6cqw 1cqw #0003, 0 5cqw 9cqw -2cqw #0006;
+}
+.work-image--ecoprint .preview-window { width:54%; top:9%; left:15% }
+.preview-art {
+  --size:33%; position:absolute; width:var(--size); aspect-ratio:1; right:0; bottom:5%;
+  pointer-events:none; filter:drop-shadow(0 2.6cqw 2.4cqw #0007);
+}
+.preview-model { display:block; position:absolute; inset:0; overflow:hidden; z-index:1 }
+/* Each strip has 15 camera angles. Move the strip as a layer instead of repainting the image. */
+.preview-model::before {
+  content:''; display:block; width:100%; height:100%; background:var(--poster) center / 100% 100% no-repeat;
+}
+.work-image--prodaxsys .preview-art { bottom:28%; right:0; --size:31% }
+.work-image--ecoprint .preview-art { bottom:10%; right:3%; --size:40% }
+.work-image--gramatecha .preview-art { bottom:2%; --size:32% }
+.work-image--masroplan .preview-art { bottom:17%; --size:30% }
+.work-image--ssc-website .preview-art { bottom:17%; right:1% }
+.work-image--ssc-website .preview-window { inset:0; width:100%; height:100%; top:0; left:0; rotate:0deg }
+.work-image--ssc-website .preview-window img { width:100%; height:100%; object-fit:cover; border:0; border-radius:0; box-shadow:none }
+.work-image--ssc-website .preview-art { display:none }
+.work-image--ecoprint .preview-art::after,.leaf-reader i {
+  content:''; position:absolute; inset:48% 9% auto; height:2px; background:#eefffc; z-index:2;
+  box-shadow:0 0 5px 2px #52ffed,0 -1.75cqw 3cqw 1cqw #22ffe099;
+}
+.artwork-only .preview-art { --size:51%; inset:0; margin:auto }
+
+.leaf-reader {
+  --corner:linear-gradient(#ccffcd,#ccffcd); position:absolute; inset:7%; border-radius:2cqw;
+  background:var(--corner) left top,var(--corner) left top,var(--corner) right top,var(--corner) right top,
+    var(--corner) left bottom,var(--corner) left bottom,var(--corner) right bottom,var(--corner) right bottom;
+  background-size:15% 2px,2px 15%; background-repeat:no-repeat;
+}
+.leaf-reader i { inset-inline:-4% }
+.ledger-bars { display:flex; align-items:end; gap:4%; position:absolute; inset:7% -55% -10%; rotate:-8deg }
+.ledger-bars i { flex:1; height:60%; border:1px solid #ffffff5c; background:linear-gradient(#ffffff96,#fff1); border-radius:2cqw; transform-origin:bottom }
+.ledger-bars i:nth-child(even) { height:88% }
+.chip-traces { display:grid; position:absolute; inset:20% -58%; align-items:center; rotate:12deg }
+.chip-traces i { position:relative; height:1px; background:#9aebff66 }
+.chip-traces i::before { content:''; display:block; width:12%; height:2px; background:linear-gradient(90deg,transparent,#50e6ff,white); box-shadow:0 0 8px #01eaff }
+.work-image.case-cover { width:100%; aspect-ratio:1.6; justify-self:center }
+.case-cover > span { bottom:12px; right:auto; left:12px; z-index:2; box-shadow:0 3px 9px #0003 }
+.case-cover:not(.artwork-only) .preview-window { top:17% }
+.case-heading { min-width:0; overflow-wrap:anywhere }
+@media(max-width:900px){.work-image.case-cover { width:min(100%,550px) }}
+
+@keyframes model-turn { from { transform:translateX(0) } to { transform:translateX(calc(-1400% / 15)) } }
+@keyframes model-soar {
+  0%,100% { transform:translate(0,5%) rotate(2deg) }
+  50% { transform:translate(-3%,-5%) rotate(-3deg) }
+}
+@keyframes preview-scan { 20%, 70% { opacity:1 } to { transform:translateX(410%); opacity:0 } }
+@keyframes inspect-item { from { transform:translateY(-12cqw) } to { transform:translateY(12cqw) } }
+@keyframes ledger-rise { from { transform:scaleY(.35) } to { transform:scaleY(1.1) } }
+@keyframes circuit-flow { from { transform:translateX(-120%) } to { transform:translateX(865%) } }
+@keyframes preview-pop { from { scale:.6; opacity:.2 } }
+@media(prefers-reduced-motion:no-preference) {
+  :root:not([data-motion=off]) :is(.work-card:hover,.work-card:focus-within) .in-view .preview-model::before,
+  :root:not([data-motion=off]) .case-cover.in-view .preview-model::before { width:1500%; background-image:var(--model); animation:model-turn 1.9s steps(14) var(--phase) infinite alternate }
+  .in-view .preview-art { animation:model-soar 6s ease-in-out var(--phase) infinite }
+  :is(.work-card:hover,.work-card:focus-within) .work-image::before, a.case-cover:hover::before { animation:preview-scan .82s ease-out }
+  .in-view.work-image--ecoprint .preview-art::after, .in-view .leaf-reader i { animation:inspect-item 1.58s ease-in-out infinite alternate }
+  .in-view .ledger-bars i { animation:ledger-rise 1.3s ease-in-out infinite alternate }
+  .in-view .chip-traces i::before { animation:circuit-flow 2.3s linear infinite }
+  .in-view .ledger-bars i:nth-child(even),.in-view .chip-traces i:nth-child(even)::before { animation-delay:-.74s }
+  .in-view .ledger-bars i:nth-child(3n),.in-view .chip-traces i:nth-child(3n)::before { animation-delay:-1.2s }
+  .entering .preview-model { animation:preview-pop .78s var(--spring) var(--wait) backwards }
+  .work-image img,.preview-model { transition:transform .5s var(--settle) }
+  body:has(dialog[open]) .in-view,body:has(dialog[open]) .in-view *,body:has(dialog[open]) .in-view::before,
+  body:has(dialog[open]) .in-view *::before,body:has(dialog[open]) .in-view *::after { animation-play-state:paused }
+  @media(hover:hover) and (pointer:fine) {
+    :root:not([data-motion=off]) :is(.work-card,a.case-cover):hover img {
+      transform:perspective(680px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateY(-5px) scale(1.065);
+    }
+    :root:not([data-motion=off]) :is(.work-card,.case-cover):hover .preview-model {
+      transform:perspective(480px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translate(-6%,-4%) scale(1.12);
+    }
+  }
+}
+
+/* Keep the filter row and first previews within easy reach. */
+.catalog-section .project-search-label { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+.catalog-section .filter-status { margin:0; white-space:normal }
+.catalog-section .filter-button { transition:background-color .22s, color .22s, border-color .22s }
+.catalog-section .filter-button:not(.active):hover { border-color:var(--accent) }
+@media(min-width:1000px) {
+  main:has(.catalog-section) .listing-intro { padding-block:42px 25px }
+  .catalog-section:not(:has(.project-discovery[hidden])) { display:grid; grid-template-columns:1fr minmax(285px,34%); gap:24px 20px; align-items:center }
+  .catalog-section .project-discovery { grid-column:2; grid-row:1; margin:0 }
+  .catalog-section .filter-bar { grid-column:1; grid-row:1; margin:0 }
+  .catalog-section .project-empty,.catalog-section .catalog-grid { grid-column:1/-1 }
+  .catalog-section .project-search-field { min-height:45px }
+  .catalog-section .project-search-field input { min-height:43px }
+  @media(max-width:1180px) { .catalog-section .filter-button { padding-inline:10px } }
+}
+@media(max-width:740px) {
+  main:has(.catalog-section) .listing-intro { padding:30px 0 18px }
+  .catalog-section .filter-bar { gap:12px; margin-bottom:16px }
+  .catalog-section .project-discovery { margin-bottom:12px }
+  .catalog-section .filter-status { font-size:12px }
+  .catalog-section .filters { width:100%; display:grid; grid-template-columns:1fr 1fr; gap:8px }
+  .catalog-section .filter-button { justify-content:space-between; font-size:13px }
+  .catalog-section .filter-button span { font-size:11px }
+}
+
+.work-image--pesolens { --shade:#28b994; --glow:#d6fc9b; --edge:#04534a; --roll:-4deg; --phase:-1.5s }
+.work-image--pesolens .preview-art { --size:29%; right:1%; bottom:7% }
+@media(min-width:901px){ .showcase .work-grid { grid-template-columns:repeat(2,minmax(0,1fr)) } }

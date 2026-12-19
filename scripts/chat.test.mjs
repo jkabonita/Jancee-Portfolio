@@ -47,6 +47,11 @@ async function ask(messages = [question], overrides = {}) {
   return res;
 }
 
+test('Byte avoids em dashes in generated answers', async () => {
+  mockFetch([completion('Try EcoPrint\u2014a recycling project \u2014 or DEJAVOTE.')]);
+  assert.equal((await ask()).body.reply, 'Try EcoPrint, a recycling project, or DEJAVOTE.');
+});
+
 test('primary Groq success skips both backups', async () => {
   mockFetch([completion('Primary reply')]);
   const res = await ask();
@@ -175,15 +180,17 @@ test('invalid request and untrusted origin cannot consume fallback credentials',
 
 test('generated knowledge covers every project, credential and current professional identity', () => {
   assert.equal(portfolioKnowledge.name, 'Jancee Kenn Escuro Abonita');
-  assert.equal(portfolioKnowledge.sections.filter(s => s.kind === 'project').length, 9);
+  assert.equal(portfolioKnowledge.sections.filter(s => s.kind === 'project').length, 10);
+  assert(portfolioKnowledge.sections.some(section => section.id === 'pesolens' && section.content.includes('PostgreSQL')));
   assert.equal(portfolioKnowledge.sections.filter(s => s.kind === 'certificate').length, 14);
   assert.equal(new Set(portfolioKnowledge.sections.map(s => s.id)).size, portfolioKnowledge.sections.length);
   const role = portfolioKnowledge.sections.find(s => s.id === 'web-application-developer-cbsua');
   assert.match(role.content, /Jul 2026 – Oct 2026/);
-  assert.match(role.content, /Central Bicol State University of Bicol/);
+  assert.match(role.content, /Central Bicol State University of Agriculture/);
 });
 
 for (const [question, expected] of [
+  ['How did Jancee build PesoLens?', '/projects/pesolens'],
   ['Explain EcoPrint and the machine architecture', '/projects/ecoprint'],
   ['How was Buyo Leaf Classifier built?', '/projects/buyo-leaf'],
   ['Tell me about GRAMATECHA', '/projects/gramatecha'],
@@ -199,6 +206,16 @@ for (const [question, expected] of [
     assert(context.content.length < 9600);
   });
 }
+
+test('Byte points GitHub inquiries to project sources and keeps the note out of general introductions', () => {
+  const ask = content => portfolioContext([{ role: 'user', content }]);
+  for (const question of ['Where is his GitHub?', 'Can I see the repositories?']) {
+    const context = ask(question);
+    assert.match(context.content, /source repository/i);
+    assert(context.sources.some(source => source.url === '/projects'));
+  }
+  assert.doesNotMatch(ask('Tell me about Jancee').content, /GitHub profile|resume\.pdf/i);
+});
 
 test('follow-up questions retain the preceding project context', () => {
   const context = portfolioContext([{ role: 'user', content: 'Tell me about EcoPrint' }, { role: 'assistant', content: 'EcoPrint is a recycling system.' }, { role: 'user', content: 'What about its hardware?' }]);

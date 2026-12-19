@@ -75,6 +75,18 @@
         {
           "type": "query",
           "key": "project",
+          "value": "pesolens"
+        }
+      ],
+      "destination": "/projects/pesolens",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "has": [
+        {
+          "type": "query",
+          "key": "project",
           "value": "dejavote"
         }
       ],
