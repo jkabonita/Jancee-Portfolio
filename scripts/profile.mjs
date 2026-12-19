@@ -4,6 +4,7 @@ import { SITE_NAME, PROFILE_DESCRIPTION, escapeHtml as esc, metadata, personSche
 // Keep the article in the initial HTML, including its evidence and identity links.
 export function profilePage(template, projects) {
   const selected = ['pesolens', 'dejavote', 'prodaxsys', 'ecoprint', 'buyo-leaf'];
+  const dejavote = projects.find(project => project.id === 'dejavote');
   const profileLinks = personSchema().sameAs;
   const labels = ['LinkedIn · Jancee Abonita'];
   const article = `<main id="main" class="container case-study-page profile-page"><article>
@@ -15,8 +16,9 @@ export function profilePage(template, projects) {
         <p class="case-study-summary">${esc(PROFILE_DESCRIPTION)}</p>
         <div class="profile-actions"><a class="button button-dark" href="mailto:abonita.jancee@gmail.com">Get in touch ↗</a><a class="button button-text" href="/projects">Explore project case studies ↗</a></div>
       </div>
-      <figure class="profile-portrait"><img src="/assets/portraits/jancee-profile-2026-640.webp?v=jpcs" srcset="/assets/portraits/jancee-profile-2026-320.webp?v=jpcs 320w, /assets/portraits/jancee-profile-2026-640.webp?v=jpcs 640w" sizes="(max-width: 760px) 200px, 240px" alt="Portrait of Jancee Kenn Escuro Abonita" width="640" height="780" decoding="async"><figcaption>Jancee Kenn Escuro Abonita · CSPC</figcaption></figure>
+      <figure class="profile-portrait profile-portrait--cutout"><img src="/assets/portraits/jancee-developer-cutout.webp" alt="Jancee Kenn Escuro Abonita, DEJAVOTE lead developer" width="420" height="800" decoding="async"><figcaption>Jancee Kenn Escuro Abonita · DEJAVOTE Lead Developer</figcaption></figure>
     </header>
+    <section class="dialog-section profile-featured-project" aria-labelledby="profile-dejavote-title"><div class="profile-featured-project-copy"><p class="dialog-eyebrow">LIVE PROJECT / CAMPUS ELECTIONS</p><h2 id="profile-dejavote-title">DEJAVOTE is live.</h2><p>${esc(dejavote.summary)} The public Wasmer deployment is available for recruiter review.</p><p class="profile-featured-meta"><strong>Organizing committee</strong> Camarines Sur Polytechnic Colleges · CSPC - Student Affairs and Services · CSPC - Supreme Student Council<br><strong>Partnership</strong> JPCS CSPC Chapter</p><div class="profile-actions"><a class="button button-dark" href="${esc(dejavote.liveUrl)}" target="_blank" rel="noopener noreferrer">Open live DEJAVOTE ↗</a><a class="button button-text" href="/projects/dejavote">Read case study ↗</a></div></div><a class="profile-featured-mark" href="${esc(dejavote.liveUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open the live DEJAVOTE deployment"><span class="profile-featured-logos">${dejavote.organizationLogos.map(logo => `<img src="/${logo.src}" alt="${esc(logo.alt)}" width="58" height="58" loading="lazy" decoding="async">`).join('')}</span><img src="/${dejavote.partnershipLogo.src}" alt="${esc(dejavote.partnershipLogo.alt)}" width="94" height="94"><span>DEJAVOTE · LIVE ON WASMER</span></a></section>
     <section class="dialog-section" aria-labelledby="profile-facts-title"><h2 id="profile-facts-title">Profile at a glance</h2>
       <dl class="profile-facts">
         <div><dt>Name</dt><dd>Jancee Kenn Escuro Abonita</dd></div>

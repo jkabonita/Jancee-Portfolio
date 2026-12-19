@@ -24,7 +24,7 @@ export function personSchema() {
   return { '@type': 'Person', '@id': personId, name: SITE_NAME,
       givenName: 'Jancee Kenn', additionalName: 'Escuro', familyName: 'Abonita',
       alternateName: NAME_ALIASES, jobTitle: 'Junior Software Developer',
-      url: SITE_URL, image: `${SITE_URL}/assets/portraits/jancee-profile-2026-640.webp?v=jpcs`,
+      url: SITE_URL, image: `${SITE_URL}/assets/portraits/jancee-developer-cutout.webp`,
       description: PROFILE_DESCRIPTION,
       mainEntityOfPage: { '@id': `${SITE_URL}/about#profile` },
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'Camarines Sur Polytechnic Colleges' },
@@ -136,6 +136,9 @@ export function projectPage(template, project, projects) {
   const academicReference = !reference ? '' : section('Academic reference',
     `<p>${escapeHtml(reference.authorship)}</p><p>${escapeHtml(reference.citation)}</p><p>${escapeHtml(reference.summary)}</p><p>${escapeHtml(reference.holding)} · Call number: ${escapeHtml(reference.callNumber)} · ${escapeHtml(reference.extent)}</p><p>Source: ${escapeHtml(reference.source)} · Record ${escapeHtml(reference.recordId)} · Reviewed ${escapeHtml(reference.reviewedOn)}</p><div class="project-evidence-links">${reference.links.map(source => link(source.url, source.label)).join('')}</div>`);
   const technologies = `<dl class="project-stack" aria-label="Project technology">${(p.technologyGroups || []).map(group => `<div><dt>${escapeHtml(group.label)}</dt><dd>${group.items.map(escapeHtml).join(' · ')}</dd></div>`).join('')}</dl>`;
+  const organization = p.organization ? `<div class="project-identity"><div class="project-identity-logos">${(p.organizationLogos || []).map(logo => `<img src="${local(logo.src)}" alt="${escapeHtml(logo.alt)}" width="46" height="46" loading="lazy" decoding="async">`).join('')}</div><div><strong>${escapeHtml(p.organizationLabel || 'Client')}</strong><span>${escapeHtml(p.organization)}</span></div></div>` : '';
+  const partnership = p.partnership ? `<div class="project-identity project-partnership"><div class="project-identity-logos"><img src="${local(p.partnershipLogo.src)}" alt="${escapeHtml(p.partnershipLogo.alt)}" width="46" height="46" loading="lazy" decoding="async"></div><div><strong>Partnership</strong><span>${escapeHtml(p.partnership)}</span></div></div>` : '';
+  const developer = p.developer ? `<p class="project-developer"><img src="${local(p.developerPhoto)}" alt="${escapeHtml(p.developer)}" width="72" height="120" loading="lazy" decoding="async"><span><strong>Developer</strong>${escapeHtml(p.developer)}</span></p>` : '';
   const gallery = !p.gallery?.length ? '' : section(p.galleryTitle || 'Project photos',
     `<p>${escapeHtml(p.galleryNote)}</p><div class="project-gallery-grid">${p.gallery.map((photo, index) =>
       `<figure class="project-gallery-item${index === 0 ? ' project-gallery-item--featured' : ''}"><a class="project-gallery-button" href="${local(photo.src)}" data-case-photo="${index}" aria-label="Open ${escapeHtml(photo.title)}"><span class="project-gallery-frame"><img src="${local(photo.thumbnail || photo.src)}" alt="${escapeHtml(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async"></span></a><figcaption><strong>${escapeHtml(photo.title)}</strong><span>${escapeHtml([photo.credit, photo.date].filter(Boolean).join(' · '))}</span></figcaption></figure>`).join('')}</div>`);
@@ -143,7 +146,7 @@ export function projectPage(template, project, projects) {
   const status = p.deployment ? `<aside class="project-status" data-state="${escapeHtml(p.deployment.state)}"><strong>${escapeHtml(p.deployment.label)}</strong><p>${escapeHtml(p.deployment.summary)}</p><small>${escapeHtml(p.deployment.source)} · ${escapeHtml(p.deployment.updatedOn)}</small></aside>` : '';
   const article = `<main id="main" class="container case-study-page" data-case-study="${p.id}"><article>
     <a class="inline-link" href="/projects">← All projects</a>
-    <header><div class="case-heading"><p class="dialog-eyebrow">${escapeHtml(p.category)} / ${escapeHtml(p.year)}</p><h1>${escapeHtml(p.title)}</h1><p class="dialog-subtitle">${escapeHtml(p.subtitle)}</p><p class="case-study-summary">${escapeHtml(p.summary)}</p>${context}${coreStack}<p>Case study by <a href="/about" rel="author">${SITE_NAME}</a></p><div class="dialog-links">${p.liveUrl ? link(p.liveUrl, p.liveLabel || 'Open live demo') : ''}${p.githubUrl ? link(p.githubUrl, 'Source code and README') : ''}</div></div>${preview}</header>
+    <header><div class="case-heading"><p class="dialog-eyebrow">${escapeHtml(p.category)} / ${escapeHtml(p.year)}</p><h1>${escapeHtml(p.title)}</h1><p class="dialog-subtitle">${escapeHtml(p.subtitle)}</p><p class="case-study-summary">${escapeHtml(p.summary)}</p>${organization}${partnership}${developer}${context}${coreStack}<p>Case study by <a href="/about" rel="author">${SITE_NAME}</a></p><div class="dialog-links">${p.liveUrl ? link(p.liveUrl, p.liveLabel || 'Open live demo') : ''}${p.githubUrl ? link(p.githubUrl, 'Source code and README') : ''}</div></div>${preview}</header>
     ${section('Scope & outcomes', list(p.outcomes))}${status}
     ${section('Why it matters', `<p>${escapeHtml(p.whyItMatters || p.impact || '')}</p>`)}
     ${section('My contribution', `<p>${escapeHtml(p.contribution || p.architecture || '')}</p>`)}
