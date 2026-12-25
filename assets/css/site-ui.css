@@ -221,6 +221,50 @@ body .experience-detail{padding-block:42px}
 .experience-detail .timeline-row .timeline-date,.experience-detail .timeline-row .role-type,.experience-detail .timeline-row .project-tags span{font-size:12px}
 .experience-detail .timeline-row .experience-bullets li{font-size:15px;line-height:1.65}
 .experience-detail .timeline-row .company{font-size:14px}
+/* Keep the dates alongside each role, even when the employer spans two lines. */
+.position-meta,.profile-position .position-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;font:500 13px/1.6 var(--sans);font-variant-numeric:tabular-nums;color:var(--muted)}
+.position-meta>span{white-space:nowrap}
+.position-meta>span+span{color:var(--ink);font-weight:600}
+.position .position-meta{margin-top:5px}
+.experience-detail .timeline-row{grid-template-columns:minmax(0,1fr);gap:0}
+.experience-detail .timeline-row .timeline-content{grid-area:1/1;min-width:0}
+.experience-detail .timeline-row .timeline-date,.experience-detail .timeline-row .role-type{font:inherit;letter-spacing:normal;padding:0}
+.experience-detail .timeline-row .role-type{font-weight:600}
+.experience-detail .timeline-index{display:none}
+.experience-detail .contribution-copy h3{font:650 clamp(23px,2.4vw,34px)/1.12 var(--display);letter-spacing:-.045em;margin:8px 0 14px;text-wrap:balance}
+.profile-page .profile-position{padding-block:22px;border-bottom:1px solid var(--line)}
+.profile-page .profile-position h3{font:650 21px/1.25 var(--display);letter-spacing:-.03em;text-transform:none;margin:0 0 6px}
+.profile-page .profile-position h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.profile-page .profile-position p{margin:6px 0 0}
+.profile-page .profile-position p:not(.position-meta){font:400 15px/1.65 var(--sans)}
+.experience-detail .timeline-row .company-department,.experience-detail .role-project-link .inline-link{font:500 14px/1.55 var(--sans)}
+.experience-detail .role-project-link .inline-link{min-height:40px}
+.profile-page .profile-position .position-meta{margin-bottom:10px}
+body .leadership-role-dates,body .education-year,body .certificate-date{font:500 13px/1.6 var(--sans);font-variant-numeric:tabular-nums;color:var(--muted)}
+body .certificate-date time{white-space:nowrap}
+#lead-developer-sas{display:block}
+/* html already reserves the sticky header in scroll-padding. */
+#lead-developer-sas,#achievements,#jpcs-recognition-title,.certificate-card[id],.experience-group section[id],.experience-detail .timeline-row[id]{scroll-margin-top:12px}
+.achievements{padding-block:36px 16px}
+.achievements .area-head{margin-bottom:16px;flex-wrap:wrap}
+.achievements h2{font-size:clamp(28px,3.3vw,45px);letter-spacing:-.05em}
+.achievements ul{list-style:none;padding:0;margin:0}
+.achievements li{border-top:1px solid var(--line)}
+.achievements li:last-child{border-bottom:1px solid var(--line)}
+.achievements li a{display:grid;grid-template-columns:132px minmax(0,1fr) 22px;align-items:baseline;gap:8px 22px;padding-block:18px;color:var(--ink);font:400 15px/1.55 var(--sans)}
+.achievements li a:hover strong,.achievements li a:focus-visible strong{text-decoration:underline;text-underline-offset:4px}
+.achievements strong{display:block;font:650 20px/1.3 var(--display);letter-spacing:-.03em;margin-bottom:4px}
+.achievements strong+span,.achievements .achievement-date{color:var(--muted)}
+.achievement-date{font:500 13px/1.6 var(--mono);white-space:nowrap}
+.achievements [aria-hidden]{font-size:20px;text-align:right}
+@media(max-width:740px){
+  .achievements{padding-top:26px}
+  .achievements .area-head{gap:0 12px;margin-bottom:8px}
+  .achievements li a{grid-template-columns:minmax(0,1fr) 20px;gap:4px 12px;font-size:14px}
+  .achievements .achievement-date{grid-column:1/-1;font-size:12px}
+  .achievements strong{font-size:18px}
+  .position .position-meta{gap:2px 10px;font-size:12px}
+}
 .case-study-page .case-contents a{font-size:13px}.case-study-page .case-contents summary{font-size:14px}
 .case-study-page .case-facts{align-items:center}.case-facts .project-share-button{margin-left:auto;font-size:14px}
 @media(max-width:760px){.experience-detail .section-heading{margin-bottom:20px}.case-study-page .case-contents{position:static}.case-study-page .case-facts{gap:12px}.case-study-page .case-facts dd{font-size:13px}}

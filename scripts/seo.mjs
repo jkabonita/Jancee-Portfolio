@@ -2,6 +2,7 @@ import { projectPreview } from './project-preview.mjs';
 // Shared, build-time metadata: crawlers receive complete HTML without JavaScript.
 import { caseStudyLayout } from './case-layout.mjs';
 import { coreSkills } from './technology.mjs';
+import { positions, achievements, academicAward } from './career.mjs';
 export const SITE_URL = 'https://jancee.vercel.app';
 export const SITE_NAME = 'Jancee Kenn Escuro Abonita';
 export const NAME_ALIASES = ['Jancee', 'Jancee Kenn', 'Jancee Kenn Escuro', 'Jancee Kenn Abonita', 'Jancee Kenn E. Abonita', 'jkabonita'];
@@ -50,15 +51,24 @@ export function websiteSchema() {
     potentialAction: { '@type': 'SearchAction', target: SITE_URL + '/projects?q={search_term_string}', 'query-input': 'required name=search_term_string' } };
 }
 
+// Keep historical positions separate from the headline and the chapter's awards
+// separate from Jancee's own academic honors. Only emit these on career pages.
+function careerPerson(projects) {
+  return { ...personSchema(projects), award: [academicAward, 'Dean’s Lister'],
+    worksFor: positions.map(job => ({ '@type': 'EmployeeRole', roleName: job.title,
+      startDate: job.start, endDate: job.end, url: SITE_URL + '/experience#' + job.id,
+      worksFor: { '@type': 'Organization', name: job.employer } })) };
+}
+
 export function homepageSchema(projects = []) {
-  return { '@context': 'https://schema.org', '@graph': [personSchema(projects), websiteSchema(),
+  return { '@context': 'https://schema.org', '@graph': [careerPerson(projects), websiteSchema(),
     { '@type': 'WebPage', '@id': `${SITE_URL}/#webpage`, url: SITE_URL, name: HOME_TITLE,
       isPartOf: { '@id': websiteId }, mainEntity: { '@id': personId }, about: { '@id': personId }, inLanguage: 'en' }
   ] };
 }
 
 export function profileSchema(projects = []) {
-  return { '@context': 'https://schema.org', '@graph': [personSchema(projects), websiteSchema(),
+  return { '@context': 'https://schema.org', '@graph': [careerPerson(projects), websiteSchema(),
     { '@type': 'ProfilePage', '@id': `${SITE_URL}/about#profile`, url: `${SITE_URL}/about`,
       name: `About ${SITE_NAME} | ${ROLE}`, description: PROFILE_DESCRIPTION,
       mainEntity: { '@id': personId }, isPartOf: { '@id': websiteId }, inLanguage: 'en',
@@ -94,8 +104,13 @@ export function collectionSchema(projects) {
 
 export function experienceSchema(projects = []) {
   return { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': SITE_URL + '/experience#webpage',
-    url: SITE_URL + '/experience', name: 'Experience and credentials | ' + SITE_NAME,
-    inLanguage: 'en', isPartOf: { '@id': websiteId }, about: personSchema(projects),
+    url: SITE_URL + '/experience', name: 'Experience & Achievements | ' + SITE_NAME,
+    description: 'Explore Jancee Kenn Escuro Abonita’s work as Lead Technical Programmer at Camarines Sur Polytechnic Colleges, software projects, awards and certificates.',
+    inLanguage: 'en', isPartOf: { '@id': websiteId }, about: careerPerson(projects),
+    mainEntity: { '@type': 'ItemList', name: 'Selected achievements', url: SITE_URL + '/experience#achievements',
+      numberOfItems: achievements.length,
+      itemListElement: achievements.map((item, index) => ({ '@type': 'ListItem', position: index + 1,
+        name: item.name, description: item.detail, url: SITE_URL + '/experience#' + item.id })) },
     breadcrumb: breadcrumbSchema([['Home', ''], ['Experience', '/experience']]) };
 }
 

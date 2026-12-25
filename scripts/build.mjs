@@ -98,7 +98,10 @@ for (const { name } of rootFiles) {
     }
     if (name === 'index.html') html = metadata(html, { title: HOME_TITLE, description: HOME_DESCRIPTION, schema: homepageSchema(projects) });
     if (name === 'projects.html') html = metadata(html, { route: '/projects', title: 'PHP & Laravel Projects | Jancee Kenn Escuro Abonita', description: 'See how Jancee Kenn Escuro Abonita built campus voting, public finance and learning tools. Browse 10 case studies with source code, screenshots and demos.', schema: collectionSchema(projects) });
-    if (name === 'experience.html') html = metadata(html, { route: '/experience', title: 'Software Engineering Experience | Jancee Kenn Escuro Abonita', description: 'Explore Jancee Kenn Escuro Abonita’s work at CBSUA, CSPC and Wizzard Technologies, with project examples, technical skills and certificates.', schema: experienceSchema(projects) });
+    if (name === 'experience.html') {
+      const schema = experienceSchema(projects);
+      html = metadata(html, { route: '/experience', title: schema.name, description: schema.description, schema });
+    }
     await writeFile(path.join(output, name), await bundleStyles(await rewriteReferences(html, name), output));
   } else {
     await cp(path.join(root, name), path.join(output, name));

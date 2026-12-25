@@ -1,4 +1,5 @@
 import { projectPreview } from './project-preview.mjs';
+import { experienceContent, homePositions } from './career.mjs';
 import { escapeHtml as esc, SITE_NAME, PROFILES } from './seo.mjs';
 import { coreStack, capabilities, projectSkills, declaredTechnologies } from './technology.mjs';
 
@@ -12,7 +13,7 @@ const motion = '<button class="icon-button motion-toggle" type="button" aria-lab
 const header = route => '<header class="site-header"><div class="container header-inner"><a class="brand" href="/" aria-label="jk. Jancee Kenn Abonita, home">'+monogram+'<span class="brand-name">Jancee Kenn</span></a><nav class="desktop-nav" aria-label="Main navigation">'+navLinks(route)+'</nav><div class="header-actions">'+motion+'<button class="icon-button theme-toggle" type="button" aria-label="Color theme: Auto. Switch to light mode">'+screen+'<span class="theme-mode-label">Auto</span></button><a class="hire-link" href="/#contact">Contact <span aria-hidden="true">↗</span></a><button type="button" class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button></div></div><nav id="mobile-nav" class="mobile-nav container" aria-label="Mobile navigation" hidden>'+navLinks(route)+'</nav></header>';
 const profileNav = '<nav class="social-profiles" aria-label="Social profiles">'+PROFILES.map(profileLink).join('')+'</nav>';
 const contact = '<section class="career-contact" id="contact"><div class="container"><div><p class="contact-label">OPEN TO WORK</p><h2>Let’s work together<span>.</span></h2><p>I’m based in Metro Manila and open to junior full-stack engineering roles.</p></div><div class="contact-options"><a class="action primary" href="'+mail+'">Email Jancee <span aria-hidden="true">↗</span></a><a class="contact-email" href="'+mail+'">abonita.jancee@gmail.com</a>'+profileNav+'</div></div></section>';
-const footer = '<footer class="portfolio-footer"><div class="container"><p>© <span class="current-year">2026</span> '+SITE_NAME+'</p><nav aria-label="Portfolio footer">'+navLinks('')+'<a href="/#contact">Contact</a></nav><div><button data-ask type="button" hidden>Ask Byte</button><a href="#main">Back to top ↑</a></div></div></footer>';
+const footer = '<footer class="portfolio-footer"><div class="container"><p>© <span class="current-year">2026</span> '+SITE_NAME+'</p><nav aria-label="Portfolio footer">'+navLinks('')+'<a href="/experience#achievements">Achievements</a><a href="/#contact">Contact</a></nav><div><button data-ask type="button" hidden>Ask Byte</button><a href="#main">Back to top ↑</a></div></div></footer>';
 
 export const featured = ['dejavote', 'pesolens', 'prodaxsys', 'gramatecha'];
 const topics = {
@@ -41,10 +42,11 @@ export function siteUi(html, route, projects) {
   if (route === '/') {
     html = html.replace('<!-- featured-projects -->', featured.map((id,i)=>card(projects.find(p=>p.id===id),i,false)).join('\n'));
     html = html.replace('<!-- core-stack -->', coreStack(projects, esc))
+      .replace('<!-- positions -->', homePositions(esc))
       .replace('<!-- professional-links -->', PROFILES.slice(0, 2).map(profileLink).join(''))
       .replace('<!-- capabilities -->', capabilities(projects, esc));
   }
-  if (route === '/experience') html = html.replace('<!-- project-backed-skills -->', projectSkills(projects, esc));
+  if (route === '/experience') html = experienceContent(html, esc).replace('<!-- project-backed-skills -->', projectSkills(projects, esc));
   if (route === '/projects') html = html.replace('<!-- catalog -->', projects.map((p,i)=>card(p,i,true)).join('\n'));
   return html;
 }

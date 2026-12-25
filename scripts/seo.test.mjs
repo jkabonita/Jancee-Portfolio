@@ -69,6 +69,54 @@ test('built pages expose unique metadata and valid, sized images before JavaScri
   assert(schema['@graph'].some(item => item['@type'] === 'WebSite'));
 });
 
+test('visible work history and structured dates agree across career pages', async () => {
+  const roles = [
+    ['Web Application Developer', '2026-07', '2026-10'],
+    ['Lead Technical Programmer', '2024-08', '2026-07'],
+    ['Software Engineer Intern', '2026-03', '2026-04']
+  ];
+  const experience = await read('experience.html');
+  for (const file of ['index.html', 'about.html', 'experience.html']) {
+    const html = await read(file);
+    const data = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+    const person = data.about || data['@graph'].find(item => item['@type'] === 'Person');
+    assert.deepEqual(person.worksFor.map(job => [job.roleName, job.startDate, job.endDate]), roles);
+    assert.equal(person.worksFor[1].worksFor.name, 'Camarines Sur Polytechnic Colleges');
+    const body = html.split('<main')[1].split('</main>')[0];
+    const headers = [...body.matchAll(/<h3>(?:<a [^>]*>)?([^<]+)/g)].map(m => m[1]);
+    assert.deepEqual(headers.filter(name => roles.some(([title]) => name === title)), roles.map(([title]) => title));
+    for (const job of person.worksFor) {
+      assert(body.includes('datetime="' + job.startDate + '"') && body.includes('datetime="' + job.endDate + '"'));
+      assert(experience.includes('id="' + new URL(job.url).hash.slice(1) + '"'));
+    }
+    for (const award of person.award) assert(body.includes(award));
+  }
+  assert(experience.includes('id="lead-developer-sas"'), 'Preserve the old bookmark');
+  for (const file of ['projects.html', 'projects/dejavote.html', 'projects/ssc-website.html']) {
+    const html = await read(file);
+    assert.match(html, /Lead Technical Programmer/);
+    assert.doesNotMatch(html, /lead developer/i);
+  }
+});
+
+test('achievement links and credit are readable before JavaScript runs', async () => {
+  const html = await read('experience.html');
+  const data = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  const section = html.match(/<section [^>]*id="achievements"[^>]*>(.*?)<\/section>/s)[1];
+  assert.equal(data.mainEntity.numberOfItems, 5);
+  assert.equal(data.mainEntity.itemListElement.length, 5);
+  assert(!data.about.award.some(name => name.includes('Infrastructure')));
+  for (const item of data.mainEntity.itemListElement) {
+    const hash = new URL(item.url).hash;
+    assert(section.includes('href="' + hash + '"'));
+    assert(html.includes('id="' + hash.slice(1) + '"'));
+    assert(text(section).includes(item.name) && text(section).includes(item.description));
+  }
+  for (const name of ['index', 'about', 'projects', ...projects.map(p => 'projects/' + p.id)]) {
+    assert((await read(name + '.html')).includes('href="/experience#achievements"'));
+  }
+});
+
 test('sitemap contains only real canonical pages and robots references it', async () => {
   const xml = await read('sitemap.xml');
   const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);

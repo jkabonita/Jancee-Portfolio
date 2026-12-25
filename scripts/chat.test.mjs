@@ -197,6 +197,8 @@ for (const [question, expected] of [
   ['Tell me about GRAMATECHA', '/projects/gramatecha'],
   ['What are his programming languages?', '/#stack'],
   ['What is his education?', '/experience#education'],
+  ['What are his achievements?', '/experience#achievements'],
+  ['Was he Lead Technical Programmer at CSPC?', '/experience#lead-technical-programmer-sas'],
   ['Does he have a Cisco JavaScript certificate?', '/experience#certificate-cisco-javascript-2026'],
   ['What did he do at JPCS?', '/experience#leadership-jpcs'],
   ['Summarize all his projects', '/projects']

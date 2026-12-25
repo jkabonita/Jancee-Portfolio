@@ -534,13 +534,13 @@
       }
     ],
     "outcomesLabel": "04 / Scope & outcomes",
-    "attribution": "Lead Developer · CSPC Student Affairs and Services",
+    "attribution": "Lead Technical Programmer · CSPC Student Affairs and Services",
     "galleryLabel": "DEJAVOTE / SYSTEM & ELECTION COVERAGE",
     "seoTitle": "DEJAVOTE | Laravel election platform | Jancee Abonita",
     "githubUrl": "https://github.com/jkabonita/DIGIVote#readme",
     "liveLabel": "Open election demo",
     "client": "Camarines Sur Polytechnic Colleges, Student Affairs and Services",
-    "role": "Lead developer",
+    "role": "Lead Technical Programmer",
     "contribution": "I built enrollment imports, college-specific ballots, the review and confirmation steps, and organizer reports. I also documented deployment and verification.",
     "sourceNote": "Purpose, modules, reporting definitions, and technologies were checked against the source, routes, validation requests, migrations, and dependency manifests on December 19, 2026. Campus reach and historical use are project-owner-reported and supported by dated project coverage. No load capacity or election-security certification is claimed. The source documentation records the remaining operational and security work.",
     "partnership": "In partnership with JPCS CSPC Chapter",
@@ -548,11 +548,11 @@
       "src": "assets/logos/jpcs-cspc.webp",
       "alt": "JPCS CSPC Chapter logo"
     },
-    "developer": "Jancee Kenn Escuro Abonita · Lead Developer",
+    "developer": "Jancee Kenn Escuro Abonita · Lead Technical Programmer",
     "developerPhoto": "assets/portraits/jancee-developer-cutout.webp",
     "organizationLabel": "Organizing committee",
     "tradeoff": "Using the latest college enrollment list simplifies updates, but a later upload can change the denominator for historical turnout. Reproducing the original rate requires the original roster.",
-    "seoDescription": "Jancee Abonita led development of CSPC’s Laravel voting platform. Explore enrollment imports, ballot review, turnout calculations and the Wasmer demo.",
+    "seoDescription": "As Lead Technical Programmer at CSPC, Jancee Kenn Escuro Abonita built DEJAVOTE with Laravel. Explore ballot review, turnout reports and the live demo.",
     "core": [
       "PHP",
       "Laravel 12",
@@ -2229,7 +2229,7 @@
         "title": "Platform team & development credits",
         "credit": "Project owner screenshot",
         "date": "Provided November 28, 2026",
-        "alt": "About This Platform screen for the CSPC Supreme Student Council information disclosure system, showing the platform proposers and lead developer."
+        "alt": "About This Platform screen for the CSPC Supreme Student Council information disclosure system, showing the platform proposers and programming credits."
       },
       {
         "src": "assets/projects/ssc-website/official-documents.webp",
@@ -2259,7 +2259,7 @@
         "title": "Platform team · 2026 snapshot",
         "credit": "Screenshot supplied by the project owner",
         "date": "Provided December 18, 2026",
-        "alt": "CSPC Supreme Student Council platform credits page showing the platform proposers and developers, including the lead developer."
+        "alt": "CSPC Supreme Student Council platform credits page showing the platform proposers and development team."
       },
       {
         "src": "assets/projects/ssc-website/officers-executive-2026.webp",
@@ -2324,7 +2324,7 @@
     "seoDescription": "See how Jancee Abonita built a PHP and MySQL document library for CSPC students, with searchable council files, in-browser PDF viewing and staff reports.",
     "liveLabel": "Visit council site",
     "client": "Camarines Sur Polytechnic Colleges, Supreme Student Council",
-    "role": "Lead developer",
+    "role": "Lead Technical Programmer",
     "contribution": "I built the public pages, document administration, search, browser PDF viewer and downloadable reports. I also linked the council’s separate attendance portal.",
     "githubUrl": "https://github.com/jkabonita/SSC-Website-Vanilla#readme",
     "thumbnailIndex": 6,

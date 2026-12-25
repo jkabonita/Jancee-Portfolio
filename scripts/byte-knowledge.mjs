@@ -1,5 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { SITE_NAME, SITE_URL, personSchema } from './seo.mjs';
+import { SITE_NAME, SITE_URL, personSchema, escapeHtml } from './seo.mjs';
+import { experienceContent } from './career.mjs';
 import { technologyEvidence } from './technology.mjs';
 
 const text = html => html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
@@ -26,7 +27,8 @@ const heading = html => text(html.match(/<h[1-4]\b[^>]*>([\s\S]*?)<\/h[1-4]>/)?.
 
 export async function generateByteKnowledge(root) {
   const read = file => readFile(new URL(file, root), 'utf8');
-  const [home, experience, rawProjects, catalog] = await Promise.all(['index.html', 'experience.html', 'assets/data/projects.json', 'projects.html'].map(read));
+  const [home, template, rawProjects, catalog] = await Promise.all(['index.html', 'experience.html', 'assets/data/projects.json', 'projects.html'].map(read));
+  const experience = experienceContent(template, escapeHtml);
   const projects = JSON.parse(rawProjects);
   const person = personSchema(projects);
   const sections = [];
@@ -52,7 +54,7 @@ export async function generateByteKnowledge(root) {
     const id = idOf(row.opening);
     add(id, heading(row.html), '/experience#' + id, text(row.html), 'leadership');
   }
-  for (const id of ['education', 'public-service']) {
+  for (const id of ['achievements', 'education', 'public-service']) {
     for (const section of elements(experience, 'section', opening => idOf(opening) === id)) add(id, heading(section.html), '/experience#' + id, text(section.html), id);
   }
   for (const row of elements(experience, 'article', opening => /class="certificate-card\b/.test(opening))) {

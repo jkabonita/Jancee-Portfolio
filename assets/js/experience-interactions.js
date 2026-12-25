@@ -3,7 +3,9 @@
   function showSection() {
     const target = document.getElementById(location.hash.slice(1));
     const group = target?.closest('.experience-group');
-    if (group && !group.open) {
+    const filtered = target?.matches('.certificate-card[hidden]');
+    if (filtered) group?.querySelector('[data-certificate-filter="all"]')?.click();
+    if (group && (!group.open || filtered)) {
       group.open = true;
       target.scrollIntoView({ behavior: 'instant' });
     }
@@ -55,12 +57,17 @@ if(certificateArchive){
  certificateArchive.addEventListener('click',event=>{
   const trigger=event.target.closest('[data-certificate-index]');
   if(!trigger||event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0||!imageViewer?.showModal)return;
-  activeGallery=certificateCollection;activeGalleryLabel='CERTIFICATES & RECOGNITION';
+  // Follow visible document order, including cards with two documents.
+  const links=[...certificateArchive.querySelectorAll('.certificate-card:not([hidden]) .certificate-card-links [data-certificate-index]')];
+  const selected=links.findIndex(link=>link.dataset.certificateIndex===trigger.dataset.certificateIndex);
+  if(selected<0)return;
+  activeGallery=links.map(link=>certificateCollection[Number(link.dataset.certificateIndex)]);
+  activeGalleryLabel='CERTIFICATES & RECOGNITION';
   imageViewer.classList.remove('is-system-screens');imageViewer.classList.add('is-certificate');
   imageViewer.querySelector('.image-viewer-prev').setAttribute('aria-label','Previous certificate');
   imageViewer.querySelector('.image-viewer-next').setAttribute('aria-label','Next certificate');
   imageViewer.querySelector('.image-viewer-close').setAttribute('aria-label','Close certificate viewer');
-  showGalleryPhoto(Number(trigger.dataset.certificateIndex),trigger);
+  showGalleryPhoto(selected,trigger);
   imageViewer.setAttribute('aria-label','Certificate viewer');
   document.body.classList.add('dialog-open');event.preventDefault();
  });
