@@ -74,7 +74,7 @@
         target.classList.add('entering');
       }
     }, { rootMargin: '0px 0px -12px' });
-    document.querySelectorAll('.area-head, .work-card, .position, .career-contact > .container, .profile-page .dialog-section, .case-body .dialog-section').forEach(el => observer.observe(el));
+    document.querySelectorAll('.area-head, .work-card, .position, .career-contact > .container, .capability-card, .profile-page .dialog-section, .case-body .dialog-section').forEach(el => observer.observe(el));
     document.addEventListener('animationend', event => {
       if (event.animationName === 'section-arrive') event.target.classList.remove('entering');
     });

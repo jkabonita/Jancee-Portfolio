@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true,
+  "cleanUrls": false,
   "trailingSlash": false,
   "headers": [
     {
@@ -68,7 +68,16 @@
       "maxDuration": 30
     }
   },
+  "rewrites": [
+    { "source": "/:page(about|experience|projects)", "destination": "/:page.html" },
+    { "source": "/projects/:slug([a-z0-9-]+)", "destination": "/projects/:slug.html" },
+    { "source": "/google2edc9d3a34204773", "destination": "/google2edc9d3a34204773.html" }
+  ],
   "redirects": [
+    { "source": "/index", "destination": "/", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/:page(about|experience|projects).html", "destination": "/:page", "permanent": true },
+    { "source": "/projects/:slug([a-z0-9-]+).html", "destination": "/projects/:slug", "permanent": true },
     {
       "source": "/projects",
       "has": [

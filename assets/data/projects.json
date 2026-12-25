@@ -1,6 +1,11 @@
 [
   {
     "id": "pesolens",
+    "contentUpdated": "2026-12-25",
+    "evidence": [
+      { "label": "Application verification run", "url": "https://github.com/jkabonita/PesoLens/actions/runs/51832135824" },
+      { "label": "Data freshness check", "url": "https://github.com/jkabonita/PesoLens/actions/runs/51832426682" }
+    ],
     "title": "PesoLens",
     "subtitle": "Philippine public finance and everyday money",
     "category": "Full-Stack Platforms",
@@ -28,11 +33,11 @@
       "JavaScript",
       "Kotlin"
     ],
-    "summary": "I built PesoLens to help Philippine residents, workers, students, journalists, and civic data users make sense of public spending and everyday money. It brings budget comparisons, regional wages, economic indicators, transfer fees, and take-home pay estimates into one source-linked dashboard, with English and Filipino answers tied to dated records.",
-    "impact": "Budget comparisons, economic indicators, and wage tools for all 18 Philippine regions",
+    "summary": "I built a dashboard where Philippine workers can compare wages across 18 regions and trace budget figures to the publications behind them.",
+    "impact": "18 wage regions and 10 budget sectors",
     "attribution": "Independent full-stack project",
-    "problem": "Budget proposals, enacted appropriations, wage orders, economic releases, and bank fees are published by different institutions in different formats. Readers often have to find the records, compare reporting periods or regions, and check the original source themselves. PesoLens gives them one place to explore those questions while keeping each figure’s date, scope, assumptions, and source visible.",
-    "architecture": "Laravel 13, PHP, Blade, and JavaScript serve the dashboard, APIs, and calculators. Python collectors use HTTPX, Beautiful Soup, pypdf, and bounded Crawl4AI recovery to process registered reports, feeds, tables, and spreadsheets. Laravel validates and stores dated observations in Neon PostgreSQL in production and SQLite locally, so validated records remain available when a publisher is temporarily unavailable. English and Filipino question matching ranks saved observations in SQL and returns answers with source cards. GitHub Actions verifies code and selected refresh workflows; Render hosts the web app and supervised refresh worker. PHPUnit, pytest, and browser checks cover application behavior.",
+    "problem": "Workers and civic researchers had to check separate reports for regional wages, economic indicators and budget proposals. An undated figure could easily be mistaken for a current one.",
+    "architecture": "Python workers collect and validate public reports. Laravel stores dated observations in PostgreSQL and serves them to Blade and JavaScript views. SQL ranks matches for questions and returns the source alongside each answer.",
     "topology": [
       "Public agency records",
       "Python parsers",
@@ -40,9 +45,8 @@
       "Laravel dashboard"
     ],
     "outcomes": [
-      "Compares ten priority sectors across the 2026 enacted national budget and executive proposal, with each share traceable to a Department of Budget and Management publication.",
-      "Brings wage comparisons for 18 regions, a take-home pay calculator, bank-transfer fees, and monthly economic indicators into one dashboard.",
-      "Answers English and Filipino budget questions with SQL-ranked observations, dated source links, and saved data that remains available when a publisher is offline."
+      "Readers can compare wage rates across all 18 regions and estimate take-home pay.",
+      "The budget view separates enacted spending from proposals across 10 priority sectors. Readers can open the source for each comparison."
     ],
     "features": [
       "Compare ten priority sectors in the enacted budget and following-year executive proposal, with amounts and shares linked to their source publication.",
@@ -195,19 +199,30 @@
           "value": "pesolens-neon-render.onrender.com"
         }
       ],
-      "updatedOn": "December 14, 2026",
-      "source": "Render"
+      "updatedOn": "December 25, 2026",
+      "source": "Render dashboard check"
     },
-    "seoTitle": "PesoLens | Philippine public finance dashboard | Jancee Abonita",
-    "seoDescription": "Explore PesoLens, a Laravel and Python dashboard for Philippine budget comparisons, economic indicators, regional wages and take-home pay, with source-linked answers.",
+    "seoTitle": "PesoLens | Laravel and Python dashboard | Jancee Abonita",
+    "seoDescription": "Jancee Abonita built PesoLens with Laravel, Python and PostgreSQL. Compare wages in 18 Philippine regions and trace budget figures to dated sources.",
     "githubUrl": "https://github.com/jkabonita/PesoLens#readme",
-    "client": "Independent project for Philippine readers and civic data users",
+    "client": "Philippine readers and civic researchers",
     "role": "Product engineer",
-    "contribution": "Designed the product and data model, built the Laravel dashboard and calculators, wrote Python collection workers, added source-linked retrieval, and set up automated checks and Render delivery.",
-    "whyItMatters": "Shows how I turn fragmented public records into a dependable product with ingestion, validation, caching, bilingual retrieval, and citations that let readers verify the numbers."
+    "contribution": "I designed the data model, wrote the Python collectors and built the Laravel dashboard, pay calculator and search in English and Filipino. I set up automated checks and deployment to Render.",
+    "tradeoff": "Saved observations keep the dashboard usable during a publisher outage. They can lag a new release, so the dashboard shows the publication date and source.",
+    "core": [
+      "Laravel 13",
+      "Python",
+      "PostgreSQL",
+      "JavaScript"
+    ]
   },
   {
     "id": "dejavote",
+    "contentUpdated": "2026-12-25",
+    "evidence": [
+      { "label": "Architecture", "url": "https://github.com/jkabonita/DIGIVote/blob/main/docs/architecture.md" },
+      { "label": "Verification scope", "url": "https://github.com/jkabonita/DIGIVote/blob/main/docs/verification.md" }
+    ],
     "title": "DEJAVOTE",
     "subtitle": "Campus election management and student voting",
     "category": "Full-Stack Platforms",
@@ -225,21 +240,20 @@
       "Dompdf",
       "Wasmer"
     ],
-    "summary": "I led development of DEJAVOTE for CSPC Student Affairs and Services, bringing enrollment lookup, ballot preparation, student voting, turnout monitoring, and result exports into one campus election platform.",
-    "impact": "Campus community of 15,000 students",
+    "summary": "I led development of a Laravel election platform where CSPC students review eligible ballots and organizers track turnout by college.",
+    "impact": "College-level turnout and two export formats",
     "topology": [
       "Enrollment lookup and account access",
       "Election setup and ballot review",
       "Confirmed transactional vote records",
       "Administrator turnout and exports"
     ],
-    "problem": "CSPC students need a clear path from institutional account access to reviewing and submitting a ballot. Election organizers need one place to maintain enrollment records, configure offices and candidates, control voting periods, and report participation. DEJAVOTE connects these tasks for Student Affairs and Services and campus election teams.",
-    "architecture": "Laravel 12 handles session-based web routes, validation, Eloquent records, and election actions. Blade renders the student and administrator pages, with Bootstrap 5, Tailwind CSS, Alpine.js, and Axios supporting the interface. Enrollment imports use Smalot PDF Parser for student identifiers and a custom ZipArchive/XML importer for XLSX names and emails. The browser offers Firebase Google sign-in and the application supports hashed, expiring email OTP registration. Ballot selections are reviewed in the session before typed confirmation; related vote rows and an audit entry are written inside a database transaction. Laravel caching supports election and result views, while Dompdf and CSV output support reporting. SQLite is the local/test default; the Wasmer descriptor declares MySQL. PostgreSQL is configurable but was not validated in this release.",
+    "problem": "Student Affairs needed to match enrollment records to the right ballot and explain how it calculated turnout for each election.",
+    "architecture": "Laravel checks enrollment and ballot rules. Blade presents the review screen before the student confirms. A database transaction saves the vote rows and audit entry together. Organizers can export results as PDF or CSV.",
     "outcomes": [
-      "Reported campus reach of approximately 15,000 students. This describes the community served, not 15,000 ballots or measured concurrent users.",
-      "Connected student voting and organizer reporting in one application; dated campus election coverage and redacted interface screenshots document its use.",
-      "Counts distinct participants per election and uses the latest uploaded college email lists for the reporting denominator. Lists are shared college records, not per-election snapshots.",
-      "Added a maintained README, architecture guide, local setup guide, Wasmer operations runbook, and a candid verification and limitations guide."
+      "Organizers can count distinct participants per election and export reports in PDF and CSV.",
+      "The reported campus population was about 15,000 students. Actual participation varies by election.",
+      "The demo retains links between votes and accounts. Ballot privacy and election readiness require independent review before further election use."
     ],
     "gallery": [
       {
@@ -270,7 +284,7 @@
         "title": "Voter election dashboard · identifier masked",
         "credit": "DEJAVOTE · voter experience",
         "date": "System snapshot",
-        "alt": "Voter election dashboard showing JPCS and CIBM election cards, voting status, and election counts; signed-in student identifier is masked for privacy."
+        "alt": "Voter election dashboard showing JPCS and CIBM election cards, voting status, and election counts. The student identifier is masked."
       },
       {
         "src": "assets/projects/dejavote/legasiya-project-team-2025.webp",
@@ -469,24 +483,24 @@
     ],
     "features": [
       "Maintain elections, colleges, users, positions, candidates, party lists, platforms, and college enrollment uploads.",
-      "Import PDF student identifiers or XLSX names and emails; support institutional account access and email OTP registration.",
+      "Import PDF student identifiers or XLSX names and emails. Support institutional account access and email OTP registration.",
       "Filter college representative offices, configure selection limits, support abstention, and review choices before typed confirmation.",
-      "Publish, open, close, unlock, and extend elections; check previous participation before recording a ballot.",
+      "Publish, open, close, unlock, and extend elections. Check previous participation before recording a ballot.",
       "Review administrator results and college turnout, export PDF/CSV reports, and retain supported audit records."
     ],
     "galleryTitle": "DEJAVOTE system & election coverage",
     "deployment": {
       "label": "Live on Wasmer",
       "state": "live",
-      "summary": "Public DEJAVOTE demonstration deployment on Wasmer. Institutional credentials and an active election may be required for voter actions. No production database is described or exposed by this case study.",
+      "summary": "The public portal opens on Wasmer. Voting may require institutional credentials and an active election.",
       "domains": [
         {
           "label": "Live address",
           "value": "dejavote.wasmer.app"
         }
       ],
-      "updatedOn": "December 19, 2026",
-      "source": "Wasmer app configuration and public portal verification"
+      "source": "Public portal check",
+      "updatedOn": "December 25, 2026"
     },
     "detailSections": [
       {
@@ -506,11 +520,11 @@
           },
           {
             "label": "Reporting definitions.",
-            "text": "Participation counts distinct voters in the selected election. The denominator comes from distinct emails in the latest uploaded list per college. PDF identifiers and XLSX email records serve different consumers; replacing a college list can change the denominator used by historical reports."
+            "text": "Participation counts distinct voters in the selected election. The denominator comes from distinct emails in the latest uploaded list per college. PDF identifiers and XLSX email records serve different consumers. Replacing a college list can change the denominator used by historical reports."
           },
           {
             "label": "Verification and operational limits.",
-            "text": "The source review identified follow-up work in server-side Google identity verification, consistent electorate enforcement, concurrent submission handling, and ballot privacy. Votes currently retain user links and audit details can include selections. This is a documented project demonstration; another real election requires remediation and independent review."
+            "text": "The source review identified follow-up work in server-side Google identity verification, consistent electorate enforcement, concurrent submission handling, and ballot privacy. Votes currently retain user links and audit details can include selections. This is a documented project demonstration. Another real election requires remediation and independent review."
           },
           {
             "label": "Documentation and handover.",
@@ -522,13 +536,12 @@
     "outcomesLabel": "04 / Scope & outcomes",
     "attribution": "Lead Developer · CSPC Student Affairs and Services",
     "galleryLabel": "DEJAVOTE / SYSTEM & ELECTION COVERAGE",
-    "seoTitle": "DEJAVOTE | Campus voting system | Jancee Abonita",
+    "seoTitle": "DEJAVOTE | Laravel election platform | Jancee Abonita",
     "githubUrl": "https://github.com/jkabonita/DIGIVote#readme",
-    "liveLabel": "Visit live deployment",
+    "liveLabel": "Open election demo",
     "client": "Camarines Sur Polytechnic Colleges, Student Affairs and Services",
     "role": "Lead developer",
-    "contribution": "Led the Laravel application development and connected voter and administrator journeys: account access and OTP flows, PDF/XLSX enrollment imports, college-aware representative ballots, review and confirmation, transactional vote recording, reporting, and deployment documentation.",
-    "whyItMatters": "Shows end-to-end product engineering for a campus workflow, with clear documentation of the user journey, data contracts, reporting definitions, deployment responsibilities, and security work still required.",
+    "contribution": "I built enrollment imports, college-specific ballots, the review and confirmation steps, and organizer reports. I also documented deployment and verification.",
     "sourceNote": "Purpose, modules, reporting definitions, and technologies were checked against the source, routes, validation requests, migrations, and dependency manifests on December 19, 2026. Campus reach and historical use are project-owner-reported and supported by dated project coverage. No load capacity or election-security certification is claimed. The source documentation records the remaining operational and security work.",
     "partnership": "In partnership with JPCS CSPC Chapter",
     "partnershipLogo": {
@@ -537,10 +550,22 @@
     },
     "developer": "Jancee Kenn Escuro Abonita · Lead Developer",
     "developerPhoto": "assets/portraits/jancee-developer-cutout.webp",
-    "organizationLabel": "Organizing committee"
+    "organizationLabel": "Organizing committee",
+    "tradeoff": "Using the latest college enrollment list simplifies updates, but a later upload can change the denominator for historical turnout. Reproducing the original rate requires the original roster.",
+    "seoDescription": "Jancee Abonita led development of CSPC’s Laravel voting platform. Explore enrollment imports, ballot review, turnout calculations and the Wasmer demo.",
+    "core": [
+      "PHP",
+      "Laravel 12",
+      "Blade",
+      "MySQL"
+    ]
   },
   {
     "id": "prodaxsys",
+    "contentUpdated": "2026-12-25",
+    "evidence": [
+      { "label": "Route regression check", "url": "https://github.com/jkabonita/CSPC---Production-and-Auxiliary-Services/blob/main/tests/regression/routes.php" }
+    ],
     "title": "PRODAXSYS",
     "subtitle": "CSPC store and vehicle-pass management platform",
     "category": "Full-Stack Platforms",
@@ -558,22 +583,20 @@
       "Docker",
       "Wasmer"
     ],
-    "summary": "I co-developed PRODAXSYS to give CSPC Production and Auxiliary Services one role-aware system for campus-store ordering and vehicle-pass operations. Students can choose product variants, place orders, receive pickup updates, and submit pass documents. Staff can manage inventory, payment status, receipts, document review, approvals, QR verification, and reports from the same operational record.",
-    "impact": "Campus ordering, size-level stock and sales tracking, and vehicle-pass processing in one platform",
+    "summary": "I co-developed CSPC’s ordering and vehicle-pass system. Cashiers can complete a pickup and update size-level inventory in one transaction.",
+    "impact": "Two campus services in one portal",
     "topology": [
       "Storefront + vehicle-pass requests",
       "Order and document review",
       "QR pickup + pass verification",
       "Inventory and sales reporting"
     ],
-    "problem": "CSPC Production and Auxiliary Services had two recurring workflows that needed a shared operational record: students needed a dependable way to order uniforms and books and follow pickup, while staff needed accurate variant-level stock, cashier records, receipts, vehicle-pass document review, approvals, and gate verification. PRODAXSYS connects those workflows so each request has a clear owner, state, notification trail, and reportable history.",
-    "architecture": "Built with PHP and CodeIgniter 4, the platform uses MySQL for products, variants, orders, payment status, receipts, notifications, users, and vehicle-pass records. Bootstrap and jQuery provide interfaces for students, administrators, cashiers, General Services Unit staff, and guards. Checkout calculates totals from the catalog and checks stock by product variant. When staff complete an order, one database transaction updates its status and deducts inventory together, rolling back both changes if stock is insufficient. Endroid QR Code supports order pickup and vehicle-pass verification. OCR.space or local Tesseract helps extract document fields for staff review, while matching rules compare names and plate numbers across submitted documents. Docker Compose describes the PHP/Apache and MySQL runtime, and the Wasmer configuration provides the public demo deployment path.",
+    "problem": "Students needed a way to order the right size and apply for a vehicle pass. Staff needed stock records that stayed consistent when a pickup failed.",
+    "architecture": "CodeIgniter 4 checks the selected variant against MySQL stock. One transaction marks the order complete and deducts inventory. If stock is insufficient, both changes roll back. A separate review flow uses OCR to help staff compare pass documents.",
     "outcomes": [
-      "Unified campus-store ordering and vehicle-pass workflows for CSPC Production and Auxiliary Services.",
-      "Connected product discovery, size-level inventory, order status, cashier receipts, and QR pickup, with inventory deductions committed alongside order completion.",
-      "Added vehicle-document review for General Services Unit staff and online or cached-detail QR verification for guards.",
-      "The capstone thesis reports black-box scores of 0.97 for functionality, 0.88 for performance, and 0.89 for security across the integrated system.",
-      "The public Wasmer demo responded at https://prodaxsys.wasmer.app on December 19, 2026."
+      "Students can order goods and request vehicle passes. Cashiers record pickups, while guards can check approved passes by QR code.",
+      "The capstone thesis reports black-box evaluation scores of 0.97 for functionality, 0.88 for performance and 0.89 for security. These scores come from the authors’ evaluation.",
+      "I checked 624 route definitions for missing controllers or methods before verifying the public dashboard."
     ],
     "organization": "CSPC - Production and Auxiliary Services",
     "organizationLogos": [
@@ -798,7 +821,7 @@
     "deployment": {
       "label": "Public demo available",
       "state": "demo",
-      "summary": "The public Wasmer demo is reachable at prodaxsys.wasmer.app and opens the student dashboard. The original institutional deployment at pax.cspc.edu.ph is paused.",
+      "summary": "The student dashboard is available on Wasmer. The original campus domain is paused.",
       "domains": [
         {
           "label": "Public demo",
@@ -809,8 +832,8 @@
           "value": "pax.cspc.edu.ph"
         }
       ],
-      "updatedOn": "December 19, 2026",
-      "source": "Live Wasmer check"
+      "updatedOn": "December 25, 2026",
+      "source": "Wasmer dashboard check"
     },
     "detailSections": [
       {
@@ -840,8 +863,8 @@
       }
     ],
     "outcomesLabel": "04 / Scope & outcomes",
-    "seoTitle": "PRODAXSYS | CSPC store and vehicle-pass platform | Jancee Abonita",
-    "seoDescription": "Explore PRODAXSYS, a CodeIgniter 4 platform for CSPC campus-store ordering, QR pickup, size-level inventory and sales, and vehicle-pass processing.",
+    "seoTitle": "PRODAXSYS | CodeIgniter campus store | Jancee Abonita",
+    "seoDescription": "Jancee Abonita co-developed CSPC’s CodeIgniter and MySQL platform for campus orders and vehicle passes. Review checkout logic, thesis results and the demo.",
     "academicReference": {
       "title": "Web-based management system for CSPC's production and auxiliary services with inventory and sales tracking",
       "authors": [
@@ -878,11 +901,18 @@
     "githubUrl": "https://github.com/jkabonita/CSPC---Production-and-Auxiliary-Services#readme",
     "client": "Camarines Sur Polytechnic Colleges, Production and Auxiliary Services",
     "role": "System developer on the capstone team",
-    "contribution": "Co-developed the CodeIgniter platform across the storefront, variant-level inventory, checkout transactions, cashier and receipt records, QR pickup, vehicle-pass review, OCR-assisted document checks, reporting, and Docker and Wasmer delivery.",
-    "whyItMatters": "Shows how I turn a real campus service problem into end-to-end business software. PRODAXSYS connects customer ordering, stock control, cashier processing, document review, approval states, notifications, receipts, reporting, and gate verification in one system that different staff roles can operate."
+    "contribution": "On the capstone team, I worked on checkout, inventory, cashier receipts, QR pickup, document review, reports and the public demo.",
+    "tradeoff": "Deducting stock at completion ties inventory to actual pickups. Staff must recheck availability because an earlier order does not guarantee enough stock at pickup.",
+    "core": [
+      "PHP",
+      "CodeIgniter 4",
+      "MySQL",
+      "Docker"
+    ]
   },
   {
     "id": "ecoprint",
+    "contentUpdated": "2026-12-25",
     "title": "EcoPrint",
     "subtitle": "Smart recycling machine & campus printing platform",
     "category": "Edge AI & IoT",
@@ -898,20 +928,19 @@
       "MySQL",
       "JWT"
     ],
-    "summary": "A Raspberry Pi recycling system that uses Python computer vision, RFID/NFC chip cards and ultrasonic sensors to turn accepted bottles into credits for a CodeIgniter campus-printing platform.",
-    "impact": "Plastic bottles in. Printing credits out.",
+    "summary": "I connected a Raspberry Pi recycling machine to CSPC’s printing portal so students could exchange accepted bottles for printing credits.",
+    "impact": "Installed at CSPC, Building II",
     "topology": [
       "RFID/NFC card + intake",
       "Pi / YOLOv8n + sensors",
       "JWT REST API",
       "Credits + campus printing"
     ],
-    "problem": "Make plastic-bottle recycling useful to the CSPC community by connecting each accepted deposit to digital credits that students can redeem for printing at ICTU and participating campus offices. EcoPrint joins a physical reverse vending machine with a web platform for users, administrators and office staff.",
-    "architecture": "The Raspberry Pi 4 runs a Python machine application: Ultralytics loads a PyTorch YOLO model, OpenCV captures camera frames, and NumPy supports image processing. A PC/SC reader and pyscard read the UID of an RFID/NFC chip card to identify the participant. HC-SR04 ultrasonic measurements feed bottle-size thresholds, while RPi.GPIO drives the servo gates through PWM for intake and sorting. A Tkinter interface shows the session, earned credits and machine messages; Pillow and qrcode support receipt displays. Requests connects the device to JWT-authenticated REST APIs in the CodeIgniter 4 web application, backed by MySQL/MariaDB. A separate heartbeat sender reports machine status. Bottle recognition runs locally; account updates and campus-printing services use the web platform.",
+    "problem": "The machine had to identify a student, recognize a valid bottle and credit the right account before the student could print.",
+    "architecture": "OpenCV captures frames for YOLOv8 on the Raspberry Pi. An ultrasonic sensor measures each bottle and servo gates route it. A CodeIgniter API records earned credits in MySQL for the printing portal.",
     "outcomes": [
-      "Connected bottle detection to student printing credits. The team installed the machine at CSPC outside the ICTU office in Building II.",
-      "The research paper reports a mean integration test score of 0.99 across five modules. Four were fully functional.",
-      "The team recorded a 2.1 second average response time for a test workload of 300 users and 1,500 requests."
+      "The team installed the machine outside the ICTU office in Building II at CSPC.",
+      "The team’s research reports a 0.99 mean integration score across five modules and a 2.1-second average response time in a 300-user, 1,500-request test. The timing applies to that test workload."
     ],
     "attribution": "Team project · Team ArdeaAlba",
     "buildLabel": "02 / Hardware-to-web architecture",
@@ -1025,7 +1054,7 @@
           },
           {
             "label": "Python vision stack.",
-            "text": "Ultralytics loads the PyTorch-based YOLO model; the paper identifies the detector as YOLOv8n. OpenCV captures images and NumPy supports processing. The application supports single-image and background detection modes, with single-image detection configured in the reviewed entry point."
+            "text": "Ultralytics loads the PyTorch-based YOLO model. The paper identifies the detector as YOLOv8n. OpenCV captures images and NumPy supports processing. The application supports single-image and background detection modes, with single-image detection configured in the reviewed entry point."
           },
           {
             "label": "RFID / NFC chip cards.",
@@ -1041,7 +1070,7 @@
           },
           {
             "label": "Machine UI & peripheral support.",
-            "text": "Tkinter presents session progress and credits, while Pillow and qrcode support receipt displays. The dependency list also declares RPLCD for an I2C LCD and PySerial for a serial thermal-printer interface; those peripherals are not instantiated in the reviewed entry point. Campus document printing remains a separate web workflow."
+            "text": "Tkinter presents session progress and credits, while Pillow and qrcode support receipt displays. The dependency list also declares RPLCD for an I2C LCD and PySerial for a serial thermal-printer interface. Those peripherals are not instantiated in the reviewed entry point. Campus document printing remains a separate web workflow."
           }
         ]
       },
@@ -1081,7 +1110,7 @@
           },
           {
             "label": "Sort & calculate.",
-            "text": "PWM-controlled servo gates route the item. Accepted bottles add the configured size-based credit value; sensors check for chute obstructions and storage limits."
+            "text": "PWM-controlled servo gates route the item. Accepted bottles add the configured size-based credit value. Sensors check for chute obstructions and storage limits."
           },
           {
             "label": "Record & credit.",
@@ -1215,24 +1244,32 @@
     "galleryLabel": "ECOPRINT / HARDWARE & SOFTWARE",
     "galleryPresentation": "screenshots",
     "galleryLayout": "hardware-software",
-    "galleryNote": "Explore the physical prototype and ten interface images from the EcoPrint research paper and user guide: sign-in, administration, bottle credits, printing offices and mobile account workflows. Source pages are listed below each image; personal details are masked.",
+    "galleryNote": "Explore the physical prototype and ten interface images from the EcoPrint research paper and user guide: sign-in, administration, bottle credits, printing offices and mobile account workflows. Source pages are listed below each image. Personal details are masked.",
     "deployment": {
-      "label": "Operational at CSPC",
+      "label": "Campus installation",
       "state": "active",
-      "summary": "Deployed at Camarines Sur Polytechnic Colleges and currently working on campus. The physical recycling machine and its connected software remain in operation.",
+      "summary": "The project team reported that the machine and printing portal were operating on campus in November 2026.",
       "domains": [],
       "updatedOn": "November 28, 2026",
       "source": "Project owner update"
     },
-    "seoTitle": "EcoPrint | AI recycling & printing | Jancee Abonita",
+    "seoTitle": "EcoPrint | Raspberry Pi recycling system | Jancee Abonita",
     "client": "Camarines Sur Polytechnic Colleges, Team ArdeaAlba",
     "role": "Team developer",
-    "contribution": "Built the Raspberry Pi machine flow, local bottle-recognition interface, RFID and sensor integration, authenticated API connection, and the bridge from accepted bottles to campus printing credits.",
-    "whyItMatters": "Shows systems thinking across computer vision, embedded hardware, identity, API authentication, rewards accounting, and a real campus service workflow.",
-    "githubUrl": "https://github.com/jkabonita/EcoPrint-RVM-WebApp#readme"
+    "contribution": "On Team ArdeaAlba, I built the machine interface, integrated the RFID reader and sensors, and connected bottle recognition to the campus credit API.",
+    "githubUrl": "https://github.com/jkabonita/EcoPrint-RVM-WebApp#readme",
+    "tradeoff": "Local detection removes a server round trip from sorting. Updating a student’s balance still requires a connection to the campus API.",
+    "seoDescription": "Explore Jancee Abonita’s role connecting YOLOv8 bottle recognition, RFID and a Raspberry Pi to the CSPC campus printing credit system.",
+    "core": [
+      "Python",
+      "YOLOv8",
+      "Raspberry Pi",
+      "CodeIgniter 4"
+    ]
   },
   {
     "id": "gramatecha",
+    "contentUpdated": "2026-12-25",
     "title": "GRAMATECHA",
     "subtitle": "Filipino learning platform · CBSUA Pili Campus",
     "category": "Full-Stack Platforms",
@@ -1248,20 +1285,19 @@
       "PHPPresentation",
       "MySQL"
     ],
-    "summary": "A Filipino learning platform for CBSUA Pili Campus, built with Laravel and TypeScript-based Vue components for reading materials, video lessons, and quizzes.",
-    "impact": "Read, watch & practice in one platform",
+    "summary": "I built a Laravel and Vue learning platform where Grade 9 students can read Filipino lessons, watch videos and take quizzes with immediate feedback.",
+    "impact": "Three lesson formats and scored quizzes",
     "topology": [
       "Vue 3 / TypeScript",
       "Laravel + Inertia",
       "MySQL + learning materials",
       "Document viewers + quizzes"
     ],
-    "problem": "Give learners at CBSUA Pili Campus an organized place to study Filipino materials, watch lessons, practice with quizzes, and review their attempts across devices.",
-    "architecture": "Laravel and Inertia connect the backend to Vue 3 components written with TypeScript, with Tailwind CSS styling and Vite builds. MySQL stores learning materials, categories, users and quiz attempts. PDF.js renders PDF pages onto canvas, while a custom ZipArchive/XML reader extracts PPTX slide data for the Vue slide viewer; PHPPresentation supports generated presentation files. Video controllers implement HTTP byte-range responses so viewers can request portions of a lesson. Quiz submission compares answers and stores percentage scores and attempt records, while the Vue quiz page supplies the countdown timer. File storage includes optional Ghostscript and FFmpeg compression paths that run only when the external tools are available.",
+    "problem": "Students needed to move between reading materials, presentations and videos without losing their place. Teachers needed to publish lessons and review quiz attempts.",
+    "architecture": "Laravel sends lesson data to Vue 3 through Inertia. PDF.js renders documents and HTTP range requests let students jump through videos. Laravel scores submissions and stores attempts in MySQL.",
     "outcomes": [
-      "Brings PDF, presentation, and video lessons into a categorized library.",
-      "Supports guest-access quizzes, timed questions, and immediate feedback.",
-      "Provides content management and student-attempt monitoring."
+      "Students can open PDFs, slide decks and videos, take timed quizzes and see scores immediately.",
+      "The CBSUA Pili Campus delivery is documented by screenshots and a programming certificate. The deployment is archived."
     ],
     "organization": "Central Bicol State University of Agriculture · Pili Campus",
     "organizationLogos": [
@@ -1395,7 +1431,7 @@
           },
           {
             "label": "Video lessons.",
-            "text": "The streaming controller parses HTTP Range requests and returns partial-file responses for seeking. The storage service can call FFmpeg for video compression and Ghostscript for PDF compression when those executables are installed; neither is assumed to be available on every deployment."
+            "text": "The streaming controller parses HTTP Range requests and returns partial-file responses for seeking. The storage service can call FFmpeg for video compression and Ghostscript for PDF compression when those executables are installed. Neither is assumed to be available on every deployment."
           },
           {
             "label": "Quizzes & results.",
@@ -1409,15 +1445,23 @@
       }
     ],
     "outcomesLabel": "04 / Scope & outcomes",
-    "seoTitle": "GRAMATECHA | Filipino learning platform | Jancee Abonita",
+    "seoTitle": "GRAMATECHA | Laravel and Vue learning app | Jancee Abonita",
     "client": "Central Bicol State University of Agriculture, Pili Campus",
     "role": "Full-stack developer",
-    "contribution": "Built Laravel and Inertia workflows, TypeScript Vue learning views, PDF and presentation viewers, seekable video delivery, quiz scoring, attempt history, and content administration.",
-    "whyItMatters": "Shows modern TypeScript front-end development backed by media delivery, file parsing, assessment logic, and durable learning records.",
-    "githubUrl": "https://github.com/jkabonita/Gramatecha#readme"
+    "contribution": "I built the TypeScript lesson views, PDF and slide viewers, seekable video player, quiz scoring and administration pages for CBSUA Pili Campus.",
+    "githubUrl": "https://github.com/jkabonita/Gramatecha#readme",
+    "tradeoff": "Extracting slide content lets students read presentations in a browser. Complex layouts and animations can differ from the original slides.",
+    "seoDescription": "See how Jancee Abonita built a Filipino learning platform for CBSUA with Laravel, Vue 3 and TypeScript, including seekable videos and timed quizzes.",
+    "core": [
+      "Laravel",
+      "Vue 3",
+      "TypeScript",
+      "Inertia.js"
+    ]
   },
   {
     "id": "masroplan",
+    "contentUpdated": "2026-12-25",
     "title": "MASROPLAN",
     "subtitle": "Clinical duty & rotation management",
     "category": "Full-Stack Platforms",
@@ -1432,21 +1476,19 @@
       "Semaphore SMS",
       "Dompdf"
     ],
-    "summary": "A PHP/CodeIgniter scheduling platform for CSPC's College of Health Sciences, coordinating clinical rotations, instructor assignments, attendance, and duty updates.",
-    "impact": "Conflict checks, rotations & SMS notices",
+    "summary": "I built a clinical scheduling tool that flags conflicts across instructors, hospital areas and student groups before CSPC coordinators publish rotations.",
+    "impact": "Three types of scheduling conflict",
     "topology": [
       "Institutional Google sign-in",
       "Rotation + instructor assignments",
       "Calendar + attendance",
       "PDF reports + Semaphore SMS"
     ],
-    "problem": "Help CSPC's College of Health Sciences coordinate students, clinical instructors, hospital areas, and skills laboratories through clear schedules, conflict checks, and timely duty announcements.",
-    "architecture": "CodeIgniter 4 and MySQL/MariaDB support separate administrator, coordinator, instructor and student workspaces. Bootstrap/jQuery interfaces use FullCalendar for schedules, DataTables for tabular records, and Select2/SweetAlert2 for form interactions. Clinical and skills-lab controllers coordinate dates, areas, groups, instructor assignments, procedure sequences and rotation-completion checks. These application rules organize the rotation-planning workflow. Google's PHP API client handles institutional sign-in. In-app notifications and Semaphore SMS communicate finalized schedules or suspensions, while Dompdf integrations generate schedule and attendance reports.",
+    "problem": "Clinical coordinators needed to assign students to hospital and lab shifts without booking an instructor, area or group twice.",
+    "architecture": "CodeIgniter 4 compares proposed assignments with schedules in MySQL. FullCalendar displays rotations, Dompdf produces attendance sheets and Semaphore sends suspension notices by SMS.",
     "outcomes": [
-      "Checks overlapping instructor, hospital-area, and student-group assignments.",
-      "Generates PDF rotation plans and attendance reports.",
-      "Supports duty suspension and SMS broadcast workflows.",
-      "Completed the project and handed it over to CSPC's College of Health Sciences and ICTU."
+      "Coordinators can check instructor, hospital-area and student-group overlaps and produce rotation plans and attendance reports.",
+      "I handed the system over to CSPC’s College of Health Sciences and ICTU."
     ],
     "buildLabel": "02 / System design",
     "organization": "Camarines Sur Polytechnic Colleges · College of Health Sciences",
@@ -1659,7 +1701,7 @@
     "galleryTitle": "System screenshots",
     "galleryLabel": "MASROPLAN / SYSTEM SCREENS",
     "galleryPresentation": "screenshots",
-    "galleryNote": "Selected interface screenshots extracted from Team Aquilas's MASROPLAN user guide. Original guide annotations are retained; student names are masked in the attendance view. Guide snapshots are not live schedules. Select any screen to view it in full.",
+    "galleryNote": "Selected interface screenshots extracted from Team Aquilas's MASROPLAN user guide. Original guide annotations are retained. Student names are masked in the attendance view. Guide snapshots are not live schedules. Select any screen to view it in full.",
     "deployment": {
       "label": "Completed & handed over",
       "state": "completed",
@@ -1692,15 +1734,23 @@
       }
     ],
     "outcomesLabel": "04 / Scope & outcomes",
-    "seoTitle": "MASROPLAN | Clinical scheduling | Jancee Abonita",
+    "seoTitle": "MASROPLAN | Clinical scheduling with PHP | Jancee Abonita",
     "client": "Camarines Sur Polytechnic Colleges, College of Health Sciences",
     "role": "Full-stack developer",
-    "contribution": "Implemented the CodeIgniter scheduling workflows, conflict checks, role-specific workspaces, attendance and PDF reporting, institutional OAuth, student onboarding, and SMS suspension notices.",
-    "whyItMatters": "Demonstrates domain modeling and operational automation where an incorrect assignment can disrupt clinical training, instructors, hospital areas, and student groups.",
-    "githubUrl": "https://github.com/jkabonita/CSPC-CHS-Scheduling-System#readme"
+    "contribution": "I built the planning and conflict rules, role-specific calendars, attendance reports and duty suspension notices.",
+    "githubUrl": "https://github.com/jkabonita/CSPC-CHS-Scheduling-System#readme",
+    "tradeoff": "Explicit conflict rules give coordinators a reason to change an assignment. They still choose the replacement shift themselves.",
+    "seoDescription": "See how Jancee Abonita used CodeIgniter and MySQL to check clinical rotation conflicts, create attendance reports and send duty updates at CSPC.",
+    "core": [
+      "PHP",
+      "CodeIgniter 4",
+      "MySQL",
+      "FullCalendar"
+    ]
   },
   {
     "id": "buyo-leaf",
+    "contentUpdated": "2026-12-25",
     "title": "Buyo Leaf Classifier",
     "subtitle": "Rotating-bin leaf classification & sorting",
     "category": "Edge AI & IoT",
@@ -1716,21 +1766,19 @@
       "RPi.GPIO",
       "Adafruit ServoKit"
     ],
-    "summary": "A Python vision and hardware-control system for IIEE that grades Buyo (betel) leaves, analyzes color and defects, and coordinates camera capture with a rotating sorting bin.",
-    "impact": "AI leaf classification · rotating-bin hardware",
+    "summary": "I built a Python vision client that grades betel leaves from A to E and sends the result to a Raspberry Pi sorting bin.",
+    "impact": "Five grade positions, A through E",
     "topology": [
       "Camera / Pi stream",
       "PyTorch + OpenCV analysis",
       "Stable grade A-E",
       "Calibrated bin + servo commands"
     ],
-    "problem": "Support IIEE with a leaf-grading workflow that connects image classification, color and defect analysis, a rotating sorting bin, and Python-based desktop and web-system controls.",
-    "architecture": "The main laptop client uses Python, Tkinter, PyTorch/torchvision and OpenCV, with a model loader that selects ConvNeXt-Tiny, ResNet-50 or EfficientNetV2-S according to checkpoint metadata. HSV masks, morphology and color/defect measurements complement model predictions, while multi-frame agreement stabilizes the displayed grade. Requests connects the client to a Flask service on Raspberry Pi for camera streaming and sorting commands. Pi-side paths support Picamera2 or USB cameras, GPIO stepper control, Adafruit ServoKit/PCA9685 and I2C helpers. Carousel code maps grades to calibrated bin positions and camera/arm offsets. Separate scripts organize augmentation, training, model experiments and evaluation alongside the deployment clients. The LLM extension remains owner-described.",
+    "problem": "The IIEE project needed to turn camera images into stable grading decisions that a physical sorter could act on.",
+    "architecture": "PyTorch classifies a leaf and OpenCV measures color and defects. The desktop client waits for agreement across frames before sending the grade to a Flask service on the Raspberry Pi. The controller maps the grade to a bin position.",
     "outcomes": [
-      "Classifies leaves into five quality grades, A through E.",
-      "Combines color analysis, defect detection, and classification in a desktop interface.",
-      "Connects a vision client and web-service controls to Raspberry Pi sorting hardware, including the owner-described rotating bin.",
-      "Combines physical sorting hardware, Python AI image classification, web-system controls and an owner-described LLM component."
+      "The desktop client displays one of five leaf grades and can issue a corresponding bin command.",
+      "The project records document the grading and sorting workflow. Field accuracy and sorting speed still need measurement."
     ],
     "organization": "Institute of Integrated Electrical Engineers (IIEE)",
     "organizationLogos": [
@@ -1829,7 +1877,7 @@
       "kind": "System type",
       "label": "Hardware & software",
       "state": "hardware",
-      "summary": "A physical leaf-classification and sorting system with a rotating bin, Python-based AI and machine-learning image classification, web-system controls, and an LLM component described by the project owner.",
+      "summary": "This demonstration uses a camera, a desktop client and a physical sorting bin.",
       "domains": [],
       "updatedOn": "November 28, 2026",
       "source": "Project owner update"
@@ -1862,15 +1910,23 @@
       }
     ],
     "outcomesLabel": "04 / Scope & outcomes",
-    "seoTitle": "Buyo Leaf Classifier | Computer vision | Jancee Abonita",
+    "seoTitle": "Buyo Leaf Classifier | PyTorch and OpenCV | Jancee Abonita",
     "client": "Institute of Integrated Electrical Engineers (IIEE)",
     "role": "AI and IoT developer",
-    "contribution": "Developed the model training and evaluation scripts, laptop vision client, Flask Raspberry Pi service, camera paths, GPIO stepper control, servo control, calibration workflow, and classification stabilization.",
-    "whyItMatters": "Shows how I move a computer-vision model beyond a notebook into a networked, instrumented device with feedback, calibration, and physical sorting actions.",
-    "githubUrl": "https://github.com/jkabonita/Buyo-Leaf-Classifier#readme"
+    "contribution": "I wrote training and evaluation scripts, combined model predictions with color and defect measurements, and calibrated the rotating bin and servo controls.",
+    "githubUrl": "https://github.com/jkabonita/Buyo-Leaf-Classifier#readme",
+    "tradeoff": "Waiting for several frames reduces changes in the displayed grade. The sorter must wait longer before moving the bin.",
+    "seoDescription": "Jancee Abonita built a five-grade leaf classifier with PyTorch and OpenCV. See how a Python client connects camera analysis to a Raspberry Pi sorter.",
+    "core": [
+      "Python",
+      "PyTorch",
+      "OpenCV",
+      "Raspberry Pi"
+    ]
   },
   {
     "id": "sk-management",
+    "contentUpdated": "2026-12-25",
     "title": "Sangguniang Kabataan Management System",
     "cardTitle": "SK Management System",
     "subtitle": "Youth governance & financial management",
@@ -1887,20 +1943,19 @@
       "Dompdf",
       "Yajra DataTables"
     ],
-    "summary": "A Laravel and Livewire platform for Sangguniang Kabataan, organizing youth profiles, development plans, annual budgets, events, inventory, and audit records.",
-    "impact": "Youth profiles, budgets & audit trails",
+    "summary": "I built a local portal where youth council staff can manage resident profiles, program budgets, events and equipment records.",
+    "impact": "Local handover to youth council offices",
     "topology": [
       "Laravel / Livewire council portal",
       "MySQL + planning records",
       "FastAPI / PaddleOCR companion",
       "Reports + events + messaging"
     ],
-    "problem": "Give Sangguniang Kabataan officials a shared place to manage youth services, development planning, and financial records with role-based access and traceable changes.",
-    "architecture": "Laravel 10 and Livewire 3 provide the main council application, with Blade/Tailwind interfaces and MySQL/MariaDB records for profiling, plans, budgets, events and inventory. Jetstream, Sanctum and Socialite are declared account/access components; Google API and Gmail service code support connected messaging. Yajra DataTables and Dompdf handle tabular and PDF workflows, and FullCalendar supports events. A PHP OCR controller preprocesses uploaded images and calls a separate Python FastAPI service using Guzzle. That service wraps PaddleOCR with Pydantic request models and Pillow/NumPy image handling; OCR.space is a configurable fallback path. A separate ID-validation service normalizes input, applies a configurable pattern, optionally checks a Luhn checksum, and looks up matching profile records. Python serves as the OCR companion to the Laravel web application.",
+    "problem": "Sangguniang Kabataan officers needed to keep planning and financial records together and trace changes made by different staff members.",
+    "architecture": "Livewire forms write records to MySQL through Laravel. A separate FastAPI service runs PaddleOCR on ID images and returns text for validation. Dompdf generates reports for council officers.",
     "outcomes": [
-      "Centralized youth records, budget planning, events, and inventory.",
-      "Provided role-based dashboards, activity logs, and report exports.",
-      "Handed over to Sangguniang Kabataan offices and used locally through localhost."
+      "Officers can manage four areas in one application, covering profiles, budgets, events and inventory.",
+      "The project was handed over for local office use. Staff can review activity logs and export reports."
     ],
     "organization": "Sangguniang Kabataan",
     "organizationLogos": [
@@ -1991,7 +2046,7 @@
       "Include identity-validation endpoints and a separate Python/FastAPI OCR helper.",
       "Assist ID-data entry through the Python OCR companion and configurable fallback, then normalize candidate IDs, validate their format and look up existing profile records."
     ],
-    "languageNote": "Python appears in the separate OCR helper; the main web application is PHP/Laravel with JavaScript.",
+    "languageNote": "Python appears in the separate OCR helper. The main web application is PHP/Laravel with JavaScript.",
     "deployment": {
       "label": "Localhost · handed over",
       "state": "local",
@@ -2014,7 +2069,7 @@
           },
           {
             "label": "Validation rules.",
-            "text": "ID validation can extract a candidate from supported input forms, normalize separators, check the configured regular expression and query existing profiles. The Luhn checksum is an optional setting and is disabled by default; it is not presented as mandatory validation for every ID."
+            "text": "ID validation can extract a candidate from supported input forms, normalize separators, check the configured regular expression and query existing profiles. The Luhn checksum is an optional setting and is disabled by default. It is not presented as mandatory validation for every ID."
           },
           {
             "label": "Events & communication.",
@@ -2024,15 +2079,23 @@
       }
     ],
     "outcomesLabel": "04 / Scope & outcomes",
-    "seoTitle": "Sangguniang Kabataan Management System | Laravel | Jancee Abonita",
+    "seoTitle": "SK Management System | Laravel and Livewire | Jancee Abonita",
     "client": "Sangguniang Kabataan offices",
     "role": "Full-stack developer",
-    "contribution": "Built the Laravel and Livewire portals for youth profiles, plans, budgets, events, inventory, activity logs, reports, ID validation, and the separate FastAPI and PaddleOCR helper service.",
-    "whyItMatters": "Shows enterprise-style CRUD, role-based access, auditability, document automation, and service integration in a public-sector workflow.",
-    "githubUrl": "https://github.com/jkabonita/Sangguniang-Kabataan-Management-System#readme"
+    "contribution": "I built the Laravel and Livewire portals, report exports, activity logs and ID validation. I also created a Python service that extracts text from submitted documents.",
+    "githubUrl": "https://github.com/jkabonita/Sangguniang-Kabataan-Management-System#readme",
+    "tradeoff": "Keeping image processing outside the PHP application isolates its Python dependencies. Each local installation has a second service to start and maintain.",
+    "seoDescription": "Explore Jancee Abonita’s Laravel and Livewire application for youth council records and budgets, with a separate Python service for document processing.",
+    "core": [
+      "Laravel 10",
+      "Livewire 3",
+      "MySQL",
+      "FastAPI"
+    ]
   },
   {
     "id": "ssc-website",
+    "contentUpdated": "2026-12-25",
     "title": "SSC Website",
     "subtitle": "Official council information and services",
     "category": "Full-Stack Platforms",
@@ -2046,21 +2109,19 @@
       "TCPDF",
       "MySQL / mysqli"
     ],
-    "summary": "I built the official CSPC Supreme Student Council website for students and the campus community, with officer information, searchable council documents and attendance access.",
-    "impact": "Official council information and document access",
+    "summary": "I led development of the CSPC student council website, including a searchable document library with 84 records in the captured view.",
+    "impact": "84 records in the documented snapshot",
     "topology": [
       "Public council pages",
       "PHP sessions + mysqli",
       "Documents + PDF.js viewer",
       "TCPDF reports / linked attendance"
     ],
-    "problem": "Give the CSPC Supreme Student Council a dedicated information hub and practical tools for maintaining officers, documents, attendance records, and reports.",
-    "architecture": "Standalone PHP pages provide the public website and authenticated document-administration workflow. PHP sessions maintain login state, password_verify checks submitted credentials, and mysqli prepared statements connect application queries to MySQL. Tailwind CSS is loaded through the shared page head, with Flowbite browser components. PDF.js renders documents in the viewer, and TCPDF generates downloadable document reports. The officer page presents public council information, while the attendance page provides an iframe connection to a separate attendance website. Composer/npm manifests describe the PHP and browser-library dependencies.",
+    "problem": "Students needed to find council documents and officer information. Council staff needed a way to publish updates and produce reports without editing web pages.",
+    "architecture": "PHP sessions separate editing from public browsing. MySQL holds document records, PDF.js renders files in the browser and TCPDF creates reports.",
     "outcomes": [
-      "Published the CSPC Supreme Student Council's official public website at cspcssc.ct.ws.",
-      "The supplied Documents page screenshot shows 84 records grouped under Treasurer, Legislative and Secretary files.",
-      "Built public officer and document pages, session-based document administration, PDF viewing and report generation, plus access to a separate attendance portal.",
-      "A live visit on December 18, 2026 found the homepage loading with a SIKLAB 2026 banner dated November 23 to 28, 2026."
+      "The captured documents page shows 84 records across Treasurer, Legislative and Secretary files. The live count can change.",
+      "Students can browse documents and officer pages. Council staff can publish updates and generate PDF reports."
     ],
     "buildLabel": "02 / Repository structure",
     "organization": "Camarines Sur Polytechnic Colleges · Supreme Student Council",
@@ -2139,15 +2200,15 @@
     "deployment": {
       "label": "Official website",
       "state": "live",
-      "summary": "The CSPC Supreme Student Council site responded during a live visit on December 18, 2026. The homepage displayed SIKLAB 2026, dated November 23 to 28, 2026.",
+      "summary": "The council domain opened the SIKLAB 2026 event page during this check. The gallery documents the council portal and library.",
       "domains": [
         {
           "label": "Official website",
           "value": "cspcssc.ct.ws"
         }
       ],
-      "updatedOn": "December 18, 2026",
-      "source": "Live site visit"
+      "updatedOn": "December 25, 2026",
+      "source": "Browser visit"
     },
     "gallery": [
       {
@@ -2234,14 +2295,14 @@
     "galleryTitle": "Website screenshots",
     "galleryLabel": "CSPC SSC / WEBSITE SCREENS",
     "galleryPresentation": "screenshots",
-    "galleryNote": "Screenshots supplied by the project owner show the council homepage, official document library, platform credits, executive officers and public relations officers. I visited cspcssc.ct.ws on December 18, 2026; the live homepage displayed SIKLAB 2026, dated November 23 to 28, 2026.",
+    "galleryNote": "These screenshots show the council homepage, document library, platform credits and officer directory.",
     "detailSections": [
       {
         "title": "03 / PHP access, council documents & PDF delivery",
         "items": [
           {
             "label": "Page-based PHP backend.",
-            "text": "The site uses standalone PHP pages and MySQL through mysqli. The inspected login flow uses password_verify and prepared queries; session checks control authenticated pages."
+            "text": "The site uses standalone PHP pages and MySQL through mysqli. The inspected login flow uses password_verify and prepared queries. Session checks control authenticated pages."
           },
           {
             "label": "Responsive public interface.",
@@ -2259,18 +2320,25 @@
       }
     ],
     "outcomesLabel": "04 / Scope & outcomes",
-    "seoTitle": "SSC Website | Official CSPC Supreme Student Council portal | Jancee Abonita",
-    "seoDescription": "I built the official CSPC Supreme Student Council website at cspcssc.ct.ws, with public officer information, searchable council documents, PDF viewing and report generation.",
-    "liveLabel": "Visit official website",
+    "seoTitle": "CSPC Student Council Website | PHP and MySQL | Jancee Abonita",
+    "seoDescription": "See how Jancee Abonita built a PHP and MySQL document library for CSPC students, with searchable council files, in-browser PDF viewing and staff reports.",
+    "liveLabel": "Visit council site",
     "client": "Camarines Sur Polytechnic Colleges, Supreme Student Council",
     "role": "Lead developer",
-    "contribution": "Built the public council site, session-based document administration, searchable document library, PDF.js viewer, TCPDF reporting, officer pages, and the attendance portal bridge.",
-    "whyItMatters": "Shows practical production delivery with secure admin access, searchable records, document rendering, reporting, and a live public information surface.",
+    "contribution": "I built the public pages, document administration, search, browser PDF viewer and downloadable reports. I also linked the council’s separate attendance portal.",
     "githubUrl": "https://github.com/jkabonita/SSC-Website-Vanilla#readme",
-    "thumbnailIndex": 6
+    "thumbnailIndex": 6,
+    "tradeoff": "Linking the existing attendance portal avoids maintaining a second attendance database. Its availability still depends on that separate service.",
+    "core": [
+      "PHP",
+      "MySQL",
+      "PDF.js",
+      "TCPDF"
+    ]
   },
   {
     "id": "mtk-toolkit",
+    "contentUpdated": "2026-12-25",
     "title": "MTK Unlock Toolkit",
     "subtitle": "Community-based MediaTek device tooling",
     "category": "Open Source",
@@ -2284,19 +2352,19 @@
       "PyCryptodome",
       "MTKClient"
     ],
-    "summary": "A community-based MTKClient repository with Python command-line and PySide6 GUI launchers, USB dependencies, and documented MediaTek device workflows.",
-    "impact": "Python command-line and desktop interfaces",
+    "summary": "I packaged command-line and desktop entry points for a community Python project and connected progress updates to a PySide6 interface.",
+    "impact": "Two interfaces for one upstream project",
     "topology": [
-      "CLI / PySide6 launchers",
-      "Upstream MTKClient handlers",
-      "USB / serial dependencies",
-      "Device tasks + progress updates"
+      "Python launcher",
+      "Shared community library",
+      "Progress callbacks",
+      "PySide6 interface"
     ],
-    "problem": "Make community MediaTek device-tooling workflows accessible through documented Python command-line and graphical entry points while preserving upstream attribution.",
-    "architecture": "Python command-line and PySide6 GUI entry points connect to upstream mtkclient modules for device configuration, download-agent handling, partition metadata and device operations. The GUI code coordinates Qt signals, worker-thread callbacks, progress updates and animation around those imported interfaces. Requirements declare PyUSB, PySerial, PyCryptodome/PyCryptodomex and related support packages. setuptools/wheel metadata, Windows batch launchers and a standalone specification describe packaging. The repository focuses on launcher and integration code, drawing device-specific and cryptographic operations from the upstream MTKClient community under GPL-3.0.",
+    "problem": "Contributors needed consistent launchers and a desktop view that could display progress while longer tasks ran.",
+    "architecture": "The Python launchers share upstream modules. A worker reports progress through Qt signals so the PySide6 window can keep responding to input.",
     "outcomes": [
-      "Includes Python CLI/GUI entry points and packaging configuration.",
-      "Preserves credits to the MTKClient community and the GPL-3.0 license."
+      "The repository includes a command-line launcher and a desktop interface with progress feedback.",
+      "The package retains the original authors’ credits and GPL-3.0 licensing."
     ],
     "attribution": "Community-based project · credits to upstream MTKClient authors",
     "buildLabel": "02 / Project context",
@@ -2305,11 +2373,8 @@
       "Python"
     ],
     "features": [
-      "Provide Python CLI and GUI entry points for MTKClient-based workflows.",
-      "Declare USB, serial, cryptography, and PySide6 dependencies.",
-      "Include Windows batch launchers and Python packaging configuration.",
-      "Document setup and device-tooling workflows with upstream credits.",
-      "Coordinate Qt progress, status and worker callbacks around imported MTKClient handlers, while retaining the distinction between launcher code and upstream device algorithms."
+      "Use the same project through a desktop interface or command line.",
+      "Follow task progress in the desktop window."
     ],
     "technologyGroups": [
       {
@@ -2364,34 +2429,17 @@
         ]
       }
     ],
-    "detailSections": [
-      {
-        "title": "03 / Launchers, GUI coordination & upstream core",
-        "items": [
-          {
-            "label": "Desktop coordination.",
-            "text": "The GUI imports PySide6 Qt widgets, signals and animation APIs, and defines status/progress callbacks around device workflows. Python threading connects the coordination layer to progress and status updates from the selected device operation."
-          },
-          {
-            "label": "Device communication.",
-            "text": "The requirements declare PyUSB and PySerial, with cryptography packages for supporting operations. Entry scripts connect to MTKClient handlers and USB helpers through imports from the upstream core."
-          },
-          {
-            "label": "Delegated operations.",
-            "text": "The launchers expose interfaces for supported partition and device tasks through upstream MTKClient components. Device-specific algorithms and exploit implementations remain credited to their upstream authors."
-          },
-          {
-            "label": "Packaging & attribution.",
-            "text": "This community project retains the upstream MTKClient credits and GPL-3.0 license."
-          }
-        ]
-      }
-    ],
-    "seoTitle": "MTK Unlock Toolkit | Python desktop UI | Jancee Abonita",
+    "detailSections": [],
+    "seoTitle": "MTK Unlock Toolkit | Python UI contribution | Jancee Abonita",
     "client": "Open-source MediaTek tooling community",
     "role": "Community integration developer",
-    "contribution": "Packaged Python command-line and PySide6 entry points, connected USB and serial dependencies, coordinated progress callbacks, documented workflows, and preserved upstream MTKClient attribution and licensing.",
-    "whyItMatters": "Shows that I can work inside an existing technical ecosystem, improve usability and packaging, and keep the boundary between my integration work and upstream device algorithms clear.",
-    "githubUrl": "https://github.com/jkabonita/mtk-unlock-tool-version-2.0#readme"
+    "contribution": "I worked on launcher packaging, progress callbacks and documentation. The MTKClient community maintains the underlying device functionality.",
+    "githubUrl": "https://github.com/jkabonita/mtk-unlock-tool-version-2.0#readme",
+    "tradeoff": "Reusing the community implementation limits duplicate code. Changes to upstream interfaces can require updates to both launchers.",
+    "seoDescription": "Review Jancee Abonita’s open-source contribution to a Python desktop interface, including PySide6 progress updates, packaging and upstream attribution.",
+    "core": [
+      "Python",
+      "PySide6"
+    ]
   }
 ]

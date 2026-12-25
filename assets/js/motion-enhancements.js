@@ -2,7 +2,7 @@
   const root = document.documentElement;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-  const surfaceSelector = '.project-card, .skill-group, .certificate-card, .leadership-group, .experience-proof';
+  const surfaceSelector = '.project-card, .skill-group, .capability-card, .certificate-card, .leadership-group, .experience-proof';
   const surfaces = [...document.querySelectorAll(surfaceSelector)];
 
   // Decorative project animations do no work while their illustrations are off screen.

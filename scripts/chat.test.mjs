@@ -60,7 +60,8 @@ test('primary Groq success skips both backups', async () => {
   assert.equal(calls.length, 1);
   assert.equal(calls[0].url, 'https://api.groq.com/openai/v1/chat/completions');
   assert.equal(calls[0].headers.Authorization, 'Bearer test-groq-key');
-  assert(calls[0].body.messages[0].content.includes('C#'));
+  assert.match(calls[0].body.messages[0].content, /Laravel: [^.]*DEJAVOTE/);
+  assert.match(calls[0].body.messages[0].content, /Vue 3: [^.]*GRAMATECHA/);
   assert(res.body.sources.some(source => source.url === '/#stack'));
 });
 
@@ -212,6 +213,7 @@ test('Byte points GitHub inquiries to project sources and keeps the note out of 
   for (const question of ['Where is his GitHub?', 'Can I see the repositories?']) {
     const context = ask(question);
     assert.match(context.content, /source repository/i);
+    assert(context.content.includes('https://github.com/jkabonita'));
     assert(context.sources.some(source => source.url === '/projects'));
   }
   assert.doesNotMatch(ask('Tell me about Jancee').content, /GitHub profile|resume\.pdf/i);

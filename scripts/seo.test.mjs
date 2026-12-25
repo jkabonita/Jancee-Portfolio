@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
 import { test } from 'node:test';
-import { SITE_URL, HOME_TITLE, HOME_DESCRIPTION, isProduction, metadata, robots } from './seo.mjs';
+import { SITE_URL, HOME_TITLE, HOME_DESCRIPTION, isProduction, metadata, robots, sitemap } from './seo.mjs';
 
 const projects = JSON.parse(await readFile(new URL('../assets/data/projects.json', import.meta.url), 'utf8'));
 const read = file => readFile(new URL('../dist/' + file, import.meta.url), 'utf8');
@@ -42,8 +42,11 @@ test('built pages expose unique metadata and valid, sized images before JavaScri
     if (file.startsWith('projects/')) {
       const project = projects.find(p => file === 'projects/' + p.id + '.html');
       assert(html.includes('<h1>' + project.title + '</h1>'), file);
-      assert(html.includes('Purpose &amp; capabilities'), file);
-      assert(html.includes('How I built it'), file);
+      for (const heading of ['The problem', 'My contribution', 'Architecture &amp; trade-offs', 'Results &amp; evidence']) {
+        assert(html.includes('<h2>' + heading + '</h2>'), file + ': ' + heading);
+      }
+      assert(text(html).includes(project.tradeoff), file);
+      assert.equal(tags(html, 'h1').length, 1, file);
       for (const script of tags(html, 'script').filter(script => script.src)) {
         assert(script.src.startsWith('/assets/'), file + ': relative script ' + script.src);
         await access(new URL('../dist' + script.src, import.meta.url));
@@ -77,7 +80,8 @@ test('sitemap contains only real canonical pages and robots references it', asyn
     await read(route ? route.slice(1) + '.html' : 'index.html');
   }
   assert.equal([...xml.matchAll(/<lastmod>(.*?)<\/lastmod>/g)].length, urls.length);
-  assert.equal([...xml.matchAll(/<priority>/g)].length, urls.length);
+  assert.equal(xml, sitemap(projects));
+  assert.doesNotMatch(xml, /<priority>|<changefreq>|<loc>[^<]*[?#]/);
   assert.equal(await read('robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE_URL + '/sitemap.xml\n');
 });
 
@@ -89,6 +93,12 @@ test('professional identity and project evidence are consistent in visible HTML 
   const person = graph.find(entity => entity['@type'] === 'Person');
   const page = graph.find(entity => entity['@type'] === 'ProfilePage');
   const website = schemaOf(home)['@graph'].find(entity => entity['@type'] === 'WebSite');
+  assert.equal(person.jobTitle, 'Junior Full-Stack Engineer');
+  assert(home.includes(person.jobTitle));
+  assert.equal(person.sameAs.length, 5);
+  assert.deepEqual(person.sameAs.map(url => new URL(url).hostname).sort(),
+    ['github.com', 'www.facebook.com', 'www.instagram.com', 'www.linkedin.com', 'www.tiktok.com']);
+  for (const url of person.sameAs) assert(tags(home, 'a').some(a => a.href === url && a.rel?.includes('me')), url);
   assert.equal(website.name, person.name);
   assert.deepEqual(website.alternateName, person.alternateName);
   assert(website.alternateName.includes('jkabonita'));
@@ -103,9 +113,16 @@ test('professional identity and project evidence are consistent in visible HTML 
     const html = await read('projects/' + project.id + '.html');
     const schema = schemaOf(html);
     assert.equal(schema.about.name, project.title);
+    assert.equal(schema.about['@type'], 'SoftwareSourceCode');
+    assert.equal(schema.about.codeRepository, project.githubUrl.split('#')[0]);
+    assert.equal(schema.mainEntity['@id'], schema.about['@id']);
+    assert.deepEqual(schema.about.programmingLanguage, project.languages);
+    if (project.liveUrl) assert(tags(html, 'a').some(a => a.href === project.liveUrl));
     assert.equal(schema.about.sameAs, project.liveUrl || undefined);
-    if (project.githubUrl) assert(html.includes('href=\"' + project.githubUrl + '\"'), project.id);
-    else assert(!html.includes('github.com/'), project.id);
+    assert(tags(html, 'a').some(a => a.href === project.githubUrl), project.id);
+    for (const source of project.evidence || []) {
+      assert(tags(html, 'a').some(a => a.href === source.url), source.label);
+    }
     assert.equal(schema.author['@id'], person['@id']);
     assert(html.includes('href="/about" rel="author"'));
   }
@@ -185,7 +202,10 @@ test('project case studies expose their source repositories and public pages omi
     if (project?.githubUrl) {
       assert(html.includes('href="' + project.githubUrl + '"'), name);
       assert(html.includes('Source code and README'), name);
-    } else assert.doesNotMatch(html, /github\.com\/jkabonita/i, name);
+    }
+    if (name !== '404') {
+      assert(tags(html, 'a').some(a => a.href === 'https://github.com/jkabonita' && a.rel?.includes('me')), name);
+    }
     assert.equal(html.includes('Open a case study for screenshots, the full stack, outcomes, and its source repository.'), name === 'projects', name);
   }
   const [assistant] = (await read('index.html')).match(/assets\/js\/ask-byte\.[a-f0-9]+\.js/) || [];
@@ -233,7 +253,11 @@ test('image sitemap references existing case-study assets and valid modification
   const xml = await read('sitemap.xml');
   assert(xml.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
   for (const [, image] of xml.matchAll(/<image:loc>(.*?)<\/image:loc>/g)) await access(new URL('../dist/' + image.slice(SITE_URL.length + 1), import.meta.url));
-  for (const [, date] of xml.matchAll(/<lastmod>(.*?)<\/lastmod>/g)) assert(Number.isFinite(Date.parse(date)), 'Invalid sitemap date');
+  for (const [, date] of xml.matchAll(/<lastmod>(.*?)<\/lastmod>/g)) {
+    assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.equal(new Date(date).toISOString().slice(0, 10), date);
+    assert(Date.parse(date) <= Date.now(), 'Future modification date');
+  }
 });
 
 
@@ -248,4 +272,44 @@ test('PesoLens is featured with a live link and all five original captures', asy
     await access(new URL('../dist/' + shot.src, import.meta.url));
     await access(new URL('../dist/' + shot.thumbnail, import.meta.url));
   }
+});
+
+test('public pages have one headline, distinct descriptions and working internal destinations', async () => {
+  const routes = ['', 'about', 'projects', 'experience', ...projects.map(p => 'projects/' + p.id)];
+  const pages = new Map(await Promise.all(routes.map(async route => ['/' + route, await read((route || 'index') + '.html')])));
+  const descriptions = new Set();
+  for (const [path, html] of pages) {
+    assert.equal(tags(html, 'h1').length, 1, path);
+    assert.doesNotMatch(html, /—|&mdash;|&#8212;|&#x2014;/i, path);
+    const descriptionsOnPage = tags(html, 'meta').filter(tag => tag.name === 'description');
+    assert.equal(descriptionsOnPage.length, 1, path);
+    descriptions.add(descriptionsOnPage[0].content);
+    for (const { href } of tags(html, 'a')) {
+      if (!href || !/^[#/?]/.test(href) || href.startsWith('/assets/')) continue;
+      const url = new URL(href, SITE_URL + path);
+      const destination = pages.get(url.pathname);
+      assert(destination, path + ' links to ' + href);
+      if (url.hash) assert(destination.includes('id="' + url.hash.slice(1) + '"'), path + ' links to ' + href);
+    }
+  }
+  assert.equal(descriptions.size, pages.size);
+});
+
+test('each skill link filters to at least one indexed project', async () => {
+  const cards = tags(await read('projects.html'), 'article').map(a => a['data-search']?.toLowerCase()).filter(Boolean);
+  assert.equal(cards.length, projects.length);
+  const links = tags(await read('index.html') + await read('experience.html'), 'a');
+  const skills = links.filter(a => a.href?.startsWith('/projects?q=')).map(a => new URL(a.href, SITE_URL).searchParams.get('q'));
+  assert(skills.includes('PHP') && skills.includes('Laravel') && skills.includes('Vue 3'));
+  for (const name of skills) {
+    const words = name.toLowerCase().split(/s+/);
+    assert(cards.some(card => words.every(word => card.includes(word))), name);
+  }
+});
+
+test('Search Console verification file keeps its exact public filename and contents', async () => {
+  const filename = 'google2edc9d3a34204773.html';
+  assert.equal((await read(filename)).trim(), 'google-site-verification: ' + filename);
+  const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
+  assert.equal(config.cleanUrls, false);
 });

@@ -6,6 +6,8 @@
 
 # Local tooling, caches, and working files
 .vscode/
+.playwright-mcp/
+.token-savior-cache.json
 node_modules/
 dist/
 tmp/
@@ -20,3 +22,4 @@ Thumbs.db
 # Local asset-source bookkeeping
 **/source-manifest.json
 assets/tech-stack/sources.json
+/Jancee-Kenn-E-Abonita-Resume.pdf

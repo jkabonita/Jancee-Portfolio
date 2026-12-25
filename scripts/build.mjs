@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { HOME_TITLE, HOME_DESCRIPTION, homepageSchema, collectionSchema, experienceSchema, metadata, projectPage, robots, sitemap } from './seo.mjs';
@@ -96,9 +96,9 @@ for (const { name } of rootFiles) {
     if (['index.html', 'projects.html', 'experience.html', '404.html'].includes(name)) {
       html = siteUi(html, name === 'index.html' ? '/' : '/' + name.slice(0, -5), projects);
     }
-    if (name === 'index.html') html = metadata(html, { title: HOME_TITLE, description: HOME_DESCRIPTION, schema: homepageSchema() });
-    if (name === 'projects.html') html = metadata(html, { route: '/projects', title: 'Software & AI Projects | Jancee Kenn Escuro Abonita', description: 'Explore full-stack, applied AI and IoT case studies by Jancee Kenn Escuro Abonita: Laravel campus platforms, YOLOv8 recycling and PyTorch leaf classification.', schema: collectionSchema(projects) });
-    if (name === 'experience.html') html = metadata(html, { route: '/experience', title: 'Experience & Credentials | Jancee Kenn Escuro Abonita', description: 'Explore Jancee Kenn Escuro Abonita’s software development experience at Wizzard Technologies and CSPC, education, certifications and community leadership.', schema: experienceSchema() });
+    if (name === 'index.html') html = metadata(html, { title: HOME_TITLE, description: HOME_DESCRIPTION, schema: homepageSchema(projects) });
+    if (name === 'projects.html') html = metadata(html, { route: '/projects', title: 'PHP & Laravel Projects | Jancee Kenn Escuro Abonita', description: 'See how Jancee Kenn Escuro Abonita built campus voting, public finance and learning tools. Browse 10 case studies with source code, screenshots and demos.', schema: collectionSchema(projects) });
+    if (name === 'experience.html') html = metadata(html, { route: '/experience', title: 'Software Engineering Experience | Jancee Kenn Escuro Abonita', description: 'Explore Jancee Kenn Escuro Abonita’s work at CBSUA, CSPC and Wizzard Technologies, with project examples, technical skills and certificates.', schema: experienceSchema(projects) });
     await writeFile(path.join(output, name), await bundleStyles(await rewriteReferences(html, name), output));
   } else {
     await cp(path.join(root, name), path.join(output, name));
@@ -111,20 +111,8 @@ for (const project of projects) {
   const source = `projects/${project.id}.html`;
   await writeFile(path.join(output, source), await bundleStyles(await rewriteReferences(siteUi(projectPage(template, project, projects), '/projects/' + project.id, projects), source), output));
 }
-// Use the content's modification time rather than pretending every deployment edits it.
-const dependencies = {
-  '': ['index.html', 'assets/data/projects.json', 'scripts/seo.mjs'],
-  '/projects': ['projects.html', 'assets/data/projects.json', 'scripts/seo.mjs'],
-  '/experience': ['experience.html', 'scripts/seo.mjs'],
-  '/about': ['scripts/profile.mjs', 'assets/data/projects.json', 'scripts/seo.mjs'],
-  ...Object.fromEntries(projects.map(project => [`/projects/${project.id}`, ['assets/data/projects.json', 'scripts/seo.mjs', 'scripts/case-layout.mjs']]))
-};
-const lastmod = Object.fromEntries(await Promise.all(Object.entries(dependencies).map(async ([route, files]) => {
-  const modified = await Promise.all([...files, 'scripts/site-ui.mjs', 'scripts/project-preview.mjs'].map(file => stat(path.join(root, file))));
-  return [route, new Date(Math.max(...modified.map(info => info.mtimeMs))).toISOString()];
-})));
 await writeFile(path.join(output, 'robots.txt'), robots());
-await writeFile(path.join(output, 'sitemap.xml'), sitemap(projects, lastmod));
+await writeFile(path.join(output, 'sitemap.xml'), sitemap(projects));
 console.log(`Generated metadata, JSON-LD, ${projects.length} static case studies, robots.txt and sitemap.xml.`);
 console.log(`Built ${rootFiles.length} pages/documents and ${assetFiles.length} assets in dist/.`);
 console.log(`Fingerprinted ${emitted.size} CSS, JavaScript, and JSON files for immutable caching.`);

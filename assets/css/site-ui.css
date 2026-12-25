@@ -173,6 +173,10 @@ body .project-card.work-card{display:flex;flex-direction:column;min-width:0;posi
 .career-contact>.container{display:flex;gap:40px;align-items:center;justify-content:space-between}
 .career-contact p{color:#ccc}.career-contact h2{margin:18px 0 12px}.career-contact h2 span{background:white}.career-contact .primary{color:#111;background:#fff}.career-contact .primary:hover{background:#ddd}.career-contact a:focus-visible{outline-color:#fff}
 .contact-options{display:grid;gap:12px;font-size:14px;align-items:center}
+.social-profiles{display:flex;flex-wrap:wrap;max-width:315px;gap:0 18px}
+.social-profiles a{display:inline-flex;align-items:center;min-height:38px}
+.intro .quick-links{gap:4px 20px}
+@media(max-width:480px){.intro .quick-links{gap:2px 14px}.intro .quick-links>*{font-size:13px}}
 .contact-options a:not(.action):hover{text-decoration:underline}.contact-options .contact-email{font-size:18px;border-bottom-color:#777}.contact-options .contact-email:hover{color:#fff}
 .portfolio-footer .container{padding-block:26px;font-size:13px}.portfolio-footer nav,.portfolio-footer .container>div{gap:18px;flex-wrap:wrap}.portfolio-footer button{background:none;padding:0}
 .listing-intro{padding-block:54px 28px}.listing-intro h1{margin:12px 0 15px;font-size:clamp(42px,5vw,70px)}.listing-intro p{max-width:60ch}
@@ -223,3 +227,39 @@ body .experience-detail{padding-block:42px}
 .case-heading .project-share-button{margin:18px 0 0 14px;font:600 14px var(--sans);color:var(--accent);min-height:44px;padding-inline:16px;border-radius:7px;background:var(--soft)}.case-heading p+.project-share-button{margin-left:0}
 
 .visually-hidden{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+
+/* Project backed stack and capability cards. */
+.work-role{margin:-12px 0 18px;font:500 11px/1.5 var(--mono);letter-spacing:.03em;color:var(--accent)}
+.work-read{display:flex;justify-content:space-between;gap:12px;margin-top:19px;padding-top:14px;border-top:1px solid var(--line);font:600 12px/1.5 var(--sans);color:var(--ink)}
+.work-read span{font-size:18px;transition:transform .2s var(--ease)}
+.work-card:hover .work-read span{transform:translate(3px,-3px)}
+.capabilities{padding-block:clamp(52px,5vw,84px);border-top:1px solid var(--line)}
+.capabilities .area-head{align-items:flex-end;margin-bottom:30px}
+.capabilities .area-head h2{font:700 clamp(38px,4vw,56px)/1.1 var(--display);letter-spacing:-.06em}
+.capabilities .area-head h2 span{display:inline-block;width:.14em;height:.14em;margin-left:.1em;color:transparent;background:var(--ink);vertical-align:baseline}
+.section-kicker{margin-bottom:10px;font:600 11px/1.5 var(--mono);letter-spacing:.08em;color:var(--accent)}
+.capability-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.capability-card{display:flex;flex-direction:column;min-height:270px;padding:25px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
+.capability-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 12px 28px color-mix(in srgb,var(--ink) 9%,transparent)}
+.capability-number{font:600 11px var(--mono);color:var(--accent)}
+.capability-card h3{margin-top:17px;font:700 24px/1.25 var(--display);letter-spacing:-.04em}
+.capability-card p{margin-top:11px;font-size:14px;line-height:1.7}
+.capability-card .work-tags{margin-top:20px}
+.capability-links{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+.capability-links a{font:600 12px var(--sans);text-decoration:underline;text-underline-offset:3px}
+.capability-links a:hover{color:var(--accent)}
+.project-skills{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.project-skills .skill-group{min-width:0;min-height:286px;padding:25px;border-color:var(--line)}
+.project-skills .skill-group:nth-child(3n+1){border-left:0}
+.project-skills .skill-group:nth-child(n+4){border-top:1px solid var(--line)}
+.project-skills .skill-group h3{font-size:22px}
+.project-skills .skill-group p{min-height:62px}
+.project-skills .skill-tags{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 20px;padding:0;list-style:none}
+.project-skills .skill-tags li{padding:0;border:0;background:none}
+.project-skills .skill-tags a{display:inline-flex;padding:5px 8px;border:1px solid var(--line);border-radius:5px;font:500 11px/1.45 var(--mono);color:var(--ink)}
+.project-skills .skill-tags a:hover{border-color:var(--accent);color:var(--accent)}
+.skill-projects{display:flex;flex-wrap:wrap;gap:8px 13px;margin-top:auto;padding-top:15px;border-top:1px solid var(--line)}
+.skill-projects a{font:600 11px/1.5 var(--sans);text-decoration:underline;text-underline-offset:3px}
+.skill-projects a:hover{color:var(--accent)}
+@media(max-width:740px){.capabilities{padding-block:50px}.capabilities .area-head{align-items:flex-start;flex-direction:column;gap:17px}.capability-grid{grid-template-columns:1fr}.capability-card{min-height:0}.project-skills{grid-template-columns:1fr}.project-skills .skill-group,.project-skills .skill-group:nth-child(n){border-left:0}.project-skills .skill-group:nth-child(n+2){border-top:1px solid var(--line)}.project-skills .skill-group p{min-height:0}}
+@media(prefers-reduced-motion:reduce){.capability-card,.work-read span{transition:none}.capability-card:hover{transform:none}}

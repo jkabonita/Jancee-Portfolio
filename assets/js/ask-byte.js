@@ -7,12 +7,13 @@
   chat.setAttribute('aria-label','Ask Byte about Jancee');
   chat.innerHTML = `      <div class="byte-panel__heading"><strong>BYTE <span>/ portfolio assistant</span></strong><button type="button" data-byte-action="close" aria-label="Close chat">&times;</button></div>
       <div class="byte-chat__messages" role="log" aria-label="Conversation with Byte" aria-live="polite" aria-relevant="additions text">
-        <p class="byte-chat__message" data-role="assistant">Hi, I’m Byte. What would you like to know about Jancee’s work?</p>
+        <p class="byte-chat__message" data-role="assistant">Hi, I’m Byte. Explore Jancee’s projects, compare tech stacks, or ask about his contribution to a project.</p>
       </div>
       <div class="byte-chat__suggestions" aria-label="Suggested questions">
-        <button type="button" data-byte-question="What are Jancee’s strongest projects?">Explore projects</button>
+        <button type="button" data-byte-question="Which projects best demonstrate Jancee’s full-stack development work, and why?">Explore projects</button>
+        <button type="button" data-byte-question="Compare PesoLens and DEJAVOTE: users, Jancee’s contribution, technologies and documented outcomes.">Compare projects</button>
         <button type="button" data-byte-question="What AI and IoT work has Jancee done?">AI &amp; IoT work</button>
-        <button type="button" data-byte-question="What programming languages and frameworks does Jancee use?">Skills &amp; stack</button>
+        <button type="button" data-byte-question="What programming languages and frameworks does Jancee use? Connect the main tools to specific projects.">Skills &amp; stack</button>
         <button type="button" data-byte-question="Summarize Jancee’s software development experience with dates.">Work experience</button>
         <button type="button" data-byte-question="What is Jancee’s education and academic recognition?">Education</button>
         <button type="button" data-byte-question="What leadership and community service has Jancee done?">Leadership</button>

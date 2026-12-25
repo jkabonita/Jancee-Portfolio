@@ -15,12 +15,23 @@
 .case-study-page .dialog-subtitle{font-size:1.2rem}
 .case-study-page .dialog-section{padding:28px 0;border-top:1px solid var(--line)}
 .case-study-page .dialog-section li{margin-bottom:10px}
+.case-body .case-tradeoff{border-left:3px solid var(--accent);padding:5px 0 5px 16px}
+.case-body .case-tradeoff strong{display:block;color:var(--ink)}
+.case-body .tech-breakdown{padding-block:16px;border-top:1px solid var(--line);line-height:1.65}
+.case-body .tech-breakdown summary{font-weight:600;cursor:pointer}
+.case-body .tech-breakdown li{margin-block:9px}
+.case-body .tech-breakdown h3{margin-block:22px 6px}
+.case-body .case-cta .social-profiles{max-width:none;margin-top:18px;font-size:14px}
+.case-study-page .case-heading .dialog-links{margin:20px 0;gap:12px}
+.case-study-page .case-heading .dialog-links .button{margin:0;font-size:14px}
 .case-study-page .project-gallery-grid{margin-top:24px}
 .case-study-page .project-gallery-button{display:block}
 .case-study-page .dialog-links{display:flex;align-items:stretch;flex-wrap:wrap;gap:12px;margin:24px 0 0}
 .case-study-page .dialog-links .button{flex:0 1 auto;min-width:min(220px,100%);max-width:100%;white-space:normal;text-align:center;line-height:1.45;padding-inline:18px}
-.case-study-page .dialog-links .button-text{border:1px solid var(--line);border-radius:5px;background:var(--surface)}
-.case-study-page .dialog-links .button-text:hover{border-color:var(--accent);background:var(--soft)}
+.case-study-page .dialog-links .button-text{color:#142145;border:1px solid #b7c3dd;border-radius:5px;background:#fff}
+.case-study-page .dialog-links .button-text:hover{color:#223bd0;border-color:#223bd0;background:#edf0ff}
+.case-study-page .dialog-links .button-dark{color:#fff;background:#142145;border-color:#142145}
+.case-study-page .dialog-links .button-dark:hover{color:#fff;background:#223bd0;border-color:#223bd0}
 @media(max-width:640px){.case-study-page{padding-top:110px;padding-bottom:50px}.case-study-page .case-context{grid-template-columns:1fr}.case-study-page .case-context>div{padding:11px 12px}.case-study-page .dialog-links{gap:10px}.case-study-page .dialog-links .button{flex:1 1 100%;min-width:0}}
 
 .project-identity{display:flex;align-items:center;gap:14px;margin:20px 0;padding:14px 0;border-block:1px solid var(--line)}.project-identity-logos{display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0}.project-identity-logos img{display:block;width:46px;height:46px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#fff}.project-identity strong,.project-identity span{display:block}.project-identity strong{font:9px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}.project-identity span{margin-top:4px;line-height:1.6}.project-partnership{border-top:0;margin-top:-20px}.project-developer{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--muted)}.project-developer img{width:46px;height:72px;object-fit:contain;object-position:center bottom;border-radius:7px;background:var(--soft)}.project-developer span{display:flex;flex-direction:column;gap:4px}.project-developer strong{font:9px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}

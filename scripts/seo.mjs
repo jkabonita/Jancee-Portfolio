@@ -1,12 +1,21 @@
 import { projectPreview } from './project-preview.mjs';
 // Shared, build-time metadata: crawlers receive complete HTML without JavaScript.
 import { caseStudyLayout } from './case-layout.mjs';
+import { coreSkills } from './technology.mjs';
 export const SITE_URL = 'https://jancee.vercel.app';
 export const SITE_NAME = 'Jancee Kenn Escuro Abonita';
 export const NAME_ALIASES = ['Jancee', 'Jancee Kenn', 'Jancee Kenn Escuro', 'Jancee Kenn Abonita', 'Jancee Kenn E. Abonita', 'jkabonita'];
-export const HOME_TITLE = `${SITE_NAME} | Full-Stack Software Developer`;
-export const HOME_DESCRIPTION = 'Jancee Kenn Escuro Abonita is a full-stack developer in Metro Manila. Explore Laravel, Vue, TypeScript and Python projects, work experience, and case studies.';
-export const PROFILE_DESCRIPTION = 'Jancee Kenn Escuro Abonita is a junior software developer in Pasay City, Metro Manila, Philippines, and a BS Information Technology graduate of Camarines Sur Polytechnic Colleges, Class of 2026. His work spans full-stack web development, applied AI and IoT.';
+export const ROLE = 'Junior Full-Stack Engineer';
+export const PROFILES = [
+  ['GitHub', 'https://github.com/jkabonita'],
+  ['LinkedIn', 'https://www.linkedin.com/in/janceeabonita'],
+  ['Facebook', 'https://www.facebook.com/theonlyjancee'],
+  ['Instagram', 'https://www.instagram.com/theonlyjancee/'],
+  ['TikTok', 'https://www.tiktok.com/@theonlyjancee']
+];
+export const HOME_TITLE = `${SITE_NAME} | ${ROLE}`;
+export const HOME_DESCRIPTION = 'Jancee Kenn Escuro Abonita is a junior full-stack engineer in Metro Manila. Explore PHP and Laravel projects for campus elections, public finance and learning.';
+export const PROFILE_DESCRIPTION = 'I’m Jancee Kenn Escuro Abonita, a junior full-stack engineer based in Pasay City, Metro Manila. I build PHP and Laravel applications for students, staff and the public. I graduated from Camarines Sur Polytechnic Colleges in 2026 with a BS in Information Technology.';
 export const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const jsonLd = value => JSON.stringify(value).replace(/</g, '\\u003c');
 const imageUrl = `${SITE_URL}/assets/og/jancee-portfolio.png?v=jpcs`;
@@ -20,37 +29,38 @@ export function isProduction(env = process.env) {
   return !env.VERCEL; // A local build is a production artifact by default.
 }
 
-export function personSchema() {
+export function personSchema(projects = []) {
   return { '@type': 'Person', '@id': personId, name: SITE_NAME,
       givenName: 'Jancee Kenn', additionalName: 'Escuro', familyName: 'Abonita',
-      alternateName: NAME_ALIASES, jobTitle: 'Junior Software Developer',
+      alternateName: NAME_ALIASES, jobTitle: ROLE,
       url: SITE_URL, image: `${SITE_URL}/assets/portraits/jancee-developer-cutout.webp`,
       description: PROFILE_DESCRIPTION,
       mainEntityOfPage: { '@id': `${SITE_URL}/about#profile` },
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'Camarines Sur Polytechnic Colleges' },
       address: { '@type': 'PostalAddress', addressLocality: 'Pasay City', addressRegion: 'Metro Manila', addressCountry: 'PH' },
       email: 'abonita.jancee@gmail.com',
-      sameAs: ['https://www.linkedin.com/in/janceeabonita'],
-      knowsAbout: ['Full-Stack Web Development', 'PHP', 'JavaScript', 'TypeScript', 'Python', 'C#', 'C++', 'SQL', 'HTML', 'CSS', 'Laravel', 'CodeIgniter', 'Vue 3', 'Livewire', 'Inertia.js', 'Tailwind CSS', 'Bootstrap', 'PyTorch', 'YOLOv8', 'OpenCV', 'Raspberry Pi', 'MySQL', 'SQLite', 'PostgreSQL', 'Git', 'Docker', 'Render', 'Wasmer', 'Amazon S3', 'AWS Cloud Object Storage', 'Vercel'] };
+      sameAs: PROFILES.map(([, url]) => url),
+      knowsAbout: ['Full-stack web development', 'SQL', ...coreSkills(projects).map(item => item.name)] };
 }
 
 export function websiteSchema() {
   return { '@type': 'WebSite', '@id': websiteId, name: SITE_NAME,
     alternateName: NAME_ALIASES, url: SITE_URL,
-    description: HOME_DESCRIPTION, inLanguage: 'en', publisher: { '@id': personId }, about: { '@id': personId } };
+    description: HOME_DESCRIPTION, inLanguage: 'en', publisher: { '@id': personId }, about: { '@id': personId },
+    potentialAction: { '@type': 'SearchAction', target: SITE_URL + '/projects?q={search_term_string}', 'query-input': 'required name=search_term_string' } };
 }
 
-export function homepageSchema() {
-  return { '@context': 'https://schema.org', '@graph': [personSchema(), websiteSchema(),
+export function homepageSchema(projects = []) {
+  return { '@context': 'https://schema.org', '@graph': [personSchema(projects), websiteSchema(),
     { '@type': 'WebPage', '@id': `${SITE_URL}/#webpage`, url: SITE_URL, name: HOME_TITLE,
       isPartOf: { '@id': websiteId }, mainEntity: { '@id': personId }, about: { '@id': personId }, inLanguage: 'en' }
   ] };
 }
 
-export function profileSchema() {
-  return { '@context': 'https://schema.org', '@graph': [personSchema(), websiteSchema(),
+export function profileSchema(projects = []) {
+  return { '@context': 'https://schema.org', '@graph': [personSchema(projects), websiteSchema(),
     { '@type': 'ProfilePage', '@id': `${SITE_URL}/about#profile`, url: `${SITE_URL}/about`,
-      name: `About ${SITE_NAME} | Software Developer`, description: PROFILE_DESCRIPTION,
+      name: `About ${SITE_NAME} | ${ROLE}`, description: PROFILE_DESCRIPTION,
       mainEntity: { '@id': personId }, isPartOf: { '@id': websiteId }, inLanguage: 'en',
       author: { '@id': personId } }
   ] };
@@ -62,29 +72,37 @@ export function breadcrumbSchema(items) {
   })) };
 }
 
+// The case study and its catalog entry describe the same software.
+function softwareSchema(p) {
+  const url = SITE_URL + '/projects/' + p.id;
+  return { '@type': 'SoftwareSourceCode', '@id': url + '#project', name: p.title,
+    description: p.summary, url, creator: { '@id': personId },
+    programmingLanguage: p.languages, codeRepository: p.githubUrl.split('#')[0],
+    keywords: p.core, ...(p.liveUrl ? { sameAs: p.liveUrl } : {}),
+    ...(p.gallery?.[0] ? { image: SITE_URL + '/' + p.gallery[0].src } : {}) };
+}
+
 export function collectionSchema(projects) {
   return { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': SITE_URL + '/projects#webpage',
-    url: SITE_URL + '/projects', name: 'Software, AI and IoT projects', inLanguage: 'en',
-    isPartOf: { '@id': websiteId }, about: { '@id': personId }, author: personSchema(),
+    url: SITE_URL + '/projects', name: 'Software projects by ' + SITE_NAME, inLanguage: 'en',
+    isPartOf: { '@id': websiteId }, about: { '@id': personId }, author: personSchema(projects),
     breadcrumb: breadcrumbSchema([['Home', ''], ['Projects', '/projects']]),
     mainEntity: { '@type': 'ItemList', numberOfItems: projects.length,
       itemListElement: projects.map((project, index) => ({ '@type': 'ListItem', position: index + 1,
-        item: { '@type': 'CreativeWork', '@id': SITE_URL + '/projects/' + project.id + '#project',
-          name: project.title, description: project.summary, url: SITE_URL + '/projects/' + project.id,
-          creator: { '@id': personId } } })) } };
+        item: softwareSchema(project) })) } };
 }
 
-export function experienceSchema() {
+export function experienceSchema(projects = []) {
   return { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': SITE_URL + '/experience#webpage',
     url: SITE_URL + '/experience', name: 'Experience and credentials | ' + SITE_NAME,
-    inLanguage: 'en', isPartOf: { '@id': websiteId }, about: personSchema(),
+    inLanguage: 'en', isPartOf: { '@id': websiteId }, about: personSchema(projects),
     breadcrumb: breadcrumbSchema([['Home', ''], ['Experience', '/experience']]) };
 }
 
 export function metadata(html, { route = '', title, description, schema, socialImage } = {}) {
   const canonical = `${SITE_URL}${route}`;
   const production = isProduction();
-  const social = socialImage || { src: imageUrl, width: 1200, height: 630, alt: 'Jancee Kenn Escuro Abonita | Full-stack software developer in Metro Manila' };
+  const social = socialImage || { src: imageUrl, width: 1200, height: 630, alt: 'Jancee Kenn Escuro Abonita | Junior Full-Stack Engineer in Metro Manila' };
   // Replace existing metadata once so descriptions and social previews cannot drift.
   html = html.replace(/<title>[\s\S]*?<\/title>\s*/gi, '')
     .replace(/<meta\b[^>]*(?:name=["'](?:description|robots|twitter:[^"']+|google-site-verification)["']|property=["']og:[^"']+["'])[^>]*>\s*/gi, '')
@@ -99,7 +117,7 @@ export function metadata(html, { route = '', title, description, schema, socialI
     `<meta property="og:description" content="${escapeHtml(description)}">`,
     `<meta property="og:url" content="${canonical}">`,
     `<meta property="og:site_name" content="${SITE_NAME}">`,
-    '<meta property="og:type" content="website">',
+    '<meta property="og:type" content="' + (route.startsWith('/projects/') ? 'article' : 'website') + '">',
     '<meta property="og:locale" content="en_PH">',
     `<meta property="og:image" content="${escapeHtml(social.src)}">`,
     '<meta property="og:image:type" content="image/png">',
@@ -120,9 +138,9 @@ export function metadata(html, { route = '', title, description, schema, socialI
 const list = items => `<ul>${(items || []).map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
 const section = (title, body) => `<section class="dialog-section"><h2>${escapeHtml(title)}</h2>${body}</section>`;
 const local = value => `/${String(value).replace(/^\/+/, '')}`;
-const link = (url, label) => {
+const link = (url, label, style = 'button-text') => {
   if (!url || new URL(url).protocol !== 'https:') return '';
-  return `<a class="button button-text" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)} ↗</a>`;
+  return `<a class="button ${style}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)} ↗</a>`;
 };
 
 export function projectPage(template, project, projects) {
@@ -131,8 +149,8 @@ export function projectPage(template, project, projects) {
   const reference = p.academicReference;
   const client = p.client || p.organization || p.attribution || 'Independent project';
   const role = p.role || p.attribution || 'Developer';
-  const coreStack = `<div class="case-core-stack" aria-label="Core technology stack"><span>Core stack</span><ul>${(p.stack || []).slice(0, 5).map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>`;
-  const context = `<dl class="case-context" aria-label="Project context"><div><dt>Client</dt><dd>${escapeHtml(client)}</dd></div><div><dt>Role</dt><dd>${escapeHtml(role)}</dd></div><div><dt>Impact</dt><dd>${escapeHtml(p.impact || 'Applied software delivery')}</dd></div></dl>`;
+  const coreStack = `<div class="case-core-stack" aria-label="Core technology stack"><span>Core stack</span><ul>${p.core.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>`;
+  const context = `<dl class="case-context" aria-label="Project context"><div><dt>Built for</dt><dd>${escapeHtml(client)}</dd></div><div><dt>Role</dt><dd>${escapeHtml(role)}</dd></div><div><dt>Result</dt><dd>${escapeHtml(p.impact || 'Applied software delivery')}</dd></div></dl>`;
   const academicReference = !reference ? '' : section('Academic reference',
     `<p>${escapeHtml(reference.authorship)}</p><p>${escapeHtml(reference.citation)}</p><p>${escapeHtml(reference.summary)}</p><p>${escapeHtml(reference.holding)} · Call number: ${escapeHtml(reference.callNumber)} · ${escapeHtml(reference.extent)}</p><p>Source: ${escapeHtml(reference.source)} · Record ${escapeHtml(reference.recordId)} · Reviewed ${escapeHtml(reference.reviewedOn)}</p><div class="project-evidence-links">${reference.links.map(source => link(source.url, source.label)).join('')}</div>`);
   const technologies = `<dl class="project-stack" aria-label="Project technology">${(p.technologyGroups || []).map(group => `<div><dt>${escapeHtml(group.label)}</dt><dd>${group.items.map(escapeHtml).join(' · ')}</dd></div>`).join('')}</dl>`;
@@ -146,15 +164,22 @@ export function projectPage(template, project, projects) {
   const status = p.deployment ? `<aside class="project-status" data-state="${escapeHtml(p.deployment.state)}"><strong>${escapeHtml(p.deployment.label)}</strong><p>${escapeHtml(p.deployment.summary)}</p><small>${escapeHtml(p.deployment.source)} · ${escapeHtml(p.deployment.updatedOn)}</small></aside>` : '';
   const article = `<main id="main" class="container case-study-page" data-case-study="${p.id}"><article>
     <a class="inline-link" href="/projects">← All projects</a>
-    <header><div class="case-heading"><p class="dialog-eyebrow">${escapeHtml(p.category)} / ${escapeHtml(p.year)}</p><h1>${escapeHtml(p.title)}</h1><p class="dialog-subtitle">${escapeHtml(p.subtitle)}</p><p class="case-study-summary">${escapeHtml(p.summary)}</p>${organization}${partnership}${developer}${context}${coreStack}<p>Case study by <a href="/about" rel="author">${SITE_NAME}</a></p><div class="dialog-links">${p.liveUrl ? link(p.liveUrl, p.liveLabel || 'Open live demo') : ''}${p.githubUrl ? link(p.githubUrl, 'Source code and README') : ''}</div></div>${preview}</header>
-    ${section('Scope & outcomes', list(p.outcomes))}${status}
-    ${section('Why it matters', `<p>${escapeHtml(p.whyItMatters || p.impact || '')}</p>`)}
-    ${section('My contribution', `<p>${escapeHtml(p.contribution || p.architecture || '')}</p>`)}
-    ${section('Purpose & capabilities', `<p>${escapeHtml(p.problem)}</p>${list(p.features)}`)}
-    ${section('How I built it', `<p>${escapeHtml(p.architecture)}</p><div class="topology" aria-label="System architecture">${(p.topology || []).map(item => `<span>${escapeHtml(item)}</span>`).join('<i aria-hidden="true">→</i>')}</div>`)}
-    ${(p.detailSections || []).map(detail => section(detail.title.replace(/^\d+ \/ /, ''), `${detail.text ? `<p>${escapeHtml(detail.text)}</p>` : ''}<${detail.ordered ? 'ol' : 'ul'} class="dialog-detail-list">${detail.items.map(item => `<li><strong>${escapeHtml(item.label)}</strong> ${escapeHtml(item.text)}</li>`).join('')}</${detail.ordered ? 'ol' : 'ul'}>`)).join('')}
+    <header><div class="case-heading"><p class="dialog-eyebrow">${escapeHtml(p.category)} / ${escapeHtml(p.year)}</p><h1>${escapeHtml(p.title)}</h1><p class="dialog-subtitle">${escapeHtml(p.subtitle)}</p><p class="case-study-summary">${escapeHtml(p.summary)}</p><div class="dialog-links">${p.liveUrl ? link(p.liveUrl, p.liveLabel || 'Open live demo', 'button-dark') : ''}${p.githubUrl ? link(p.githubUrl, 'Source code and README') : ''}</div>${context}${coreStack}<p>Case study by <a href="/about" rel="author">${SITE_NAME}</a></p></div>${preview}</header>
+    ${section('The problem', '<p>' + escapeHtml(p.problem) + '</p>')}
+    ${section('My contribution', '<p>' + escapeHtml(p.contribution) + '</p>')}
+    ${section('Architecture & trade-offs', '<p>' + escapeHtml(p.architecture) + '</p>' +
+      '<div class="topology" aria-label="System architecture">' + p.topology.map(item => '<span>' + escapeHtml(item) + '</span>').join('<i aria-hidden="true">→</i>') + '</div>' +
+      '<p class="case-tradeoff"><strong>Trade-off</strong> ' + escapeHtml(p.tradeoff) + '</p>')}
+    ${section('Results & evidence', list(p.outcomes) + (p.evidence ? `<div class="project-evidence-links">${p.evidence.map(source => link(source.url, source.label)).join('')}</div>` : ''))}${status}
+    ${academicReference}
+    <details class="tech-breakdown"><summary>Features and implementation notes</summary>
+      ${list(p.features)}
+      ${(p.detailSections || []).map(detail => '<h3>' + escapeHtml(detail.title.replace(/^\d+ \/ /, '')) + '</h3>' +
+        (detail.text ? '<p>' + escapeHtml(detail.text) + '</p>' : '') +
+        (detail.ordered ? '<ol>' : '<ul>') + detail.items.map(item => '<li><strong>' + escapeHtml(item.label) + '</strong> ' + escapeHtml(item.text) + '</li>').join('') + (detail.ordered ? '</ol>' : '</ul>')).join('')}
+    </details>
     <details class="tech-breakdown"><summary>Full technology stack</summary>${technologies}</details>
-    ${academicReference}${gallery}
+    ${organization}${partnership}${developer}${gallery}
     ${p.sourceNote ? `<p class="dialog-source-note">${escapeHtml(p.sourceNote)}</p>` : ''}
 
     ${section('More projects', `<ul>${projects.filter(other => other.id !== p.id).map(other => `<li><a href="/projects/${other.id}">${escapeHtml(other.title)}</a></li>`).join('')}</ul>`)}
@@ -175,10 +200,8 @@ export function projectPage(template, project, projects) {
       identifier: `CSPC Library record ${reference.recordId}; ${reference.callNumber}`,
       sourceOrganization: { '@type': 'CollegeOrUniversity', name: 'Camarines Sur Polytechnic Colleges' } } } : {}),
     isPartOf: { '@id': websiteId }, author: { '@id': personId, '@type': 'Person', name: SITE_NAME, url: SITE_URL },
-    about: { '@type': 'CreativeWork', '@id': `${SITE_URL}/projects/${p.id}#project`, name: p.title,
-      description: p.summary, url: `${SITE_URL}/projects/${p.id}`, ...(p.liveUrl ? { sameAs: p.liveUrl } : {}), creator: { '@id': personId },
-      ...(p.gallery?.[0] ? { image: `${SITE_URL}/${p.gallery[0].src}` } : {}) },
-    relatedLink: `${SITE_URL}/about`,
+    about: softwareSchema(p), mainEntity: { '@id': SITE_URL + '/projects/' + p.id + '#project' },
+    relatedLink: [SITE_URL + '/about', p.githubUrl, ...(p.liveUrl ? [p.liveUrl] : [])],
     breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
       { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE_URL}/projects` },
@@ -191,14 +214,19 @@ export function robots() {
   return `User-agent: *\n${isProduction() ? 'Allow: /' : 'Disallow: /'}\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
 }
 
-export function sitemap(projects, lastmod) {
-  const routes = [['', '1.0'], ['/about', '0.9'], ['/projects', '0.9'], ['/experience', '0.8'], ...projects.map(p => [`/projects/${p.id}`, '0.8'])];
+// Dates describe published content changes in UTC. Fresh checkouts on Vercel
+// reset filesystem timestamps, so omit dates for pages without editorial dates.
+export function sitemap(projects) {
+  const routes = [
+    ['', '2026-12-25'], ['/about', '2026-12-25'],
+    ['/projects', '2026-12-25'], ['/experience', '2026-12-25'],
+    ...projects.map(p => ['/projects/' + p.id, p.contentUpdated])
+  ];
   const projectImages = new Map(projects.filter(p => p.gallery?.length).map(p => [`/projects/${p.id}`, p.gallery[0].src]));
   projectImages.set('', 'assets/portraits/jancee-original-character-440.webp?v=jpcs');
-  projectImages.set('/about', 'assets/portraits/jancee-profile-2026-640.webp?v=jpcs');
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${routes.map(([route, priority]) => {
-    const modified = typeof lastmod === 'string' ? lastmod : lastmod[route];
+  projectImages.set('/about', 'assets/portraits/jancee-developer-cutout.webp');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${routes.map(([route, modified]) => {
     const image = projectImages.get(route);
-    return `  <url><loc>${SITE_URL}${route}</loc><lastmod>${escapeHtml(modified)}</lastmod><priority>${priority}</priority>${image ? `<image:image><image:loc>${escapeHtml(SITE_URL + '/' + image)}</image:loc></image:image>` : ''}</url>`;
+    return `  <url><loc>${SITE_URL}${route}</loc>${modified ? `<lastmod>${escapeHtml(modified)}</lastmod>` : ''}${image ? `<image:image><image:loc>${escapeHtml(SITE_URL + '/' + image)}</image:loc></image:image>` : ''}</url>`;
   }).join('\n')}\n</urlset>\n`;
 }

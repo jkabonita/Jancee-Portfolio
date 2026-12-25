@@ -1,5 +1,7 @@
 # Public site deployment only; keep working material and source manifests local.
 .vscode/
+.playwright-mcp/
+.token-savior-cache.json
 Main Photos/
 tmp/
 output/

@@ -1,5 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { SITE_NAME, SITE_URL, personSchema } from './seo.mjs';
+import { technologyEvidence } from './technology.mjs';
 
 const text = html => html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
   .replace(/<[^>]+>/g, ' ').replace(/&#(x[0-9a-f]+|\d+);/gi, (_, value) => String.fromCodePoint(value[0].toLowerCase() === 'x' ? parseInt(value.slice(1), 16) : Number(value)))
@@ -27,7 +28,7 @@ export async function generateByteKnowledge(root) {
   const read = file => readFile(new URL(file, root), 'utf8');
   const [home, experience, rawProjects, catalog] = await Promise.all(['index.html', 'experience.html', 'assets/data/projects.json', 'projects.html'].map(read));
   const projects = JSON.parse(rawProjects);
-  const person = personSchema();
+  const person = personSchema(projects);
   const sections = [];
   const add = (id, title, url, content, kind) => {
     if (!content.trim()) throw Error('Empty knowledge section: ' + id);
@@ -39,7 +40,10 @@ export async function generateByteKnowledge(root) {
   add('identity', 'About ' + SITE_NAME, '/about', person.description + ' ' + introduction + ' Also known as: ' + person.alternateName.join(', ') + '. Public contact: ' + person.email + '. ' + person.sameAs.join(' ') + '. Portfolio: ' + SITE_URL + '.', 'identity');
   const [access] = elements(catalog, 'p', opening => idOf(opening) === 'project-access');
   add('project-access', 'GitHub and project case studies', '/projects', text(access.html), 'access');
-  for (const section of elements(home, 'section', opening => idOf(opening) === 'stack')) add('skills', 'Technical skills and programming languages', '/#stack', text(section.html) + ' Computer vision and hardware: PyTorch, OpenCV, YOLOv8, Raspberry Pi, ultrasonic sensors and RFID. Programming and query languages: PHP, JavaScript, TypeScript, Python, C#, C++ and SQL. Listed skills do not establish expert proficiency or unsupported project use.', 'skills');
+  add('skills', 'Project-backed technical skills and programming languages', '/#stack',
+    'Project records document these technologies. A listed dependency or configured alternative is not proof of production use or expert proficiency. ' +
+    technologyEvidence(projects).map(item => item.name + ': ' + item.projects.map(p => p.title).join(', ') + '.').join(' ') +
+    ' This portfolio uses static HTML, custom CSS, vanilla JavaScript, a Node build and a Vercel-hosted Byte API. Byte retrieves public project records and uses Groq for generated answers. SQL supports the relational database projects.', 'skills');
   for (const row of elements(experience, 'div', opening => /class="timeline-row\b/.test(opening))) {
     const id = idOf(row.opening);
     add(id, heading(row.html), '/experience#' + id, text(row.html), 'experience');
