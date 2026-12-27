@@ -69,6 +69,32 @@ test('built pages expose unique metadata and valid, sized images before JavaScri
   assert(schema['@graph'].some(item => item['@type'] === 'WebSite'));
 });
 
+test('JPCS uniform portraits are visible, identified and discoverable as profile images', async () => {
+  const about = await read('about.html');
+  const experience = await read('experience.html');
+  const sitemapXml = await read('sitemap.xml');
+  const data = JSON.parse(about.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  const person = data['@graph'].find(item => item['@type'] === 'Person');
+  const images = data['@graph'].filter(item => item['@type'] === 'ImageObject');
+  assert.equal(images.length, 2);
+  assert.equal(tags(about, 'meta').find(tag => tag.property === 'og:image').content,
+    SITE_URL + '/assets/portraits/jancee-leadership-640.webp');
+  assert.equal(tags(experience, 'meta').find(tag => tag.property === 'og:image').content,
+    SITE_URL + '/assets/portraits/jancee-leadership-640.webp');
+  for (const item of images) {
+    assert.equal(item.creator['@id'], person['@id']);
+    assert.equal(item.about['@id'], person['@id']);
+    assert.equal(item.width, 640);
+    assert.equal(item.height, 780);
+    assert(about.includes('id="' + item['@id'].split('#')[1] + '"'));
+    assert(tags(about, 'img').some(image => SITE_URL + image.src === item.url && image.alt.startsWith('Jancee Kenn Escuro Abonita')));
+    await access(new URL('../dist/' + item.contentUrl.slice(SITE_URL.length + 1), import.meta.url));
+    assert(sitemapXml.includes('<image:loc>' + item.url + '</image:loc>'));
+  }
+  const aboutImages = [...sitemapXml.matchAll(/<image:image><image:loc>(.*?)<\/image:loc><\/image:image>/g)].map(match => match[1]);
+  assert(images.every(item => aboutImages.includes(item.url)));
+});
+
 test('visible work history and structured dates agree across career pages', async () => {
   const roles = [
     ['Web Application Developer', '2026-07', '2026-10'],

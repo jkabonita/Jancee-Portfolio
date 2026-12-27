@@ -17,6 +17,16 @@ export const PROFILES = [
 export const HOME_TITLE = `${SITE_NAME} | ${ROLE}`;
 export const HOME_DESCRIPTION = 'Jancee Kenn Escuro Abonita is a junior full-stack engineer in Metro Manila. Explore PHP and Laravel projects for campus elections, public finance and learning.';
 export const PROFILE_DESCRIPTION = 'I’m Jancee Kenn Escuro Abonita, a junior full-stack engineer based in Pasay City, Metro Manila. I build PHP and Laravel applications for students, staff and the public. I graduated from Camarines Sur Polytechnic Colleges in 2026 with a BS in Information Technology.';
+export const PROFILE_PHOTOS = [
+  { id: 'photo-jpcs-uniform', src: '/assets/portraits/jancee-leadership-640.webp', width: 640, height: 780,
+    name: 'Jancee Kenn Escuro Abonita in JPCS organizational uniform',
+    alt: 'Jancee Kenn Escuro Abonita wearing the red, white and gold JPCS organizational uniform during his Vice-President for Internal Affairs and Committee Director service at Camarines Sur Polytechnic Colleges, 2024 to 2026.',
+    caption: 'Jancee Kenn Escuro Abonita in JPCS organizational uniform', detail: 'Vice-President for Internal Affairs and Committee Director for Professional Development Projects, 2024 to 2026.' },
+  { id: 'photo-student-uniform', src: '/assets/portraits/jancee-campus-640.webp', width: 640, height: 780,
+    name: 'Jancee Kenn Escuro Abonita as a CSPC computing student',
+    alt: 'Jancee Kenn Escuro Abonita wearing a maroon JPCS polo and College of Computer Studies lanyard as a Camarines Sur Polytechnic Colleges student and Director for Projects, 2023 to 2024.',
+    caption: 'Jancee Kenn Escuro Abonita as a CSPC computing student', detail: 'Director for Projects, JPCS CSPC Chapter, 2023 to 2024.' }
+];
 export const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const jsonLd = value => JSON.stringify(value).replace(/</g, '\\u003c');
 const imageUrl = `${SITE_URL}/assets/og/jancee-portfolio.png?v=jpcs`;
@@ -44,6 +54,14 @@ export function personSchema(projects = []) {
       knowsAbout: ['Full-stack web development', 'SQL', ...coreSkills(projects).map(item => item.name)] };
 }
 
+function profileImageObjects() {
+  return PROFILE_PHOTOS.map(photo => ({ '@type': 'ImageObject', '@id': `${SITE_URL}/about#${photo.id}`,
+    name: photo.name, url: SITE_URL + photo.src, contentUrl: SITE_URL + photo.src,
+    width: photo.width, height: photo.height, caption: photo.caption, description: photo.detail,
+    inLanguage: 'en', creator: { '@id': personId }, about: { '@id': personId },
+    creditText: SITE_NAME }));
+}
+
 export function websiteSchema() {
   return { '@type': 'WebSite', '@id': websiteId, name: SITE_NAME,
     alternateName: NAME_ALIASES, url: SITE_URL,
@@ -61,14 +79,14 @@ function careerPerson(projects) {
 }
 
 export function homepageSchema(projects = []) {
-  return { '@context': 'https://schema.org', '@graph': [careerPerson(projects), websiteSchema(),
+  return { '@context': 'https://schema.org', '@graph': [careerPerson(projects), ...profileImageObjects(), websiteSchema(),
     { '@type': 'WebPage', '@id': `${SITE_URL}/#webpage`, url: SITE_URL, name: HOME_TITLE,
       isPartOf: { '@id': websiteId }, mainEntity: { '@id': personId }, about: { '@id': personId }, inLanguage: 'en' }
   ] };
 }
 
 export function profileSchema(projects = []) {
-  return { '@context': 'https://schema.org', '@graph': [careerPerson(projects), websiteSchema(),
+  return { '@context': 'https://schema.org', '@graph': [careerPerson(projects), ...profileImageObjects(), websiteSchema(),
     { '@type': 'ProfilePage', '@id': `${SITE_URL}/about#profile`, url: `${SITE_URL}/about`,
       name: `About ${SITE_NAME} | ${ROLE}`, description: PROFILE_DESCRIPTION,
       mainEntity: { '@id': personId }, isPartOf: { '@id': websiteId }, inLanguage: 'en',
@@ -123,6 +141,7 @@ export function metadata(html, { route = '', title, description, schema, socialI
     .replace(/<meta\b[^>]*(?:name=["'](?:description|robots|twitter:[^"']+|google-site-verification)["']|property=["']og:[^"']+["'])[^>]*>\s*/gi, '')
     .replace(/<link\b[^>]*rel=["']canonical["'][^>]*>\s*/gi, '');
   if (schema) html = html.replace(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>\s*/gi, '');
+  const imageType = social.src.split('?')[0].endsWith('.webp') ? 'image/webp' : social.src.split('?')[0].endsWith('.jpg') || social.src.split('?')[0].endsWith('.jpeg') ? 'image/jpeg' : 'image/png';
   const tags = [
     `<title>${escapeHtml(title)}</title>`,
     `<meta name="description" content="${escapeHtml(description)}">`,
@@ -135,7 +154,7 @@ export function metadata(html, { route = '', title, description, schema, socialI
     '<meta property="og:type" content="' + (route.startsWith('/projects/') ? 'article' : 'website') + '">',
     '<meta property="og:locale" content="en_PH">',
     `<meta property="og:image" content="${escapeHtml(social.src)}">`,
-    '<meta property="og:image:type" content="image/png">',
+    `<meta property="og:image:type" content="${imageType}">`,
     `<meta property="og:image:width" content="${social.width}">`,
     `<meta property="og:image:height" content="${social.height}">`,
     `<meta property="og:image:alt" content="${escapeHtml(social.alt)}">`,
@@ -239,9 +258,10 @@ export function sitemap(projects) {
   ];
   const projectImages = new Map(projects.filter(p => p.gallery?.length).map(p => [`/projects/${p.id}`, p.gallery[0].src]));
   projectImages.set('', 'assets/portraits/jancee-original-character-440.webp?v=jpcs');
-  projectImages.set('/about', 'assets/portraits/jancee-developer-cutout.webp');
+  projectImages.set('/about', PROFILE_PHOTOS.map(photo => photo.src.slice(1)));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${routes.map(([route, modified]) => {
-    const image = projectImages.get(route);
-    return `  <url><loc>${SITE_URL}${route}</loc>${modified ? `<lastmod>${escapeHtml(modified)}</lastmod>` : ''}${image ? `<image:image><image:loc>${escapeHtml(SITE_URL + '/' + image)}</image:loc></image:image>` : ''}</url>`;
+    const images = projectImages.get(route) || [];
+    const imageList = Array.isArray(images) ? images : [images];
+    return `  <url><loc>${SITE_URL}${route}</loc>${modified ? `<lastmod>${escapeHtml(modified)}</lastmod>` : ''}${imageList.map(image => `<image:image><image:loc>${escapeHtml(SITE_URL + '/' + image)}</image:loc></image:image>`).join('')}</url>`;
   }).join('\n')}\n</urlset>\n`;
 }

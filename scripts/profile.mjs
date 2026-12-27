@@ -1,5 +1,5 @@
 import { positions, period, academicAward } from './career.mjs';
-import { SITE_NAME, PROFILE_DESCRIPTION, escapeHtml as esc, metadata, ROLE, profileSchema } from './seo.mjs';
+import { SITE_NAME, SITE_URL, PROFILE_DESCRIPTION, PROFILE_PHOTOS, escapeHtml as esc, metadata, ROLE, profileSchema } from './seo.mjs';
 
 // Render the public professional profile from already documented portfolio facts.
 // Keep the article in the initial HTML, including its evidence and identity links.
@@ -17,6 +17,13 @@ export function profilePage(template, projects) {
       </div>
       <figure class="profile-portrait profile-portrait--cutout"><img src="/assets/portraits/jancee-developer-cutout.webp" alt="Jancee Kenn Escuro Abonita, DEJAVOTE Lead Technical Programmer" width="420" height="800" decoding="async"><figcaption>Jancee Kenn Escuro Abonita · DEJAVOTE Lead Technical Programmer</figcaption></figure>
     </header>
+    <section class="dialog-section profile-photo-section" id="profile-photos" aria-labelledby="profile-photos-title">
+      <h2 id="profile-photos-title">Profile photos</h2>
+      <p>These official student-leadership portraits identify Jancee Kenn Escuro Abonita by name, organization and role at Camarines Sur Polytechnic Colleges.</p>
+      <div class="profile-photo-grid">
+        ${PROFILE_PHOTOS.map(photo => `<figure class="profile-photo" id="${photo.id}"><img src="${photo.src}" alt="${esc(photo.alt)}" width="${photo.width}" height="${photo.height}" decoding="async"><figcaption><strong>${esc(photo.caption)}</strong><span>${esc(photo.detail)}</span></figcaption></figure>`).join('')}
+      </div>
+    </section>
     <section class="dialog-section profile-featured-project" aria-labelledby="profile-dejavote-title"><div class="profile-featured-project-copy"><p class="dialog-eyebrow">LIVE PROJECT / CAMPUS ELECTIONS</p><h2 id="profile-dejavote-title">DEJAVOTE is live.</h2><p>${esc(dejavote.summary)} The public demo shows the election portal. Voter actions may require institutional access.</p><p class="profile-featured-meta"><strong>Organizing committee</strong> Camarines Sur Polytechnic Colleges · CSPC - Student Affairs and Services · CSPC - Supreme Student Council<br><strong>Partnership</strong> JPCS CSPC Chapter</p><div class="profile-actions"><a class="button button-dark" href="${esc(dejavote.liveUrl)}" target="_blank" rel="noopener noreferrer">Open live DEJAVOTE ↗</a><a class="button button-text" href="/projects/dejavote">Read case study ↗</a></div></div><a class="profile-featured-mark" href="${esc(dejavote.liveUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open the live DEJAVOTE deployment"><span class="profile-featured-logos">${dejavote.organizationLogos.map(logo => `<img src="/${logo.src}" alt="${esc(logo.alt)}" width="58" height="58" loading="lazy" decoding="async">`).join('')}</span><img src="/${dejavote.partnershipLogo.src}" alt="${esc(dejavote.partnershipLogo.alt)}" width="94" height="94"><span>DEJAVOTE · LIVE ON WASMER</span></a></section>
     <section class="dialog-section" aria-labelledby="profile-facts-title"><h2 id="profile-facts-title">Profile at a glance</h2>
       <dl class="profile-facts">
@@ -61,5 +68,7 @@ export function profilePage(template, projects) {
     .replace(/(["'(])assets\//g, '$1/assets/');
   html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/case-study.css">\n<link rel="stylesheet" href="/assets/css/profile.css">\n</head>');
   return metadata(html, { route: '/about', title: `About ${SITE_NAME} | ${ROLE}`,
-    description: 'Meet Jancee Kenn Escuro Abonita, a PHP and Laravel developer in Metro Manila. Explore his work as Lead Technical Programmer at CSPC, education and awards.', schema: profileSchema(projects) });
+    description: 'Meet Jancee Kenn Escuro Abonita, a PHP and Laravel developer in Metro Manila. Explore his CSPC student-leadership portraits, work as Lead Technical Programmer, education and awards.',
+    socialImage: { src: `${SITE_URL}/assets/portraits/jancee-leadership-640.webp`, width: 640, height: 780, alt: 'Jancee Kenn Escuro Abonita in JPCS organizational uniform' },
+    schema: profileSchema(projects) });
 }

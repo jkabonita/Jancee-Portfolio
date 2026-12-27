@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { HOME_TITLE, HOME_DESCRIPTION, homepageSchema, collectionSchema, experienceSchema, metadata, projectPage, robots, sitemap } from './seo.mjs';
+import { HOME_TITLE, HOME_DESCRIPTION, SITE_URL, PROFILE_PHOTOS, homepageSchema, collectionSchema, experienceSchema, metadata, projectPage, robots, sitemap } from './seo.mjs';
 import { siteUi } from './site-ui.mjs';
 import { bundleStyles } from './styles.mjs';
 import { profilePage } from './profile.mjs';
@@ -100,7 +100,8 @@ for (const { name } of rootFiles) {
     if (name === 'projects.html') html = metadata(html, { route: '/projects', title: 'PHP & Laravel Projects | Jancee Kenn Escuro Abonita', description: 'See how Jancee Kenn Escuro Abonita built campus voting, public finance and learning tools. Browse 10 case studies with source code, screenshots and demos.', schema: collectionSchema(projects) });
     if (name === 'experience.html') {
       const schema = experienceSchema(projects);
-      html = metadata(html, { route: '/experience', title: schema.name, description: schema.description, schema });
+      html = metadata(html, { route: '/experience', title: schema.name, description: schema.description,
+        socialImage: { src: SITE_URL + PROFILE_PHOTOS[0].src, width: PROFILE_PHOTOS[0].width, height: PROFILE_PHOTOS[0].height, alt: PROFILE_PHOTOS[0].alt }, schema });
     }
     await writeFile(path.join(output, name), await bundleStyles(await rewriteReferences(html, name), output));
   } else {
